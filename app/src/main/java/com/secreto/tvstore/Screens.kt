@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalFoundationApi::class)
 
-package io.github.wingedpanther.openshelf
+package com.secreto.tvstore
 
 import android.content.Context
 import android.content.pm.ApplicationInfo
@@ -132,7 +132,7 @@ class FocusHandoff {
 }
 
 @Composable
-fun OpenShelf() {
+fun SecretoTvStore() {
     val activity = androidx.activity.compose.LocalActivity.current
     var tab by remember { mutableStateOf(Tab.Discover) }
     var page by remember { mutableStateOf<String?>(null) }
@@ -151,15 +151,17 @@ fun OpenShelf() {
     val ctx = LocalContext.current
     LaunchedEffect(Device.tick) {
         Catalog.load(ctx)
-        if (Prefs.autoCheckSelf) SelfUpdate.check(ctx)
         CatalogUpdate.check(ctx)
     }
     if (Catalog.apps.isEmpty()) {
         Box(Modifier.fillMaxSize().background(C.Wall), contentAlignment = Alignment.Center) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Image(painterResource(C.mark), null, Modifier.size(34.dp))
-                Spacer(Modifier.width(10.dp))
-                T("Open Shelf", 24.sp, weight = FontWeight.SemiBold, tight = true)
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Image(painterResource(C.mark), null, Modifier.size(34.dp))
+                    Spacer(Modifier.width(10.dp))
+                    T(str(R.string.app_name), 24.sp, weight = FontWeight.SemiBold, tight = true)
+                }
+                T(if (Catalog.untrusted) str(R.string.catalog_untrusted) else str(R.string.tagline), 15.sp, Modifier.padding(top = 12.dp).width(520.dp), color = C.Stone)
             }
         }
         return
@@ -197,7 +199,7 @@ fun OpenShelf() {
 
     Box(Modifier.fillMaxSize().background(C.Wall)) {
         Box(Modifier.fillMaxSize().padding(top = 70.dp)) {
-            val app = page?.let { Catalog.byId(it) ?: ManualLinks.byId(it) ?: Direct.byId(it) }
+            val app = page?.let { Catalog.byId(it) }
             val r = room
             if (app != null) {
                 AppPage(app, openApp, handoff)
@@ -356,7 +358,7 @@ private fun TopBar(
             Row(Modifier.padding(start = 48.dp, top = 21.dp), verticalAlignment = Alignment.CenterVertically) {
                 Image(painterResource(C.mark), null, Modifier.size(21.dp))
                 Spacer(Modifier.width(7.dp))
-                T("Open Shelf", 15.5.sp, weight = FontWeight.SemiBold, tight = true)
+                T(str(R.string.app_name), 15.5.sp, weight = FontWeight.SemiBold, tight = true)
             }
         }
         Row(
@@ -450,7 +452,6 @@ private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String)
         }
         val tv = remember(Prefs.hideStreams) { Catalog.visible.filter { it.art.banner != null && it.runsHere }.take(40) }
         val recent = remember(Prefs.hideStreams) { Catalog.visible.sortedByDescending { it.date }.take(40) }
-        val starred = remember(Prefs.hideStreams) { Catalog.visible.take(40) }
         val fresh = remember(Prefs.hideStreams) { Catalog.added().take(40) }
         val trending = remember(Prefs.hideStreams) { Catalog.trending().take(40) }
         val packs = Catalog.packs
@@ -463,15 +464,21 @@ private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String)
         fun tiles(list: List<App>, label: (App) -> String): androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
             items(list, key = { it.id }) { a -> Tile(a, meta(a).ifEmpty { label(a) }, meta(a).isNotEmpty(), { onWall(a.id) }) { openApp(a.id) } }
         }
+        val official = remember(Prefs.hideStreams, Catalog.apps) { Catalog.collection("official") }
+        val recommended = remember(Prefs.hideStreams, Catalog.apps) { Catalog.collection("recommended") }
+        val openSource = remember(Prefs.hideStreams, Catalog.apps) { Catalog.collection("opensource") }
         val shelves = buildList {
-            add(Shelf(str(R.string.row_tv), str(R.string.row_tv_sub), tiles(tv) { "★ ${Fmt.stars(it.stars)}" }))
+            add(Shelf(str(R.string.row_official), str(R.string.row_official_sub),
+                if (official.isNotEmpty()) tiles(official) { it.maker } else { { item { SoonCard() } } }))
+            if (recommended.isNotEmpty()) add(Shelf(str(R.string.row_recommended), str(R.string.row_recommended_sub), tiles(recommended) { it.maker }))
+            if (openSource.isNotEmpty()) add(Shelf(str(R.string.row_opensource), str(R.string.row_opensource_sub), tiles(openSource) { it.licence ?: it.maker }))
+            if (tv.isNotEmpty()) add(Shelf(str(R.string.row_tv), str(R.string.row_tv_sub), tiles(tv) { "★ ${Fmt.stars(it.stars)}" }))
             if (packs.isNotEmpty()) add(Shelf(str(R.string.row_packs), str(R.string.row_packs_sub)) {
                 items(packs, key = { it.id }) { p -> PackCard(p) { pack = p } }
             })
             if (fresh.isNotEmpty()) add(Shelf(str(R.string.row_new), str(R.string.row_new_sub), tiles(fresh) { "★ ${Fmt.stars(it.stars)}" }))
             if (trending.isNotEmpty()) add(Shelf(str(R.string.row_trending), Catalog.trendSince?.let { str(R.string.row_trending_sub, Fmt.shortDate(it)) }, tiles(trending) { "★ +${Fmt.count(it.trend)}" }))
             add(Shelf(str(R.string.row_recent), str(R.string.row_recent_sub), tiles(recent) { Fmt.shortDate(it.date) }))
-            add(Shelf(str(R.string.row_starred), null, tiles(starred) { "★ ${Fmt.stars(it.stars)}" }))
             add(Shelf(str(R.string.row_categories), str(R.string.row_categories_sub)) {
                 items(rooms, key = { it.first }) { (room, apps) -> RoomCard(room, apps.size) { openRoom(room) } }
             })
@@ -491,6 +498,19 @@ private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String)
 }
 
 private class Shelf(val title: String, val sub: String?, val content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit)
+
+@Composable
+private fun SoonCard() {
+    Focusable({}) { f ->
+        Column(
+            Modifier.size(300.dp, 83.dp).lift(f, ring = 10.dp).clip(RoundedCornerShape(10.dp)).background(C.Mat)
+                .padding(horizontal = 14.dp, vertical = 11.dp),
+        ) {
+            T(str(R.string.official_soon), 14.5.sp, weight = FontWeight.SemiBold, maxLines = 1)
+            T(str(R.string.official_soon_sub), 12.sp, Modifier.padding(top = 4.dp), color = C.Stone, maxLines = 2)
+        }
+    }
+}
 
 @Composable
 private fun PackCard(pack: Pack, onClick: () -> Unit) {
@@ -864,11 +884,11 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
     var readme by remember(app.id) { mutableStateOf(emptyList<String>()) }
     var notes by remember(app.id) { mutableStateOf<String?>(null) }
     LaunchedEffect(app.id) {
-        notes = GitHub.release(app.repo, app.version)?.notes?.takeIf { it.isNotBlank() }
+        notes = if (app.repo.contains('/')) GitHub.release(app.repo, app.version)?.notes?.takeIf { it.isNotBlank() } else null
     }
     LaunchedEffect(app.id) {
         readme = coroutineScope {
-            GitHub.screenshots(app.repo).map { url -> async { url.takeIf { Images.load(url, 480)?.let { it.width >= 480 && it.height >= 270 } == true } } }
+            (if (app.repo.contains('/')) GitHub.screenshots(app.repo) else emptyList()).map { url -> async { url.takeIf { Images.load(url, 480)?.let { it.width >= 480 && it.height >= 270 } == true } } }
                 .awaitAll().filterNotNull()
         }
     }
@@ -877,7 +897,6 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
     val apk = pickApk(app)
     val browser = remember { hasBrowser(ctx) }
     val releases = remember(app.id) { app.releases.sortedByDescending { it.tag == app.version } }
-    var older by remember(app.id) { mutableStateOf<Release?>(null) }
     var showNotes by remember(app.id) { mutableStateOf(false) }
     var showPermissions by remember(app.id) { mutableStateOf(false) }
     var showHelp by remember { mutableStateOf(false) }
@@ -912,7 +931,7 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
                 T(str(R.string.releases), 12.5.sp, Modifier.padding(top = if (gallery.size > 1) 16.dp else 28.dp), color = C.Stone, weight = FontWeight.Medium)
                 Row(Modifier.padding(top = 9.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     releases.take(4).forEachIndexed { i, r ->
-                        Focusable({ older = r }, Modifier.weight(1f).focusProperties { canFocus = i > 0 }) { f ->
+                        Focusable({}, Modifier.weight(1f).focusProperties { canFocus = false }) { f ->
                             Column(
                                 Modifier.fillMaxWidth().lift(f, 1.04f, RoundedCornerShape(8.dp), rest = 0.dp, ring = 8.dp)
                                     .background(C.Mat, RoundedCornerShape(8.dp))
@@ -942,16 +961,14 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
                         app.basedOn != null -> str(R.string.by_maker_based, app.maker, Catalog.byRepo(app.basedOn)?.name ?: app.basedOn.substringAfter('/'))
                         else -> str(R.string.by_maker, app.maker)
                     }
-                    T(listOfNotNull(byLine, app.code?.let { str(R.string.code_short, it.toString()) }).joinToString(" · "), 12.5.sp, color = C.Stone, maxLines = 1)
+                    T(listOfNotNull(byLine, if (app.collection == "official") str(R.string.official_badge) else null, app.code?.let { str(R.string.code_short, it.toString()) }).joinToString(" · "), 12.5.sp, color = C.Stone, maxLines = 1)
                 }
             }
             T(app.note, 15.5.sp, Modifier.padding(top = 12.dp), color = C.Ink2, maxLines = 2)
             val stale = remember(app.id) { runCatching { java.time.LocalDate.parse(app.date).isBefore(java.time.LocalDate.now().minusYears(1)) }.getOrDefault(false) }
-            if (app.id.startsWith("direct-")) T(str(R.string.direct_warning), 11.5.sp, Modifier.padding(top = 4.dp), color = C.Stone)
-            else if (app.archived) T(str(R.string.archived_note), 11.5.sp, Modifier.padding(top = 4.dp), color = C.Stone)
+            if (app.archived) T(str(R.string.archived_note), 11.5.sp, Modifier.padding(top = 4.dp), color = C.Stone)
             else if (stale) T(str(R.string.stale_note, Fmt.monthYear(app.date)), 11.5.sp, Modifier.padding(top = 4.dp), color = C.Stone)
             val ks = installed?.let { keyOf(app, it) } ?: KeyStatus.MATCHES
-            val acceptable = (installed?.takeIf { other == null && ks == KeyStatus.DIFFERS }?.certs?.firstOrNull()) ?: (Installer.jobs[app.id] as? Job.Held)?.cert
             Row(Modifier.padding(top = 10.dp).offset(x = (-4).dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 InstallButton(app, requester = handoff.target)
                 if (installed != null && !Installer.busy(app.id)) Pill(if (installed.versionCode < app.versionCode) "" else str(R.string.uninstall), { uninstall(ctx, app.pkg) }, icon = Icons.Trash)
@@ -982,6 +999,9 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
                     else -> str(R.string.sig_matches)
                 }
                 Prov(if (mismatch || other != null) Icons.ShieldAlert else Icons.Shield, str(R.string.prov_signing), sig)
+                Prov(Icons.Shield, str(R.string.prov_integrity), str(R.string.integrity_value))
+                val incompatible = unsupported(app)
+                Prov(if (incompatible == null) Icons.Check else Icons.ShieldAlert, str(R.string.prov_compat), incompatible ?: str(R.string.compat_ok, abiLabel(Build.SUPPORTED_ABIS.first())))
                 val picked = if (apk.abi in listOf("any", "universal")) str(R.string.file_picked_any) else str(R.string.file_picked_abi, abiLabel(apk.abi))
                 Prov(Icons.Chip, picked, apk.name)
                 apk.scan?.let { s ->
@@ -995,20 +1015,13 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
                 Modifier.padding(top = 14.dp).offset(x = (-4).dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                val ignoring = acceptable != null && !Installer.busy(app.id)
-                if (ignoring || Prefs.acceptedKeys[app.pkg] != null) Pill(
-                    str(if (ignoring) R.string.key_ignore else R.string.key_check_on),
-                    { if (ignoring) { Prefs.acceptKey(app.pkg, acceptable!!); Installer.jobs.remove(app.id) } else Prefs.forgetKey(app.pkg); Device.tick++ },
-                    icon = if (ignoring) Icons.Shield else Icons.ShieldAlert,
-                )
-                if (browser) Pill("GitHub", { openRepo(ctx, app.repo) }, icon = Icons.Link)
+                if (browser && app.repo.contains('/')) Pill("GitHub", { openRepo(ctx, app.repo) }, icon = Icons.Link)
                 if (notes != null) Pill(str(R.string.whats_new_short), { showNotes = true })
                 if (permissions.isNotEmpty()) Pill(str(R.string.permissions_action), { showPermissions = true })
                 if (apk.report != null) Pill(str(R.string.prov_virustotal), { showScan = true }, icon = Icons.Shield)
             }
         }
     }
-    older?.let { r -> OlderDialog(app, r, installed) { older = null } }
     notes?.takeIf { showNotes }?.let { InfoDialog(str(R.string.whats_new, app.version), it) { showNotes = false } }
     if (showPermissions) PermissionsDialog(knownPermissions, permissions.size - knownPermissions.size) { showPermissions = false }
     if (showHelp) HelpDialog { showHelp = false }
@@ -1087,52 +1100,6 @@ private fun PermissionsDialog(known: List<String>, others: Int, onClose: () -> U
                 Pill(str(R.string.action_close), onClose, solid = true, requester = closeRequester)
             }
             LaunchedEffect(Unit) { runCatching { closeRequester.requestFocus() } }
-        }
-    }
-}
-
-@Composable
-private fun OlderDialog(app: App, release: Release, installed: Installed?, onClose: () -> Unit) {
-    val ctx = LocalContext.current
-    val goRequester = remember { FocusRequester() }
-    var info by remember { mutableStateOf<ReleaseInfo?>(null) }
-    var failed by remember { mutableStateOf(false) }
-    LaunchedEffect(release.tag) {
-        info = GitHub.release(app.repo, release.tag)
-        failed = info == null
-    }
-    val name = release.tag.removePrefix("v")
-    val backwards = installed != null && (installed.versionName == null || !SelfUpdate.newer(name, installed.versionName.removePrefix("v")))
-    val target = info?.takeIf { it.apks.isNotEmpty() }?.let { app.copy(version = release.tag, versionName = name, date = release.date, apks = it.apks) }
-    Dialog(onDismissRequest = onClose) {
-        Column(
-            Modifier.width(460.dp).shadow(16.dp, RoundedCornerShape(18.dp))
-                .background(C.Mat, RoundedCornerShape(18.dp)).padding(28.dp),
-        ) {
-            T(str(R.string.older_title, release.tag), 22.sp, weight = FontWeight.SemiBold, tight = true)
-            val body = when {
-                backwards -> str(R.string.older_uninstall_body, app.name, installed?.versionName ?: "?", release.tag)
-                failed -> str(R.string.older_failed)
-                info == null -> str(R.string.older_checking)
-                target == null -> str(R.string.older_no_apk)
-                else -> str(R.string.older_install_body, release.tag)
-            }
-            T(body, 14.5.sp, Modifier.padding(top = 8.dp), color = C.Ink2)
-            Row(
-                Modifier.padding(top = 22.dp).fillMaxWidth(),
-                horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Pill(str(R.string.action_cancel), onClose, requester = if (backwards || target == null) goRequester else null)
-                if (backwards) {
-                    Spacer(Modifier.width(10.dp))
-                    Pill(str(R.string.older_uninstall), { uninstall(ctx, app.pkg); onClose() }, icon = Icons.Trash)
-                } else if (target != null) {
-                    Spacer(Modifier.width(10.dp))
-                    Pill(str(R.string.action_install_size, Fmt.mb(pickApk(target).size)), { Installer.start(ctx, target); onClose() },
-                        solid = true, icon = Icons.Download, requester = goRequester)
-                }
-            }
-            LaunchedEffect(target != null) { runCatching { goRequester.requestFocus() } }
         }
     }
 }
@@ -1281,26 +1248,7 @@ private fun SearchScreen(query: String, onQuery: (String) -> Unit, openApp: (Str
             },
             13.5.sp, side.padding(top = 20.dp), color = C.Stone, weight = FontWeight.Medium,
         )
-        val repo = remember(query) { Direct.repoOf(query) }
-        if (repo != null) {
-            val scope = rememberCoroutineScope()
-            var looking by remember(repo) { mutableStateOf(false) }
-            var failed by remember(repo) { mutableStateOf(false) }
-            Row(side.padding(top = 10.dp).offset(x = (-4).dp), verticalAlignment = Alignment.CenterVertically) {
-                Pill(str(if (looking) R.string.direct_looking else R.string.direct_lookup, repo), {
-                    if (!looking) {
-                        looking = true
-                        failed = false
-                        scope.launch {
-                            val app = Direct.lookup(repo)
-                            looking = false
-                            if (app != null) openApp(app.id) else failed = true
-                        }
-                    }
-                }, solid = true, icon = Icons.Link)
-                if (failed) T(if (GitHub.limited) GitHub.limitMessage() else str(R.string.direct_failed), 13.5.sp, Modifier.padding(start = 10.dp), color = C.Stone)
-            }
-        } else if (q.isNotEmpty() && results.isEmpty()) {
+        if (q.isNotEmpty() && results.isEmpty()) {
             T(str(R.string.search_tip), 15.5.sp, side.padding(top = 10.dp), color = C.Stone)
         }
         LazyRow(
@@ -1334,8 +1282,8 @@ private fun search(q: String): List<Pair<App, Boolean>> {
         val byName = a.name.lowercase().contains(q)
         val all = words.all { w -> hay.contains(w) || (w.endsWith("s") && hay.contains(w.dropLast(1))) }
         when {
-            byName && (a.stars >= Prefs.minStars || a.name.lowercase() == q) -> a to true
-            all && a.stars >= Prefs.minStars -> a to false
+            byName -> a to true
+            all -> a to false
             else -> null
         }
     }.sortedWith(compareByDescending<Pair<App, Boolean>> { it.second }.thenByDescending { it.first.stars })
@@ -1418,7 +1366,7 @@ private fun shelfApps(ctx: Context): List<Pair<App, Installed>> {
     }
 }
 
-private fun keyOf(a: App, i: Installed) = keyStatus(a.certSha256, i.certs, Prefs.acceptedKeys[a.pkg])
+private fun keyOf(a: App, i: Installed) = keyStatus(a.certSha256, i.certs, null)
 
 private fun updateCount(ctx: Context): Int = shelfApps(ctx).count { (a, i) ->
     i.versionCode < a.versionCode && keyOf(a, i) == KeyStatus.MATCHES
@@ -1429,22 +1377,12 @@ private fun MyApps(openApp: (String) -> Unit, goDiscover: () -> Unit, handoff: F
     val ctx = LocalContext.current
     val tick = Device.tick
     val self = SelfUpdate.app
-    var manualApps by remember { mutableStateOf<List<App>>(emptyList()) }
-    LaunchedEffect(tick, ManualLinks.links) {
-        manualApps = if (ManualLinks.links.isEmpty()) emptyList()
-        else withContext(Dispatchers.IO) { ManualLinks.apps(ctx) }
-    }
-    val linked = ManualLinks.links.map { it.pkg }.toSet()
-    val mine = remember(tick, self, manualApps, ManualLinks.links) {
-        val manual = manualApps.mapNotNull { a -> Device.installed(ctx, a.pkg)?.let { a to it } }
-        manual + shelfApps(ctx).filterNot { it.first.pkg in linked }
-    }
+    val mine = remember(tick, self, Catalog.apps) { shelfApps(ctx).distinctBy { it.first.id } }
     val sortedMine = remember(mine, Prefs.appSort) {
         sortApps(mine, AppSort.entries[Prefs.appSort])
     }
     var others by remember { mutableStateOf<List<LocalApp>?>(null) }
     LaunchedEffect(tick, mine) { others = withContext(Dispatchers.IO) { otherApps(ctx, mine.map { it.first.pkg }.toSet()) } }
-    var linking by remember { mutableStateOf<Pair<String, String>?>(null) }
     var digest by remember { mutableStateOf<List<App>?>(null) }
     fun state(a: App, i: Installed): State = when {
         Installer.busy(a.id) -> State.Busy
@@ -1510,9 +1448,7 @@ private fun MyApps(openApp: (String) -> Unit, goDiscover: () -> Unit, handoff: F
                         State.Held -> str(R.string.held_sub, i.versionName ?: "?")
                         else -> i.versionName ?: ""
                     },
-                    action = if (ManualLinks.has(a.pkg)) {
-                        { ActionPill(str(R.string.link_unlink)) { ManualLinks.remove(ctx, a.pkg) } }
-                    } else null,
+                    action = null,
                 ) { f ->
                     when (st) {
                         State.Busy -> {
@@ -1547,7 +1483,6 @@ private fun MyApps(openApp: (String) -> Unit, goDiscover: () -> Unit, handoff: F
                         sub = listOfNotNull(o.version, str(if (listed != null) R.string.other_listed else R.string.not_in_list)).joinToString(" · ", transform = L::wrap),
                         action = {
                             if (listed != null) ActionPill(str(R.string.other_view)) { openApp(listed.id) }
-                            else ActionPill(str(R.string.link_action)) { linking = o.pkg to o.label }
                             ActionPill(str(R.string.uninstall)) { uninstall(ctx, o.pkg) }
                         },
                     ) { f ->
@@ -1558,14 +1493,6 @@ private fun MyApps(openApp: (String) -> Unit, goDiscover: () -> Unit, handoff: F
         }
     }
     digest?.let { DigestDialog(it, openApp) { digest = null } }
-    linking?.let { (pkg, label) ->
-        LinkDialog(
-            pkg = pkg,
-            label = label,
-            onDismiss = { linking = null },
-            onLinked = { linking = null },
-        )
-    }
 }
 
 @Composable
@@ -1573,7 +1500,7 @@ private fun DigestDialog(apps: List<App>, openApp: (String) -> Unit, onClose: ()
     val closeRequester = remember { FocusRequester() }
     val notes = remember { androidx.compose.runtime.mutableStateMapOf<String, String>() }
     LaunchedEffect(apps) {
-        apps.forEach { a -> GitHub.release(a.repo, a.version)?.notes?.takeIf { it.isNotBlank() }?.let { notes[a.id] = it } }
+        apps.filter { it.repo.contains('/') }.forEach { a -> GitHub.release(a.repo, a.version)?.notes?.takeIf { it.isNotBlank() }?.let { notes[a.id] = it } }
     }
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(
@@ -1603,68 +1530,6 @@ private fun DigestDialog(apps: List<App>, openApp: (String) -> Unit, onClose: ()
                 Pill(str(R.string.action_close), onClose, solid = true, requester = closeRequester)
             }
             LaunchedEffect(Unit) { runCatching { closeRequester.requestFocus() } }
-        }
-    }
-}
-
-@Composable
-private fun LinkDialog(pkg: String, label: String, onDismiss: () -> Unit, onLinked: () -> Unit) {
-    val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var repoInput by remember { mutableStateOf("") }
-    var busy by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf<String?>(null) }
-    val fieldRequester = remember { FocusRequester() }
-    val confirmRequester = remember { FocusRequester() }
-    Dialog(onDismissRequest = { if (!busy) onDismiss() }) {
-        Column(
-            Modifier.width(480.dp).shadow(16.dp, RoundedCornerShape(18.dp))
-                .background(C.Mat, RoundedCornerShape(18.dp)).padding(28.dp),
-        ) {
-            T(str(R.string.link_title), 22.sp, weight = FontWeight.SemiBold, tight = true)
-            T(label, 13.5.sp, Modifier.padding(top = 4.dp), color = C.Stone)
-            Box(
-                Modifier.padding(top = 16.dp).fillMaxWidth().height(50.dp)
-                    .clip(RoundedCornerShape(12.dp)).background(C.WallDeep)
-                    .border(1.dp, C.Hair2, RoundedCornerShape(12.dp)).padding(horizontal = 14.dp),
-                contentAlignment = Alignment.CenterStart,
-            ) {
-                BasicTextField(
-                    value = repoInput,
-                    onValueChange = { error = null; repoInput = it },
-                    singleLine = true,
-                    textStyle = TextStyle(fontFamily = Geist, fontSize = 16.sp, color = C.Ink),
-                    cursorBrush = SolidColor(C.accent),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { runCatching { confirmRequester.requestFocus() } }),
-                    modifier = Modifier.fillMaxWidth().focusRequester(fieldRequester).leaveDown(confirmRequester),
-                )
-                if (repoInput.isEmpty()) T(str(R.string.link_hint), 16.sp, color = C.Stone2)
-            }
-            error?.let { T(it, 12.5.sp, Modifier.padding(top = 8.dp), color = Color(0xFFC23B2E)) }
-            Row(
-                Modifier.padding(top = 20.dp).fillMaxWidth(),
-                horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Pill(str(R.string.link_cancel), { if (!busy) onDismiss() })
-                Spacer(Modifier.width(10.dp))
-                Pill(
-                    if (busy) str(R.string.link_working) else str(R.string.link_confirm),
-                    {
-                        if (!busy && repoInput.isNotBlank()) {
-                            busy = true; error = null
-                            scope.launch {
-                                when (val result = ManualLinks.link(ctx, repoInput, pkg)) {
-                                    is LinkResult.Linked -> onLinked()
-                                    is LinkResult.Error -> { error = result.message; busy = false }
-                                }
-                            }
-                        }
-                    },
-                    solid = true, icon = if (busy) null else Icons.Download, requester = confirmRequester,
-                )
-            }
-            LaunchedEffect(Unit) { runCatching { fieldRequester.requestFocus() } }
         }
     }
 }
@@ -1736,14 +1601,12 @@ private fun SettingsScreen(openApp: (String) -> Unit, handoff: FocusHandoff) {
     val canInstall = remember(tick) { Installer.canInstall(ctx) }
     val cache = remember(cacheTick, tick) { Device.cacheBytes(ctx) }
     val version = remember { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }
-    var showDiscord by remember { mutableStateOf(false) }
     var showReport by remember { mutableStateOf(false) }
     var showPin by remember { mutableStateOf(false) }
-    var showBackup by remember { mutableStateOf(false) }
-    var showPhone by remember { mutableStateOf(false) }
-    var showRestore by remember { mutableStateOf(false) }
-    val backup = remember(tick) { backupApps(ctx) }
-    val rows = listOf(
+    var showLicences by remember { mutableStateOf(false) }
+    var showPrivacy by remember { mutableStateOf(false) }
+    val reportUrl = remember { Device.reportUrl(ctx) }
+    val rows = listOfNotNull(
         Setting(str(R.string.set_accent), str(Prefs.accents[Prefs.accent].first),
             str(R.string.set_accent_help)) { Prefs.nextAccent() },
         Setting(str(R.string.set_appearance), str(Prefs.themes[Prefs.theme]),
@@ -1764,28 +1627,19 @@ private fun SettingsScreen(openApp: (String) -> Unit, handoff: FocusHandoff) {
             str(R.string.set_self_update_help)) { Prefs.toggleAutoCheck() },
         Setting(str(R.string.set_catalog), str(R.string.catalog_value, Fmt.count(Catalog.apps.size), Fmt.shortDate(Catalog.generated)),
             str(R.string.catalog_help, Fmt.date(Catalog.generated))),
-        Setting(str(R.string.set_stars), if (Prefs.minStars > 0) "${Prefs.minStars}" else str(R.string.off),
-            str(R.string.set_stars_help, Fmt.count(Catalog.apps.count { it.stars < Prefs.minStars }))) { Prefs.nextStars() },
         Setting(str(R.string.set_streams), if (Prefs.hideStreams) str(R.string.streams_on, Fmt.count(Catalog.apps.count { it.streams })) else str(R.string.streams_off),
             str(R.string.set_streams_help)) { Prefs.toggleStreams() },
         Setting(str(R.string.set_cache), str(R.string.cache_value, Fmt.mb(cache)),
             str(R.string.set_cache_help)) {
             Device.clearCache(ctx); cacheTick++
         },
-        Setting(str(R.string.set_phone), str(R.string.phone_value),
-            str(R.string.phone_help)) { showPhone = true },
-        Setting(str(R.string.set_github), str(if (Prefs.githubToken.isNotEmpty()) R.string.github_on else R.string.github_off),
-            str(R.string.set_github_help)) { if (Prefs.githubToken.isNotEmpty()) Prefs.saveGithubToken("") else showPhone = true },
-        Setting(str(R.string.set_backup), plural(R.plurals.apps, backup.size, backup.size),
-            str(R.string.backup_help)) { showBackup = true },
-        Setting(str(R.string.set_restore), str(R.string.restore_value),
-            str(R.string.restore_help)) { showRestore = true },
-        Setting(str(R.string.set_discord), str(R.string.discord_value),
-            str(R.string.discord_help)) { showDiscord = true },
-        Setting(str(R.string.set_report), Device.model,
-            str(R.string.report_help)) { showReport = true },
+        Setting(str(R.string.set_privacy), str(R.string.privacy_value),
+            str(R.string.privacy_help)) { showPrivacy = true },
+        Setting(str(R.string.set_licences), "GPL-3.0",
+            str(R.string.licences_help)) { showLicences = true },
+        reportUrl?.let { Setting(str(R.string.set_report), Device.model, str(R.string.report_help)) { showReport = true } },
         Setting(str(R.string.set_about), str(R.string.about_value, version ?: ""),
-            str(R.string.about_help)),
+            str(R.string.about_help, Config.UPSTREAM_URL)),
     )
     var focusedIndex by remember { mutableIntStateOf(0) }
     Row(Modifier.fillMaxSize().padding(horizontal = 48.dp)) {
@@ -1818,145 +1672,14 @@ private fun SettingsScreen(openApp: (String) -> Unit, handoff: FocusHandoff) {
                         if (s.action != null) Ico(Icons.ChevRight, 13.dp, if (f) C.accent else C.Stone, Modifier.padding(start = 6.dp))
                     }
                 }
-                if (i == 7 || i == 10) Box(Modifier.padding(horizontal = 15.dp, vertical = 4.dp).fillMaxWidth().height(1.dp).background(C.Hair))
+                if (i == 7 || i == 9) Box(Modifier.padding(horizontal = 15.dp, vertical = 4.dp).fillMaxWidth().height(1.dp).background(C.Hair))
             }
         }
     }
-    if (showDiscord) DiscordDialog { showDiscord = false }
-    if (showReport) ReportDialog { showReport = false }
+    if (showReport && reportUrl != null) ReportDialog(reportUrl) { showReport = false }
     if (showPin) PinSetup { showPin = false }
-    if (showBackup) BackupDialog(backup) { showBackup = false }
-    if (showPhone) PhoneDialog { showPhone = false }
-    if (showRestore) RestoreDialog(openApp) { showRestore = false }
-}
-
-@Composable
-private fun PhoneDialog(onClose: () -> Unit) {
-    val ctx = LocalContext.current
-    val closeRequester = remember { FocusRequester() }
-    val url = remember { Companion.start(ctx) }
-    val close = { Companion.stop(); onClose() }
-    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { Companion.stop() } }
-    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Row(
-            Modifier.width(760.dp).shadow(16.dp, RoundedCornerShape(18.dp))
-                .background(C.Mat, RoundedCornerShape(18.dp)).padding(28.dp),
-        ) {
-            Column(Modifier.weight(1f)) {
-                T(str(R.string.phone_title), 22.sp, weight = FontWeight.SemiBold, tight = true)
-                T(str(if (url != null) R.string.phone_body else R.string.phone_offline), 14.5.sp, Modifier.padding(top = 8.dp), color = C.Ink2)
-                if (url != null) T(url.substringBefore("?"), 16.sp, Modifier.padding(top = 12.dp), weight = FontWeight.SemiBold)
-                val asked = Companion.asked.distinct().mapNotNull { Companion.byId(it) }.takeLast(4)
-                if (asked.isNotEmpty()) {
-                    Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        asked.forEach { a ->
-                            val job = Installer.jobs[a.id]
-                            val line = when (job) {
-                                is Job.Downloading -> str(R.string.job_downloading, (job.fraction * 100).toInt())
-                                Job.Checking, Job.Installing -> str(R.string.job_installing)
-                                is Job.Failed -> job.message
-                                else -> if (Device.installedAs(ctx, a) != null) str(R.string.status_installed) else ""
-                            }
-                            T(if (line.isEmpty()) a.name else "${a.name}  ·  $line", 13.sp, color = C.Stone, maxLines = 1)
-                        }
-                    }
-                }
-                Row(Modifier.padding(top = 22.dp)) {
-                    Pill(str(R.string.action_close), close, solid = true, requester = closeRequester)
-                }
-            }
-            if (url != null) {
-                Spacer(Modifier.width(24.dp))
-                Qr(url, 220.dp)
-            }
-            LaunchedEffect(Unit) { runCatching { closeRequester.requestFocus() } }
-        }
-    }
-}
-
-private fun backupApps(ctx: Context): List<App> =
-    shelfApps(ctx).map { it.first }.filter { it.code != null && it.pkg != ctx.packageName }.sortedBy { it.name.lowercase() }
-
-@Composable
-private fun BackupDialog(apps: List<App>, onClose: () -> Unit) {
-    val closeRequester = remember { FocusRequester() }
-    val codes = apps.mapNotNull { it.code }
-    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Row(
-            Modifier.width(760.dp).shadow(16.dp, RoundedCornerShape(18.dp))
-                .background(C.Mat, RoundedCornerShape(18.dp)).padding(28.dp),
-        ) {
-            Column(Modifier.weight(1f)) {
-                T(str(R.string.backup_title), 22.sp, weight = FontWeight.SemiBold, tight = true)
-                if (codes.isEmpty()) {
-                    T(str(R.string.backup_empty), 14.5.sp, Modifier.padding(top = 8.dp), color = C.Ink2)
-                } else {
-                    T(str(R.string.backup_body), 14.5.sp, Modifier.padding(top = 8.dp), color = C.Ink2)
-                    T(codes.joinToString("  "), 20.sp, Modifier.padding(top = 14.dp), weight = FontWeight.SemiBold, maxLines = 6)
-                    T(apps.joinToString(", ") { it.name }, 12.5.sp, Modifier.padding(top = 10.dp), color = C.Stone, maxLines = 3)
-                }
-                Row(Modifier.padding(top = 22.dp)) {
-                    Pill(str(R.string.action_close), onClose, solid = true, requester = closeRequester)
-                }
-            }
-            if (codes.isNotEmpty()) {
-                Spacer(Modifier.width(24.dp))
-                Qr("https://wingedpanther.github.io/openshelf/#restore=" + codes.joinToString("."), 220.dp)
-            }
-            LaunchedEffect(Unit) { runCatching { closeRequester.requestFocus() } }
-        }
-    }
-}
-
-private fun Modifier.leaveDown(target: FocusRequester) = onPreviewKeyEvent { e ->
-    if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionDown) { runCatching { target.requestFocus() }; true } else false
-}
-
-@Composable
-private fun RestoreDialog(openApp: (String) -> Unit, onClose: () -> Unit) {
-    var input by remember { mutableStateOf("") }
-    var found by remember { mutableStateOf<List<App>?>(null) }
-    val field = remember { FocusRequester() }
-    val go = remember { FocusRequester() }
-    val list = found
-    if (list != null) {
-        AppListDialog(str(R.string.restore_title), plural(R.plurals.restore_found, list.size, list.size), list, openApp, onClose)
-        return
-    }
-    Dialog(onDismissRequest = onClose) {
-        Column(
-            Modifier.width(520.dp).shadow(16.dp, RoundedCornerShape(18.dp))
-                .background(C.Mat, RoundedCornerShape(18.dp)).padding(28.dp),
-        ) {
-            T(str(R.string.restore_title), 22.sp, weight = FontWeight.SemiBold, tight = true)
-            T(str(R.string.restore_body), 14.sp, Modifier.padding(top = 6.dp), color = C.Ink2)
-            Box(
-                Modifier.padding(top = 16.dp).fillMaxWidth().height(50.dp)
-                    .clip(RoundedCornerShape(12.dp)).background(C.WallDeep)
-                    .border(1.dp, C.Hair2, RoundedCornerShape(12.dp)).padding(horizontal = 14.dp),
-                contentAlignment = Alignment.CenterStart,
-            ) {
-                BasicTextField(
-                    value = input,
-                    onValueChange = { input = it.filter { c -> c.isDigit() || c == ' ' } },
-                    singleLine = true,
-                    textStyle = TextStyle(fontFamily = Geist, fontSize = 18.sp, color = C.Ink),
-                    cursorBrush = SolidColor(C.accent),
-                    keyboardOptions = KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number, imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { runCatching { go.requestFocus() } }),
-                    modifier = Modifier.fillMaxWidth().focusRequester(field).leaveDown(go),
-                )
-                if (input.isEmpty()) T("48213 99120", 18.sp, color = C.Stone2)
-            }
-            val codes = Regex("\\d{5}").findAll(input).map { it.value }.toList()
-            Row(Modifier.padding(top = 20.dp).fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-                Pill(str(R.string.action_cancel), onClose)
-                Spacer(Modifier.width(10.dp))
-                Pill(str(R.string.restore_show, codes.size), { found = codes.mapNotNull { Catalog.byCode(it) }.distinct() }, solid = true, requester = go)
-            }
-            LaunchedEffect(Unit) { runCatching { field.requestFocus() } }
-        }
-    }
+    if (showLicences) InfoDialog(str(R.string.set_licences), str(R.string.licences_text, Config.UPSTREAM_URL), width = 760.dp) { showLicences = false }
+    if (showPrivacy) InfoDialog(str(R.string.set_privacy), str(R.string.privacy_text), width = 760.dp) { showPrivacy = false }
 }
 
 @Composable
@@ -2004,18 +1727,13 @@ fun HelpDialog(onClose: () -> Unit) {
                     Pill(str(R.string.action_close), onClose, solid = true, requester = closeRequester)
                 }
             }
-            Spacer(Modifier.width(24.dp))
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Qr(Help.url, 200.dp)
-                T(str(R.string.help_more), 12.sp, Modifier.padding(top = 8.dp).width(200.dp), color = C.Stone)
-            }
             LaunchedEffect(Unit) { runCatching { closeRequester.requestFocus() } }
         }
     }
 }
 
 @Composable
-private fun ReportDialog(onClose: () -> Unit) {
+private fun ReportDialog(url: String, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val closeRequester = remember { FocusRequester() }
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -2030,35 +1748,14 @@ private fun ReportDialog(onClose: () -> Unit) {
                     Fact(str(R.string.report_tv), Device.model, 96.dp)
                     Fact("Android", Device.android, 96.dp)
                     Fact(str(R.string.report_cpu), Device.cpu, 96.dp)
-                    Fact("Open Shelf", Device.ownVersion(ctx), 96.dp)
+                    Fact(str(R.string.app_name), Device.ownVersion(ctx), 96.dp)
                 }
                 Row(Modifier.padding(top = 22.dp)) {
                     Pill(str(R.string.action_close), onClose, solid = true, requester = closeRequester)
                 }
             }
             Spacer(Modifier.width(24.dp))
-            Qr(Device.reportUrl(ctx), 240.dp)
-            LaunchedEffect(Unit) { runCatching { closeRequester.requestFocus() } }
-        }
-    }
-}
-
-@Composable
-private fun DiscordDialog(onClose: () -> Unit) {
-    val closeRequester = remember { FocusRequester() }
-    Dialog(onDismissRequest = onClose) {
-        Column(
-            Modifier.width(440.dp).shadow(16.dp, RoundedCornerShape(18.dp))
-                .background(C.Mat, RoundedCornerShape(18.dp)).padding(28.dp),
-        ) {
-            T(str(R.string.discord_title), 22.sp, weight = FontWeight.SemiBold, tight = true)
-            T(str(R.string.discord_body), 14.5.sp, Modifier.padding(top = 8.dp), color = C.Ink2)
-            Image(painterResource(R.drawable.discord_qr), null,
-                Modifier.padding(top = 20.dp).size(220.dp).clip(RoundedCornerShape(12.dp)).align(Alignment.CenterHorizontally))
-            T(str(R.string.discord_link), 18.sp, Modifier.padding(top = 14.dp).align(Alignment.CenterHorizontally), weight = FontWeight.SemiBold)
-            Row(Modifier.padding(top = 22.dp).fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                Pill(str(R.string.action_close), onClose, solid = true, requester = closeRequester)
-            }
+            Qr(url, 240.dp)
             LaunchedEffect(Unit) { runCatching { closeRequester.requestFocus() } }
         }
     }
