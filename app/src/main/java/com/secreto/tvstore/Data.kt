@@ -1,4 +1,4 @@
-package io.github.wingedpanther.openshelf
+package com.secreto.tvstore
 
 import android.content.Context
 import android.content.pm.ApplicationInfo
@@ -76,6 +76,7 @@ data class App(
     val perms: List<String> = emptyList(),
     val trend: Int = 0,
     val code: Int? = null,
+    val collection: String? = null,
 ) {
     val runsHere: Boolean get() = unsupported(this) == null
 }
@@ -99,14 +100,38 @@ object Catalog {
         reload(ctx)
     }
 
+    /** True when no catalog signed by a trusted key could be loaded. */
+    var untrusted by mutableStateOf(false)
+        private set
+
+    private fun verified(data: ByteArray, sig: String, keys: Map<String, java.security.PublicKey>): JSONObject? {
+        if (CatalogTrust.verify(data, sig, keys) == null) return null
+        val root = JSONObject(String(data, Charsets.UTF_8))
+        if (root.optString("format") != CatalogTrust.FORMAT || CatalogTrust.instant(root.optString("generated")) == null) return null
+        return root
+    }
+
     suspend fun reload(ctx: Context) {
-        val (root, list) = withContext(Dispatchers.IO) {
-            val bundled = JSONObject(ctx.assets.open("catalog.json").bufferedReader().use { it.readText() })
-            val fetched = runCatching { JSONObject(CatalogUpdate.file(ctx).readText()) }.getOrNull()
-            val root = if (fetched != null && fetched.getString("generated") > bundled.getString("generated")) fetched else bundled
+        val keys = CatalogTrust.parseKeys(Config.CATALOG_KEYS)
+        val loaded = withContext(Dispatchers.IO) {
+            val bundled = runCatching {
+                verified(ctx.assets.open("catalog.json").use { it.readBytes() }, ctx.assets.open("catalog.sig").bufferedReader().use { it.readText() }, keys)
+            }.getOrNull()
+            val stored = runCatching {
+                verified(CatalogUpdate.file(ctx).readBytes(), CatalogUpdate.sigFile(ctx).readText(), keys)
+            }.getOrNull()
+            val root = listOfNotNull(bundled, stored).maxByOrNull { CatalogTrust.instant(it.getString("generated"))!! } ?: return@withContext null
             val list = root.getJSONArray("apps")
-            root to (0 until list.length()).map { parse(list.getJSONObject(it)) }.filter { it.apks.isNotEmpty() }
+            root to (0 until list.length()).mapNotNull { i ->
+                runCatching { parse(list.getJSONObject(i)) }.getOrNull()?.takeIf { CatalogRules.problem(it) == null }
+            }
         }
+        if (loaded == null) {
+            untrusted = true
+            return
+        }
+        val (root, list) = loaded
+        untrusted = false
         generated = root.getString("generated")
         trendSince = root.optString("trendSince").ifEmpty { null }
         packs = root.optJSONArray("packs")?.objects()?.map { p ->
@@ -143,6 +168,7 @@ object Catalog {
             pushed = o.str("pushed"), downloads = o.optInt("downloads"),
             perms = o.optJSONArray("perms")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty(),
             trend = o.optInt("trend"), code = if (o.has("code")) o.getInt("code") else null,
+            collection = o.str("collection"),
         )
     }
 
@@ -151,11 +177,13 @@ object Catalog {
     fun shown(a: App) = !(Prefs.hideStreams && a.streams)
 
     fun added(): List<App> {
-        val since = LocalDate.parse(generated.take(10)).minusDays(60).toString()
+        val since = runCatching { LocalDate.parse(generated.take(10)).minusDays(60).toString() }.getOrElse { return emptyList() }
         return visible.filter { (it.added ?: "") >= since }.sortedWith(compareByDescending<App> { it.added }.thenByDescending { it.stars })
     }
 
-    val visible: List<App> get() = apps.filter { (it.stars >= Prefs.minStars || it.parentStars >= Prefs.minStars) && shown(it) }
+    val visible: List<App> get() = apps.filter { shown(it) }
+
+    fun collection(name: String): List<App> = visible.filter { it.collection == name }
 
     fun trending(): List<App> = visible.filter { it.trend > 0 }.sortedByDescending { it.trend }
 
@@ -168,7 +196,7 @@ object Catalog {
     fun sibling(a: App, i: Installed): App? =
         apps.firstOrNull { it.pkg == a.pkg && it.id != a.id && it.certSha256 != null && it.certSha256 in i.certs }
 
-    fun byId(id: String): App? = apps.firstOrNull { it.id == id } ?: SelfUpdate.app?.takeIf { it.id == id }
+    fun byId(id: String): App? = apps.firstOrNull { it.id == id }
 }
 
 object Help {
@@ -177,7 +205,6 @@ object Help {
 
     val brand: String get() = Build.MANUFACTURER.lowercase().let { m -> brands.firstOrNull { it in m } ?: "other" }
     val operator: Boolean get() = brand in operators || Build.MODEL.lowercase().let { "jio" in it || "airtel" in it }
-    val url: String get() = "https://wingedpanther.github.io/openshelf/help.html#$brand"
 
     fun applies(message: String) = message in listOf(
         str(R.string.err_allow_install), str(R.string.err_blocked), str(R.string.err_install_timeout),
@@ -185,29 +212,34 @@ object Help {
 }
 
 object CatalogUpdate {
-    private const val BASE = "https://wingedpanther.github.io/openshelf/"
-    private const val KEY = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAED2a7uym6JtB/aT5HoGy5eJWUiPD3LQ3oSgpJ9qLm/oLzZk5FqD741D1Lu8CW1F2gote9xH6iPxylektADgB75w=="
     private const val EVERY = 12 * 60 * 60 * 1000L
 
     var news by mutableStateOf<List<App>>(emptyList())
 
     fun file(ctx: Context) = File(ctx.filesDir, "catalog.json")
+    fun sigFile(ctx: Context) = File(ctx.filesDir, "catalog.sig")
 
+    /** Fetches a newer catalog from Config.CATALOG_URL; it is stored only if signed by a trusted key, fresh and newer. */
     suspend fun check(ctx: Context) {
+        val base = Config.CATALOG_URL
+        if (!CatalogRules.httpsUrl(base)) return
         val prefs = ctx.getSharedPreferences("catalog", Context.MODE_PRIVATE)
         val now = System.currentTimeMillis()
         if (now - prefs.getLong("at", 0) < EVERY) return
         val fresh = withContext(Dispatchers.IO) {
             runCatching {
-                val latest = JSONObject(fetchText(BASE + "version.json")).getString("generated")
-                if (latest <= Catalog.generated) return@runCatching false
-                val bytes = fetchBytes(BASE + "catalog.json")
-                val sig = android.util.Base64.decode(fetchText(BASE + "catalog.sig").trim(), android.util.Base64.DEFAULT)
-                if (!verify(bytes, sig)) return@runCatching false
-                if (JSONObject(String(bytes)).getString("generated") <= Catalog.generated) return@runCatching false
-                val part = File(file(ctx).path + ".part")
-                part.writeBytes(bytes)
-                part.renameTo(file(ctx))
+                val latest = JSONObject(fetchText(base + "version.json")).getString("generated")
+                val have = CatalogTrust.instant(Catalog.generated)
+                if (have != null && CatalogTrust.instant(latest)?.isAfter(have) != true) return@runCatching false
+                val bytes = fetchBytes(base + "catalog.json")
+                val sig = fetchText(base + "catalog.sig")
+                if (CatalogTrust.verify(bytes, sig, CatalogTrust.parseKeys(Config.CATALOG_KEYS)) == null) return@runCatching false
+                val root = JSONObject(String(bytes, Charsets.UTF_8))
+                if (root.optString("format") != CatalogTrust.FORMAT) return@runCatching false
+                val ok = CatalogTrust.freshness(root.optString("generated"), root.optString("expires"), java.time.Instant.now(), Catalog.generated.ifEmpty { null })
+                if (ok != CatalogTrust.Freshness.OK) return@runCatching false
+                File(sigFile(ctx).path + ".part").apply { writeText(sig) }.renameTo(sigFile(ctx))
+                File(file(ctx).path + ".part").apply { writeBytes(bytes) }.renameTo(file(ctx))
             }.getOrNull()
         } ?: return
         prefs.edit().putLong("at", now).apply()
@@ -220,12 +252,7 @@ object CatalogUpdate {
     internal fun added(known: Set<String>, apps: List<App>) =
         apps.filter { it.forkOf == null && it.repo.lowercase() !in known }.sortedByDescending { it.stars }
 
-    fun verify(data: ByteArray, sig: ByteArray): Boolean = runCatching {
-        val key = java.security.KeyFactory.getInstance("EC")
-            .generatePublic(java.security.spec.X509EncodedKeySpec(android.util.Base64.decode(KEY, android.util.Base64.DEFAULT)))
-        verify(data, sig, key)
-    }.getOrDefault(false)
-
+    /** Raw ECDSA P-256/SHA-256 check (kept from upstream; CatalogTrust adds key ids, freshness and replay checks). */
     internal fun verify(data: ByteArray, sig: ByteArray, key: java.security.PublicKey): Boolean = runCatching {
         java.security.Signature.getInstance("SHA256withECDSA").run {
             initVerify(key)
@@ -235,19 +262,14 @@ object CatalogUpdate {
     }.getOrDefault(false)
 }
 
+/** Self-update comes only from this app's own entry in the authenticated catalog (same verification as any app). */
 object SelfUpdate {
-    private const val REPO = "wingedpanther/openshelf"
-    private const val CERT = "e574aa49fb0463eaf1229ce48b2ab201b86f806f38bda0e162a057e5b42355c2"
-    private const val ICON = "https://raw.githubusercontent.com/$REPO/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
-    private const val EVERY = 12 * 60 * 60 * 1000L
-
-    var app by mutableStateOf<App?>(null)
-        private set
+    val app: App? get() = Catalog.apps.firstOrNull { it.pkg == BuildConfig.APPLICATION_ID }
 
     fun ready(ctx: Context): Boolean = app?.let { a -> Device.installed(ctx, a.pkg)?.let { it.versionCode < a.versionCode } } == true
 
     fun shouldPrompt(ctx: Context): Boolean =
-        ready(ctx) && app?.let { ignoredTag(ctx) != it.version } == true
+        Prefs.autoCheckSelf && ready(ctx) && app?.let { ignoredTag(ctx) != it.version } == true
 
     fun ignore(ctx: Context, tag: String) {
         selfPrefs(ctx).edit().putString("ignored", tag).apply()
@@ -256,36 +278,6 @@ object SelfUpdate {
     private fun ignoredTag(ctx: Context): String? = selfPrefs(ctx).getString("ignored", null)
 
     private fun selfPrefs(ctx: Context) = ctx.getSharedPreferences("self", Context.MODE_PRIVATE)
-
-    suspend fun check(ctx: Context) {
-        val prefs = ctx.getSharedPreferences("self", Context.MODE_PRIVATE)
-        val now = System.currentTimeMillis()
-        val fresh = now - prefs.getLong("at", 0) < EVERY
-        val cached = prefs.getString("release", null)?.takeIf { fresh }?.let { it to prefs.getString("repo", null) }
-        val (release, repo) = cached ?: withContext(Dispatchers.IO) {
-            runCatching { fetchText("https://api.github.com/repos/$REPO/releases/latest") to fetchText("https://api.github.com/repos/$REPO") }.getOrNull()
-        }?.also { (r, p) -> prefs.edit().putLong("at", now).putString("release", r).putString("repo", p).apply() } ?: return
-        runCatching { app = parse(ctx, JSONObject(release), repo?.let { JSONObject(it) }) }
-    }
-
-    private fun parse(ctx: Context, rel: JSONObject, repo: JSONObject?): App? {
-        val own = ctx.packageManager.getPackageInfo(ctx.packageName, 0)
-        val tag = rel.getString("tag_name")
-        val assets = rel.getJSONArray("assets")
-        val apk = (0 until assets.length()).map { assets.getJSONObject(it) }.firstOrNull { it.getString("name").endsWith(".apk") } ?: return null
-        val date = rel.getString("published_at").take(10)
-        val desc = repo?.optString("description").orEmpty()
-        return App(
-            id = "openshelf", repo = REPO, name = "Open Shelf", pkg = ctx.packageName,
-            versionCode = androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(own) + if (newer(tag.removePrefix("v"), own.versionName.orEmpty())) 1 else 0,
-            versionName = tag.removePrefix("v"), minSdk = 23, room = "App stores", note = desc, desc = desc,
-            maker = REPO.substringBefore('/'), stars = repo?.optInt("stargazers_count") ?: 0, licence = "GPL-3.0",
-            archived = false, streams = false, version = tag, date = date, certSha256 = CERT,
-            art = AppArt(null, null, ICON, emptyList()),
-            apks = listOf(Apk(apk.getString("name"), "any", apk.getString("browser_download_url"), apk.getLong("size"))),
-            releases = listOf(Release(tag, date)), forkOf = null, parentStars = 0,
-        )
-    }
 
     fun newer(a: String, b: String): Boolean {
         val x = a.split('.').map { it.toIntOrNull() ?: 0 }
@@ -299,14 +291,26 @@ object SelfUpdate {
 
 }
 
+private const val MAX_CATALOG_BYTES = 32L * 1024 * 1024
+
 fun fetchBytes(url: String): ByteArray {
     val conn = URL(url).openConnection() as HttpURLConnection
     return try {
         conn.connectTimeout = 15_000
         conn.readTimeout = 60_000
-        conn.setRequestProperty("User-Agent", "OpenShelf (+https://github.com/wingedpanther/openshelf)")
+        conn.setRequestProperty("User-Agent", Config.USER_AGENT)
         if (conn.responseCode !in 200..299) error("HTTP ${conn.responseCode}")
-        conn.inputStream.use { it.readBytes() }
+        conn.inputStream.use { input ->
+            val out = java.io.ByteArrayOutputStream()
+            val buf = ByteArray(64 * 1024)
+            while (true) {
+                val n = input.read(buf)
+                if (n < 0) break
+                out.write(buf, 0, n)
+                if (out.size() > MAX_CATALOG_BYTES) error("too large")
+            }
+            out.toByteArray()
+        }
     } finally {
         conn.disconnect()
     }
@@ -314,17 +318,15 @@ fun fetchBytes(url: String): ByteArray {
 
 class RateLimited(val until: Long) : java.io.IOException("GitHub rate limit")
 
-fun fetchText(url: String, token: String = if (url.startsWith(GitHub.API)) Prefs.githubToken else ""): String {
+fun fetchText(url: String): String {
     if (url.startsWith(GitHub.API) && GitHub.limited) throw RateLimited(GitHub.limitedUntil)
     val conn = URL(url).openConnection() as HttpURLConnection
     return try {
         conn.connectTimeout = 15_000
         conn.readTimeout = 15_000
         conn.setRequestProperty("Accept", "application/vnd.github+json")
-        conn.setRequestProperty("User-Agent", "OpenShelf (+https://github.com/wingedpanther/openshelf)")
-        if (token.isNotEmpty()) conn.setRequestProperty("Authorization", "Bearer $token")
+        conn.setRequestProperty("User-Agent", Config.USER_AGENT)
         val code = conn.responseCode
-        if (code == 401 && token.isNotEmpty()) return fetchText(url, "")
         if ((code == 403 || code == 429) && url.startsWith(GitHub.API) && conn.getHeaderField("X-RateLimit-Remaining") == "0") {
             val reset = conn.getHeaderField("X-RateLimit-Reset")?.toLongOrNull()?.times(1000) ?: (System.currentTimeMillis() + 60 * 60 * 1000L)
             GitHub.limitedUntil = reset
@@ -436,11 +438,14 @@ object GitHub {
         val html = Regex("<img[^>]+src=[\"']([^\"']+)[\"']", RegexOption.IGNORE_CASE).findAll(md).map { it.range.first to it.groupValues[1] }
         return (markdown + html).sortedBy { it.first }.map { resolve(repo, it.second) }
             .filter { url ->
-                !notShot.containsMatchIn(url) && (Regex("\\.(png|jpe?g|webp|gif)($|\\?)", RegexOption.IGNORE_CASE).containsMatchIn(url) ||
+                githubImage(url) && !notShot.containsMatchIn(url) && (Regex("\\.(png|jpe?g|webp|gif)($|\\?)", RegexOption.IGNORE_CASE).containsMatchIn(url) ||
                     "user-attachments/assets" in url || "user-images.githubusercontent.com" in url)
             }
             .distinct().take(8).toList()
     }
+
+    private fun githubImage(url: String): Boolean = CatalogRules.httpsUrl(url) &&
+        runCatching { java.net.URI(url).host }.getOrNull()?.let { it == "github.com" || it.endsWith(".githubusercontent.com") } == true
 
     private fun resolve(repo: String, src: String): String {
         val blob = Regex("^https?://github\\.com/([^/]+/[^/]+)/(?:blob|raw)/(.+?)(\\?.*)?$").find(src)
@@ -491,6 +496,13 @@ fun unsupported(app: App): String? {
         return str(R.string.unsupported_cpu, app.name, app.apks.map { abiLabel(it.abi) }.distinct().joinToString(", "), abiLabel(Build.SUPPORTED_ABIS.first()))
     }
     return null
+}
+
+/** The APK to install on this device, or null when no variant is compatible (never offer an incompatible one). */
+fun compatibleApk(app: App, supported: List<String> = Build.SUPPORTED_ABIS.toList(), sdk: Int = Build.VERSION.SDK_INT): Apk? {
+    if ((app.minSdk ?: 0) > sdk) return null
+    for (abi in supported) app.apks.firstOrNull { it.abi == abi }?.let { return it }
+    return app.apks.firstOrNull { it.abi == "universal" } ?: app.apks.firstOrNull { it.abi == "any" }
 }
 
 fun pickApk(app: App, supported: List<String> = Build.SUPPORTED_ABIS.toList()): Apk {
@@ -618,16 +630,31 @@ object Images {
         }
     }
 
+    private const val MAX_IMAGE_BYTES = 8L * 1024 * 1024
+
     private fun download(url: String, file: File) {
+        if (!CatalogRules.httpsUrl(url)) return
         val conn = (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 10_000
             readTimeout = 20_000
-            setRequestProperty("User-Agent", "OpenShelf (+https://github.com/wingedpanther/openshelf)")
+            setRequestProperty("User-Agent", Config.USER_AGENT)
         }
         try {
             if (conn.responseCode !in 200..299) return
             val part = File(file.path + ".part")
-            conn.inputStream.use { input -> part.outputStream().use { input.copyTo(it) } }
+            var total = 0L
+            conn.inputStream.use { input ->
+                part.outputStream().use { out ->
+                    val buf = ByteArray(32 * 1024)
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        total += n
+                        if (total > MAX_IMAGE_BYTES) { out.close(); part.delete(); return }
+                        out.write(buf, 0, n)
+                    }
+                }
+            }
             part.renameTo(file)
         } finally {
             conn.disconnect()
@@ -705,9 +732,10 @@ object Device {
 
     fun ownVersion(ctx: Context): String = ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName.orEmpty()
 
-    fun reportUrl(ctx: Context): String {
+    fun reportUrl(ctx: Context): String? {
+        if (Config.PROJECT_URL.isEmpty()) return null
         fun q(s: String) = java.net.URLEncoder.encode(s, "UTF-8")
-        return "https://github.com/wingedpanther/openshelf/issues/new?template=bug.yml&tv=${q(model)}&android=${q(android)}&cpu=${q(cpu)}&version=${q(ownVersion(ctx))}"
+        return "${Config.PROJECT_URL}/issues/new?tv=${q(model)}&android=${q(android)}&cpu=${q(cpu)}&version=${q(ownVersion(ctx))}"
     }
 
     fun freeBytes(ctx: Context): Long = StatFs(ctx.filesDir.path).availableBytes
@@ -737,25 +765,8 @@ object Prefs {
     var autoCheckSelf by mutableStateOf(true)
         private set
 
-    var githubToken by mutableStateOf("")
-        private set
-
-    fun saveGithubToken(token: String) {
-        githubToken = token.trim()
-        file.edit().putString("githubToken", githubToken).apply()
-    }
-
     var appSort by mutableIntStateOf(0)
         private set
-
-    val starSteps = listOf(10, 5, 0)
-    var minStars by mutableIntStateOf(10)
-        private set
-
-    fun nextStars() {
-        minStars = starSteps[(starSteps.indexOf(minStars) + 1) % starSteps.size]
-        file.edit().putInt("minStars", minStars).apply()
-    }
 
     fun toggleStreams() {
         hideStreams = !hideStreams
@@ -779,27 +790,12 @@ object Prefs {
     val dark: Boolean get() = when (theme) { 1 -> false; 2 -> true; else -> systemDark }
     private lateinit var file: android.content.SharedPreferences
 
-    val acceptedKeys = mutableStateMapOf<String, String>()
-
-    fun acceptKey(pkg: String, cert: String) {
-        acceptedKeys[pkg] = cert
-        file.edit().putString("key.$pkg", cert).apply()
-    }
-
-    fun forgetKey(pkg: String) {
-        acceptedKeys.remove(pkg)
-        file.edit().remove("key.$pkg").apply()
-    }
-
     fun init(ctx: Context) {
         file = ctx.getSharedPreferences("prefs", Context.MODE_PRIVATE)
-        file.all.forEach { (k, v) -> if (k.startsWith("key.") && v is String) acceptedKeys[k.removePrefix("key.")] = v }
         accent = file.getInt("accent", 0).coerceIn(accents.indices)
         theme = file.getInt("theme", 0).coerceIn(themes.indices)
         hideStreams = file.getBoolean("hideStreams", true)
-        minStars = file.getInt("minStars", 10).takeIf { it in starSteps } ?: 10
         autoCheckSelf = file.getBoolean("autoCheckSelf", true)
-        githubToken = file.getString("githubToken", "").orEmpty()
         appSort = file.getInt("appSort", 0).coerceIn(0..2)
         language = file.getInt("language", 0).coerceIn(languages.indices)
     }
@@ -809,7 +805,7 @@ object Prefs {
         file.edit().putInt("theme", theme).apply()
     }
 
-    val languages = listOf("", "en", "de", "zh-CN", "zh-TW", "ja", "es", "ar")
+    val languages = listOf("", "en", "ar")
     var language by mutableIntStateOf(0)
         private set
 

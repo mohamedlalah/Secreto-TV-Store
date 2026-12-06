@@ -1,4 +1,4 @@
-package io.github.wingedpanther.openshelf
+package com.secreto.tvstore
 
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -51,6 +51,7 @@ internal fun keyStatus(catalogCert: String?, installedCerts: Set<String>, accept
     else -> KeyStatus.DIFFERS
 }
 
+// Modified by SecretoTools, 2026: catalog-only installs and full APK verification (S-01). See NOTICE.md.
 object Installer {
     val jobs = mutableStateMapOf<String, Job>()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -70,19 +71,6 @@ object Installer {
     }
 
     fun start(ctx: Context, app: App) = Lock.guard { begin(ctx, app) }
-
-    fun startFile(ctx: Context, app: App, file: File) = Lock.guard {
-        val appCtx = ctx.applicationContext
-        if (busy(app.id) || !allowed(ctx, app.id)) return@guard
-        jobs[app.id] = Job.Checking
-        scope.launch {
-            try {
-                place(appCtx, app, file, ask = true)
-            } catch (e: Exception) {
-                jobs[app.id] = Job.Failed(e.message ?: str(R.string.err_generic))
-            }
-        }
-    }
 
     private fun allowed(ctx: Context, id: String): Boolean {
         if (canInstall(ctx)) return true
@@ -107,39 +95,82 @@ object Installer {
         return false
     }
 
-    private fun begin(ctx: Context, app: App) {
+    /** A verification failure. The file is deleted and nothing is installed. */
+    class Rejected(val failure: ApkVerify.Failure) : IOException(failure.name)
+
+    fun message(f: ApkVerify.Failure, app: App): String = when (f) {
+        ApkVerify.Failure.MISSING_HASH, ApkVerify.Failure.MALFORMED_HASH -> str(R.string.err_hash_missing, app.name)
+        ApkVerify.Failure.SIZE_MISMATCH, ApkVerify.Failure.HASH_MISMATCH -> str(R.string.err_hash_mismatch)
+        ApkVerify.Failure.UNREADABLE -> str(R.string.err_corrupt)
+        ApkVerify.Failure.PACKAGE_MISMATCH -> str(R.string.err_package, app.name)
+        ApkVerify.Failure.VERSION_MISMATCH -> str(R.string.err_version, app.name)
+        ApkVerify.Failure.DOWNGRADE -> str(R.string.err_downgrade, app.name)
+        ApkVerify.Failure.MISSING_CERT, ApkVerify.Failure.CERT_MISMATCH -> str(R.string.err_cert, app.name)
+        ApkVerify.Failure.INSTALLED_SIGNER_MISMATCH -> str(R.string.held_other_build, app.name)
+    }
+
+    private fun quarantine(file: File) {
+        File(file.path + ".part").delete()
+        file.delete()
+    }
+
+    private fun begin(ctx: Context, requested: App) {
         val appCtx = ctx.applicationContext
-        if (busy(app.id) || !allowed(ctx, app.id)) return
-        val apk = pickApk(app)
-        val file = File(Device.cacheDir(appCtx), "${app.id}-${app.version}-${apk.abi}.apk")
+        if (busy(requested.id)) return
+        val app = CatalogRules.trusted(Catalog.apps, requested)
+        if (app == null) {
+            jobs[requested.id] = Job.Failed(str(R.string.err_untrusted))
+            return
+        }
+        val apk = compatibleApk(app)
+        if (apk == null) {
+            jobs[app.id] = Job.Failed(unsupported(app) ?: str(R.string.err_incompatible))
+            return
+        }
+        ApkVerify.expectedHashProblem(apk.sha256)?.let { jobs[app.id] = Job.Failed(message(it, app)); return }
+        if (!allowed(ctx, app.id)) return
+        val file = File(Device.cacheDir(appCtx), "${app.id}-${app.versionCode}-${apk.abi}.apk")
         if (!room(appCtx, app.id, file, apk.size)) return
         jobs[app.id] = Job.Downloading(0, apk.size)
         scope.launch {
             try {
                 download(appCtx, apk, file) { done, total, speed -> jobs[app.id] = Job.Downloading(done, total, speed) }
-                place(appCtx, app, file)
+                place(appCtx, app, apk, file)
+            } catch (e: Rejected) {
+                quarantine(file)
+                jobs[app.id] = Job.Failed(message(e.failure, app))
             } catch (e: Exception) {
                 jobs[app.id] = Job.Failed(e.message ?: str(R.string.err_generic))
             }
         }
     }
 
-    private suspend fun place(appCtx: Context, app: App, file: File, ask: Boolean = false) {
+    private fun archiveOf(ctx: Context, file: File): ApkVerify.Archive? {
+        val pi = runCatching { ctx.packageManager.getPackageArchiveInfo(file.path, 0) }.getOrNull() ?: return null
+        return ApkVerify.Archive(pi.packageName, androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(pi), Device.archiveCerts(ctx, file))
+    }
+
+    private suspend fun place(appCtx: Context, app: App, apk: Apk, file: File) {
         jobs[app.id] = Job.Checking
-        val target = if (app.pkg.isNotEmpty()) app else withContext(Dispatchers.IO) {
-            val pi = appCtx.packageManager.getPackageArchiveInfo(file.path, 0) ?: throw IOException(str(R.string.err_incompatible))
-            Device.archiveCerts(appCtx, file).firstOrNull()?.let { direct[app.id] = ManualLink(app.repo, pi.packageName, it, app.version) }
-            Direct.found(app.id, pi.packageName, androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(pi))
-            app.copy(pkg = pi.packageName)
+        val failure = withContext(Dispatchers.IO) {
+            ApkVerify.checkFile(apk.sha256, apk.size, file)
+                ?: ApkVerify.checkArchive(app.pkg, app.versionCode, app.certSha256, archiveOf(appCtx, file),
+                    Device.installed(appCtx, app.pkg)?.let { ApkVerify.Current(it.versionCode, it.certs) })
         }
-        val held = withContext(Dispatchers.IO) { checkSignature(appCtx, target, file) }
-        if (held != null) {
-            jobs[app.id] = Job.Held(held.first, held.second)
+        if (failure == ApkVerify.Failure.INSTALLED_SIGNER_MISMATCH) {
+            val installed = Device.installed(appCtx, app.pkg)
+            val sibling = installed?.let { Catalog.sibling(app, it) }
+            quarantine(file)
+            jobs[app.id] = Job.Held(if (sibling != null) str(R.string.held_sibling, app.name, sibling.repo) else str(R.string.held_other_build, app.name))
             return
         }
+        if (failure != null) throw Rejected(failure)
+        expected[app.id] = apk.sha256!!
         jobs[app.id] = Job.Installing
         val session = try {
-            withContext(Dispatchers.IO) { commit(appCtx, target, file, ask) }
+            withContext(Dispatchers.IO) { commit(appCtx, app, apk, file) }
+        } catch (e: Rejected) {
+            throw e
         } catch (e: Exception) {
             if (!handOff(appCtx, app.id, file)) throw e
             null
@@ -163,6 +194,7 @@ object Installer {
     var onScreen = false
     private val current = HashMap<String, Int>()
     private val answered = HashSet<Int>()
+    private val expected = HashMap<String, String>()
 
     fun answered(session: Int) {
         answered.add(session)
@@ -171,7 +203,10 @@ object Installer {
     private class NonRetryable(msg: String) : IOException(msg)
 
     private suspend fun download(ctx: Context, apk: Apk, file: File, progress: (Long, Long, Long) -> Unit) {
-        if (file.exists() && file.length() == apk.size) return
+        if (file.exists()) {
+            if (withContext(Dispatchers.IO) { ApkVerify.checkFile(apk.sha256, apk.size, file) } == null) return
+            file.delete()
+        }
         file.parentFile?.mkdirs()
         val part = File(file.path + ".part")
         var attempt = 0
@@ -179,26 +214,30 @@ object Installer {
             try {
                 downloadAttempt(ctx, apk, part, progress)
                 if (!part.renameTo(file)) throw IOException(str(R.string.err_save))
-                return
+                break
             } catch (e: Exception) {
-                if (++attempt >= MAX_TRIES || e is NonRetryable) throw e
+                if (++attempt >= MAX_TRIES || e is NonRetryable || e is Rejected) throw e
                 delay(500L * (1L shl (attempt - 1)))
             }
         }
+        withContext(Dispatchers.IO) { ApkVerify.checkFile(apk.sha256, apk.size, file) }?.let { throw Rejected(it) }
     }
 
     private suspend fun downloadAttempt(ctx: Context, apk: Apk, part: File, progress: (Long, Long, Long) -> Unit) {
         withContext(Dispatchers.IO) {
+            if (apk.size > 0 && part.length() > apk.size) part.delete()
             val have = part.length()
+            if (!CatalogRules.httpsUrl(apk.url)) throw NonRetryable(str(R.string.err_untrusted))
             val conn = (URL(apk.url).openConnection() as HttpURLConnection).apply {
                 instanceFollowRedirects = true
                 connectTimeout = 15_000
                 readTimeout = 30_000
-                setRequestProperty("User-Agent", "OpenShelf (+https://github.com/wingedpanther/openshelf)")
+                setRequestProperty("User-Agent", Config.USER_AGENT)
                 if (have > 0) setRequestProperty("Range", "bytes=$have-")
             }
             try {
                 val code = conn.responseCode
+                if (conn.url.protocol != "https") throw NonRetryable(str(R.string.err_untrusted))
                 val resume = when {
                     code == HttpURLConnection.HTTP_PARTIAL -> true
                     code in 200..299 -> false
@@ -208,12 +247,7 @@ object Installer {
                 }
                 val base = if (resume) have else 0L
                 if (!resume) part.delete()
-                val remaining = conn.getHeaderField("Content-Length")?.toLongOrNull() ?: -1L
-                val total = when {
-                    remaining > 0 && resume -> base + remaining
-                    remaining > 0 -> remaining
-                    else -> apk.size
-                }
+                val total = apk.size
                 var done = base
                 var lastShown = base
                 var shownAt = System.nanoTime()
@@ -224,8 +258,12 @@ object Installer {
                         while (true) {
                             val n = input.read(buf)
                             if (n < 0) break
-                            out.write(buf, 0, n)
                             done += n
+                            if (total > 0 && done > total) {
+                                part.delete()
+                                throw Rejected(ApkVerify.Failure.SIZE_MISMATCH)
+                            }
+                            out.write(buf, 0, n)
                             val now = System.nanoTime()
                             val seconds = (now - shownAt) / 1e9
                             if (seconds >= 0.5) {
@@ -246,51 +284,46 @@ object Installer {
         }
     }
 
-    private fun checkSignature(ctx: Context, app: App, file: File): Pair<String, String?>? {
-        val fileCerts = Device.archiveCerts(ctx, file)
-        val installed = Device.installed(ctx, app.pkg)
-        val sibling = installed?.let { Catalog.sibling(app, it) }
-        return when (signatureRule(app.certSha256, fileCerts, installed?.certs, sibling?.repo, Prefs.acceptedKeys[app.pkg])) {
-            SignatureRule.OK -> null
-            SignatureRule.KEY_CHANGED -> {
-                val key = fileCerts.first()
-                str(R.string.held_key_changed, app.name) to key.takeIf { c -> signatureRule(app.certSha256, fileCerts, installed?.certs, sibling?.repo, c) == SignatureRule.OK }
-            }
-            SignatureRule.SIBLING -> str(R.string.held_sibling, app.name, sibling!!.repo) to null
-            SignatureRule.OTHER_BUILD -> str(R.string.held_other_build, app.name) to null
-        }
-    }
-
-    private fun commit(ctx: Context, app: App, file: File, ask: Boolean): Int {
+    /**
+     * Streams the verified file into the PackageInstaller session while hashing exactly the bytes written.
+     * If they differ from the catalog hash (file replaced after verification), the session is abandoned.
+     */
+    private fun commit(ctx: Context, app: App, apk: Apk, file: File): Int {
         val pi = ctx.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
-            if (app.pkg.isNotEmpty()) setAppPackageName(app.pkg)
+            setAppPackageName(app.pkg)
             setSize(file.length())
-            if (Build.VERSION.SDK_INT >= 31 && !ask) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+            // Documented API: Android only skips the prompt for updates of apps this store installed.
+            if (Build.VERSION.SDK_INT >= 31) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
         }
         val sessionId = pi.createSession(params)
-        pi.openSession(sessionId).use { session ->
-            session.openWrite("base.apk", 0, file.length()).use { out ->
-                file.inputStream().use { it.copyTo(out) }
-                session.fsync(out)
+        try {
+            pi.openSession(sessionId).use { session ->
+                val written = session.openWrite("base.apk", 0, file.length()).use { out ->
+                    val h = file.inputStream().use { ApkVerify.copyHashing(it, out) }
+                    session.fsync(out)
+                    h
+                }
+                if (!ApkVerify.sameHash(written, apk.sha256!!)) throw Rejected(ApkVerify.Failure.HASH_MISMATCH)
+                val intent = Intent(ctx, InstallResultReceiver::class.java).putExtra("appId", app.id).putExtra("apk", file.path).putExtra("session", sessionId)
+                val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
+                session.commit(PendingIntent.getBroadcast(ctx, sessionId, intent, flags).intentSender)
             }
-            val intent = Intent(ctx, InstallResultReceiver::class.java).putExtra("appId", app.id).putExtra("apk", file.path).putExtra("session", sessionId)
-            val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
-            session.commit(PendingIntent.getBroadcast(ctx, sessionId, intent, flags).intentSender)
+        } catch (e: Exception) {
+            runCatching { pi.abandonSession(sessionId) }
+            throw e
         }
         return sessionId
     }
 
+    /** Fallback to the system installer UI (API 24+ only), after re-checking the file hash. */
     fun handOff(ctx: Context, id: String, file: File): Boolean = runCatching {
+        if (Build.VERSION.SDK_INT < 24) error(str(R.string.err_blocked))
+        val sha = expected[id] ?: error(str(R.string.err_untrusted))
+        if (ApkVerify.checkFile(sha, -1, file) != null) error(str(R.string.err_hash_mismatch))
         val intent = Intent(Intent.ACTION_VIEW).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        if (Build.VERSION.SDK_INT >= 24) {
-            intent.setDataAndType(FileProvider.getUriForFile(ctx, "${ctx.packageName}.apks", file), "application/vnd.android.package-archive")
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        } else {
-            val dir = Device.sharedCacheDir(ctx)?.apply { mkdirs() } ?: error(str(R.string.err_blocked))
-            dir.listFiles()?.filter { System.currentTimeMillis() - it.lastModified() > 60 * 60 * 1000L }?.forEach { it.delete() }
-            intent.setDataAndType(Uri.fromFile(file.copyTo(File(dir, file.name), overwrite = true)), "application/vnd.android.package-archive")
-        }
+            .setDataAndType(FileProvider.getUriForFile(ctx, "${ctx.packageName}.apks", file), "application/vnd.android.package-archive")
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         ctx.startActivity(intent)
         jobs.remove(id)
     }.isSuccess
@@ -314,7 +347,7 @@ object Installer {
         }
         val shown = confirm != null && runCatching { ctx.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
         if (!shown) {
-            val apk = result.getStringExtra("apk")?.let(::File)
+            val apk = result.getStringExtra("apk")?.let(::File)?.takeIf { it.parentFile == Device.cacheDir(ctx) }
             if (apk == null || !handOff(ctx, id, apk)) failed(id, str(R.string.err_blocked))
             settled(ctx, id)
         }
@@ -326,11 +359,8 @@ object Installer {
         waiting.removeFirstOrNull()?.let { confirm(ctx, it) }
     }
 
-    private val direct = HashMap<String, ManualLink>()
-
     fun finished(ctx: Context, id: String) {
         jobs.remove(id)
-        direct.remove(id)?.let { ManualLinks.addInstalled(ctx, it.repo, it.pkg, it.cert, it.tag) }
         Device.tick++
     }
 
