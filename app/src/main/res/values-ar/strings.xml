@@ -293,14 +293,6 @@
     <string name="digest_action">هذا الأسبوع · %1$d</string>
     <string name="digest_title">حُدّثت هذا الأسبوع</string>
     <string name="digest_no_notes">لا توجد ملاحظات للإصدار.</string>
-    <plurals name="restore_found">
-        <item quantity="zero">لا تطبيقات من نسختك الاحتياطية</item>
-        <item quantity="one">تطبيق واحد من نسختك الاحتياطية</item>
-        <item quantity="two">تطبيقان من نسختك الاحتياطية</item>
-        <item quantity="few">%1$d تطبيقات من نسختك الاحتياطية</item>
-        <item quantity="many">%1$d تطبيقًا من نسختك الاحتياطية</item>
-        <item quantity="other">%1$d تطبيق من نسختك الاحتياطية</item>
-    </plurals>
     <string name="channel_update">تحديث جاهز: %1$s ← %2$s</string>
     <string name="github_limit">نفد حد GitHub لهذا الاتصال حتى %1$s. ستنتظر ملاحظات الإصدار والتثبيت عبر owner/repo حتى ذلك الوقت. رمز GitHub في الإعدادات يرفع الحد.</string>
     <string name="pack_held">معلّق، مفتاح مختلف</string>

@@ -55,21 +55,28 @@ class AbiTest {
         assertEquals("app-arm64-v8a.apk", pickApk(first, listOf("armeabi-v7a")).name)
     }
 
-    @Test fun pickApkFromListPrefersTheDevicesAbi() {
-        val list = listOf(apk("app-arm64-v8a.apk"), apk("app-armeabi-v7a.apk"), apk("app-universal.apk"))
-        assertEquals("app-armeabi-v7a.apk", ManualLinks.pickApkFromList(list, listOf("armeabi-v7a"))?.name)
+    // Replaced the three ManualLinks.pickApkFromList tests (feature removed) with compatibleApk tests.
+    @Test fun compatibleApkPrefersTheDevicesAbi() {
+        val a = app(apk("app-arm64-v8a.apk"), apk("app-armeabi-v7a.apk"), apk("app-universal.apk"))
+        assertEquals("app-armeabi-v7a.apk", compatibleApk(a, listOf("armeabi-v7a", "armeabi"), 34)?.name)
+        assertEquals("app-arm64-v8a.apk", compatibleApk(a, listOf("arm64-v8a", "armeabi-v7a"), 34)?.name)
     }
 
-    @Test fun pickApkFromListFallsBackToUniversalThenAny() {
-        val universal = listOf(apk("app-arm64-v8a.apk"), apk("app-release.apk"), apk("app-universal.apk"))
-        assertEquals("app-universal.apk", ManualLinks.pickApkFromList(universal, listOf("armeabi-v7a"))?.name)
-        val any = listOf(apk("app-arm64-v8a.apk"), apk("app-release.apk"))
-        assertEquals("app-release.apk", ManualLinks.pickApkFromList(any, listOf("armeabi-v7a"))?.name)
+    @Test fun compatibleApkFallsBackToUniversal() {
+        val a = app(apk("app-arm64-v8a.apk"), apk("app-universal.apk"))
+        assertEquals("app-universal.apk", compatibleApk(a, listOf("armeabi-v7a", "armeabi"), 34)?.name)
     }
 
-    @Test fun pickApkFromListHasNoFirstFallback() {
-        val list = listOf(apk("app-arm64-v8a.apk"), apk("app-x86_64.apk"))
-        assertNull(ManualLinks.pickApkFromList(list, listOf("armeabi-v7a")))
-        assertNull(ManualLinks.pickApkFromList(emptyList(), listOf("armeabi-v7a")))
+    @Test fun unsupportedArchitectureIsNotOffered() {
+        // 64-bit-only app on a 32-bit userspace TV (e.g. Chromecast with Google TV): nothing to install, no "first" fallback.
+        val a = app(apk("app-arm64-v8a.apk"), apk("app-x86_64.apk"))
+        assertNull(compatibleApk(a, listOf("armeabi-v7a", "armeabi"), 34))
+        assertNull(compatibleApk(app(), listOf("armeabi-v7a"), 34))
+    }
+
+    @Test fun tooNewAndroidIsNotOffered() {
+        val a = app(apk("app-universal.apk")).copy(minSdk = 30)
+        assertNull(compatibleApk(a, listOf("armeabi-v7a"), 28))
+        assertEquals("app-universal.apk", compatibleApk(a, listOf("armeabi-v7a"), 30)?.name)
     }
 }

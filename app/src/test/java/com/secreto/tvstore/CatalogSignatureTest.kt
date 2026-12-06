@@ -4,12 +4,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.security.KeyFactory
 import java.security.KeyPairGenerator
 import java.security.Signature
 import java.security.spec.ECGenParameterSpec
-import java.security.spec.X509EncodedKeySpec
-import java.util.Base64
 
 class CatalogSignatureTest {
     private val data = javaClass.getResource("/catalog.json")!!.readBytes()
@@ -47,9 +44,10 @@ class CatalogSignatureTest {
         assertFalse(CatalogUpdate.verify(data, ByteArray(70) { 0x30 }, pair.public))
     }
 
-    @Test fun theBuiltInKeyIsAnEcPublicKey() {
-        val field = CatalogUpdate::class.java.getDeclaredField("KEY").apply { isAccessible = true }
-        val key = KeyFactory.getInstance("EC").generatePublic(X509EncodedKeySpec(Base64.getDecoder().decode(field.get(null) as String)))
-        assertEquals("EC", key.algorithm)
+    // Upstream checked a hard-coded CatalogUpdate.KEY; keys now come from BuildConfig.CATALOG_KEYS.
+    @Test fun debugBuildTrustsOnlyTheTestKey() {
+        val keys = CatalogTrust.parseKeys(BuildConfig.CATALOG_KEYS)
+        assertEquals(setOf("test-dev-1"), keys.keys)
+        assertEquals("EC", keys.getValue("test-dev-1").algorithm)
     }
 }

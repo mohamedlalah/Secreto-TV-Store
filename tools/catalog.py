@@ -115,12 +115,12 @@ def problems(app):
 
 
 def abi_of(native):
-    """The catalog ABI for an APK from its native libraries: universal if it has none or several."""
+    """The catalog ABI for an APK from its native libraries. "universal" only when it has no native code or all four ABIs."""
+    if not native or ABIS - {"universal"} <= set(native):
+        return "universal"
     if len(native) == 1 and native[0] in ABIS:
         return native[0]
-    if not native or len(native) > 1:
-        return "universal"
-    fail(f"unsupported native ABI {native}")
+    fail(f"APK has native code for {native} only; list it with an explicit abi or use per-ABI APKs")
 
 
 def build(source, apk_dir, out, days):

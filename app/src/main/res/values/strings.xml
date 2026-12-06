@@ -270,10 +270,6 @@
     <string name="digest_action">This week · %1$d</string>
     <string name="digest_title">Updated this week</string>
     <string name="digest_no_notes">No release notes.</string>
-    <plurals name="restore_found">
-        <item quantity="one">%1$d app from your backup</item>
-        <item quantity="other">%1$d apps from your backup</item>
-    </plurals>
     <string name="channel_update">Update ready: %1$s → %2$s</string>
     <string name="github_limit">GitHub’s limit for this connection is used up until %1$s. Release notes and owner/repo installs wait until then. A GitHub token in Settings raises the limit.</string>
     <string name="pack_held">Held, key differs</string>
