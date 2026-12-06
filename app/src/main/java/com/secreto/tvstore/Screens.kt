@@ -438,7 +438,7 @@ private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String)
                                 Column(Modifier.padding(top = 11.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                     Fact(str(R.string.fact_version), "${L.wrap(a.version)}, ${L.wrap(Fmt.date(a.date))}")
                                     Fact(str(R.string.fact_licence), a.licence ?: str(R.string.licence_unknown))
-                                    Fact(str(R.string.fact_stars), Fmt.count(a.stars))
+                                    if (a.stars > 0) Fact(str(R.string.fact_stars), Fmt.count(a.stars))
                                 }
                             }
                         }
@@ -472,11 +472,11 @@ private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String)
                 if (official.isNotEmpty()) tiles(official) { it.maker } else { { item { SoonCard() } } }))
             if (recommended.isNotEmpty()) add(Shelf(str(R.string.row_recommended), str(R.string.row_recommended_sub), tiles(recommended) { it.maker }))
             if (openSource.isNotEmpty()) add(Shelf(str(R.string.row_opensource), str(R.string.row_opensource_sub), tiles(openSource) { it.licence ?: it.maker }))
-            if (tv.isNotEmpty()) add(Shelf(str(R.string.row_tv), str(R.string.row_tv_sub), tiles(tv) { "★ ${Fmt.stars(it.stars)}" }))
+            if (tv.isNotEmpty()) add(Shelf(str(R.string.row_tv), str(R.string.row_tv_sub), tiles(tv) { if (it.stars > 0) "★ ${Fmt.stars(it.stars)}" else it.maker }))
             if (packs.isNotEmpty()) add(Shelf(str(R.string.row_packs), str(R.string.row_packs_sub)) {
                 items(packs, key = { it.id }) { p -> PackCard(p) { pack = p } }
             })
-            if (fresh.isNotEmpty()) add(Shelf(str(R.string.row_new), str(R.string.row_new_sub), tiles(fresh) { "★ ${Fmt.stars(it.stars)}" }))
+            if (fresh.isNotEmpty()) add(Shelf(str(R.string.row_new), str(R.string.row_new_sub), tiles(fresh) { if (it.stars > 0) "★ ${Fmt.stars(it.stars)}" else it.maker }))
             if (trending.isNotEmpty()) add(Shelf(str(R.string.row_trending), Catalog.trendSince?.let { str(R.string.row_trending_sub, Fmt.shortDate(it)) }, tiles(trending) { "★ +${Fmt.count(it.trend)}" }))
             add(Shelf(str(R.string.row_recent), str(R.string.row_recent_sub), tiles(recent) { Fmt.shortDate(it.date) }))
             add(Shelf(str(R.string.row_categories), str(R.string.row_categories_sub)) {
@@ -867,7 +867,7 @@ private fun RoomPage(
         items(apps, key = { it.id }) { a ->
             val s = status(ctx, a)
             Tile(
-                a, s.ifEmpty { when (sort) { 1 -> Fmt.shortDate(a.date); 2 -> Fmt.downloads(a.downloads); else -> "★ ${Fmt.stars(a.stars)}" } }, s.isNotEmpty(),
+                a, s.ifEmpty { when (sort) { 1 -> Fmt.shortDate(a.date); 2 -> Fmt.downloads(a.downloads); else -> if (a.stars > 0) "★ ${Fmt.stars(a.stars)}" else a.maker } }, s.isNotEmpty(),
                 onFocus = { onFocusApp(a.id) },
                 requester = if (a.id == target) handoff.target else null,
             ) { openApp(a.id) }
@@ -982,7 +982,8 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
             Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
                 Row {
                     Prov(Icons.Calendar, str(R.string.prov_released), "${L.wrap(app.version)}, ${L.wrap(Fmt.date(app.date))}", Modifier.weight(1f))
-                    Prov(Icons.Star, str(R.string.fact_stars), Fmt.count(app.stars), Modifier.weight(1f))
+                    if (app.stars > 0) Prov(Icons.Star, str(R.string.fact_stars), Fmt.count(app.stars), Modifier.weight(1f))
+                    else Spacer(Modifier.weight(1f))
                 }
                 Row {
                     Prov(Icons.Scale, str(R.string.fact_licence), app.licence ?: str(R.string.licence_unknown), Modifier.weight(1f))

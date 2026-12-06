@@ -331,7 +331,7 @@
     <string name="compat_ok">متوافق (%1$s)</string>
     <string name="set_licences">التراخيص</string>
     <string name="licences_help">رخصة Secreto TV Store وأصله والمكوّنات مفتوحة المصدر التي يستخدمها.</string>
-    <string name="licences_text">Secreto TV Store برنامج حر مرخّص بموجب GNU General Public License v3.0. يمكنك الحصول على شيفرته المصدرية وإعادة توزيعها أو تعديلها وفق هذه الرخصة.\n\nوهو مبني على Open Shelf من wingedpanther، برخصة GPL-3.0: %1$s\n\nيستخدم AndroidX وJetpack Compose (Apache 2.0) وKotlin (Apache 2.0) وخطوطًا مرخّصة بـ SIL Open Font License 1.1. أسماء التطبيقات وأيقوناتها وصورها ملك لمطوّريها.</string>
+    <string name="licences_text">Secreto TV Store برنامج حر مرخّص بموجب GNU General Public License v3.0. يمكنك الحصول على شيفرته المصدرية وإعادة توزيعها أو تعديلها وفق هذه الرخصة.\n\nوهو مبني على Open Shelf من wingedpanther، برخصة GPL-3.0: %1$s\n\nيستخدم AndroidX وJetpack Compose (Apache 2.0) وKotlin (Apache 2.0) وخطوطًا مرخّصة بموجب رخصة SIL Open Font License (الإصدار 1.1). أسماء التطبيقات وأيقوناتها وصورها ملك لمطوّريها.</string>
     <string name="set_privacy">الخصوصية</string>
     <string name="privacy_value">بلا إعلانات أو تتبّع</string>
     <string name="privacy_help">ما يفعله Secreto TV Store وما لا يفعله ببياناتك.</string>
