@@ -12,3 +12,11 @@ keystore.properties
 tools/cache/
 __pycache__/
 /dist
+
+# Secreto TV Store: never commit production secrets
+*.p12
+*.pk8
+*.pem
+!catalog/dev/TEST-ONLY-catalog-key.pem
+*signing*.properties
+/catalog/site/

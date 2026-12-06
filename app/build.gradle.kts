@@ -1,3 +1,4 @@
+// Modified by SecretoTools, 2026 — based on Open Shelf (GPL-3.0), see NOTICE.md.
 import java.util.Properties
 
 plugins {
@@ -5,39 +6,90 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val keystore = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { f ->
-    Properties().apply { f.inputStream().use { load(it) } }
+// ---------------------------------------------------------------------------
+// Production signing (S-02). Release builds NEVER fall back to the debug key.
+// Provide a properties file OUTSIDE the repository:
+//   ./gradlew assembleRelease -Psecreto.signing=/secure/path/release-signing.properties
+// with storeFile, storePassword, keyAlias, keyPassword. See docs/SIGNING.md.
+// ---------------------------------------------------------------------------
+val signingFile: File? = (findProperty("secreto.signing") as String?)?.let { file(it) }
+val signingProps: Properties? = signingFile?.takeIf { it.isFile }?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
+val signingKeys = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+
+fun releaseSigningProblem(): String? {
+    if (signingFile == null) return "no -Psecreto.signing=<path to release-signing.properties> was given"
+    val p = signingProps ?: return "signing properties file not found: $signingFile"
+    signingKeys.firstOrNull { p.getProperty(it).isNullOrBlank() }?.let { return "signing property '$it' is missing or empty" }
+    val store = File(p.getProperty("storeFile")).let { if (it.isAbsolute) it else File(signingFile.parentFile, it.path) }
+    if (!store.isFile) return "keystore not found: $store"
+    if (store.canonicalPath.startsWith(rootDir.canonicalPath + File.separator)) return "keystore must be stored outside the repository: $store"
+    return null
+}
+
+// ---------------------------------------------------------------------------
+// Catalog trust. Debug trusts only the development TEST key; release trusts only
+// production keys passed with -Psecreto.catalogKeys and fails without them.
+// ---------------------------------------------------------------------------
+val devCatalogKeys = rootProject.file("catalog/dev/trusted-keys.txt").readText().trim()
+val releaseCatalogKeys = (findProperty("secreto.catalogKeys") as String?).orEmpty().trim()
+val releaseCatalogUrl = (findProperty("secreto.catalogUrl") as String?).orEmpty().trim()
+val projectUrl = (findProperty("secreto.projectUrl") as String?).orEmpty().trim()
+
+fun releaseCatalogProblem(): String? {
+    if (releaseCatalogKeys.isEmpty()) return "no -Psecreto.catalogKeys=<keyId=hexKey;...> was given"
+    val devIds = devCatalogKeys.split(';').map { it.substringBefore('=').trim() }
+    val devValues = devCatalogKeys.split(';').map { it.substringAfter('=').trim().lowercase() }
+    for (entry in releaseCatalogKeys.split(';')) {
+        val id = entry.substringBefore('=').trim()
+        val hex = entry.substringAfter('=', "").trim().lowercase()
+        if (id.isEmpty() || hex.isEmpty() || !hex.matches(Regex("[0-9a-f]+"))) return "malformed catalog key entry '$entry'"
+        if (id in devIds || hex in devValues || id.startsWith("test")) return "release builds must not trust the development test catalog key"
+    }
+    if (!releaseCatalogUrl.startsWith("https://")) return "-Psecreto.catalogUrl=https://... is required for release builds"
+    val assets = file("src/release/assets")
+    if (!File(assets, "catalog.json").isFile || !File(assets, "catalog.sig").isFile) return "src/release/assets/catalog.json and catalog.sig (production-signed) are required"
+    return null
 }
 
 android {
-    namespace = "io.github.wingedpanther.openshelf"
+    namespace = "com.secreto.tvstore"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "io.github.wingedpanther.openshelf"
+        applicationId = "com.secreto.tvstore"
         minSdk = 23
         targetSdk = 36
-        versionCode = 19
-        versionName = "0.12.1"
+        versionCode = 1
+        versionName = "0.1.0-alpha"
+        buildConfigField("String", "PROJECT_URL", "\"$projectUrl\"")
     }
 
     signingConfigs {
-        if (keystore != null) {
+        if (releaseSigningProblem() == null) {
             create("release") {
-                storeFile = file(keystore.getProperty("storeFile"))
-                storePassword = keystore.getProperty("storePassword")
-                keyAlias = keystore.getProperty("keyAlias")
-                keyPassword = keystore.getProperty("keyPassword")
+                val p = signingProps!!
+                storeFile = File(p.getProperty("storeFile")).let { if (it.isAbsolute) it else File(signingFile!!.parentFile, it.path) }
+                storePassword = p.getProperty("storePassword")
+                keyAlias = p.getProperty("keyAlias")
+                keyPassword = p.getProperty("keyPassword")
             }
         }
     }
 
     buildTypes {
+        debug {
+            // Development signing only (the SDK's local debug key). Never distributed.
+            buildConfigField("String", "CATALOG_URL", "\"\"")
+            buildConfigField("String", "CATALOG_KEYS", "\"$devCatalogKeys\"")
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // No fallback: null when production signing is not configured; the check below fails the build.
+            signingConfig = signingConfigs.findByName("release")
+            buildConfigField("String", "CATALOG_URL", "\"$releaseCatalogUrl\"")
+            buildConfigField("String", "CATALOG_KEYS", "\"$releaseCatalogKeys\"")
         }
     }
     compileOptions {
@@ -45,7 +97,24 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
     }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+}
+
+val checkReleaseConfig by tasks.registering {
+    group = "verification"
+    description = "Fails unless production signing and production catalog trust are configured."
+    doLast {
+        val problems = listOfNotNull(releaseSigningProblem(), releaseCatalogProblem())
+        if (problems.isNotEmpty()) {
+            throw GradleException("Release build refused:\n - " + problems.joinToString("\n - ") + "\nSee docs/SIGNING.md and docs/CATALOG.md.")
+        }
+    }
+}
+tasks.configureEach {
+    if (name == "preReleaseBuild") dependsOn(checkReleaseConfig)
 }
 
 dependencies {
