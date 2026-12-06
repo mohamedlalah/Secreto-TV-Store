@@ -14,20 +14,29 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - uses: gradle/actions/setup-gradle@v6
 
-      - name: Test and build
-        run: ./gradlew testDebugUnitTest assembleDebug
+      - name: Test, lint and build (debug)
+        run: ./gradlew testDebugUnitTest lintDebug assembleDebug
+
+      - name: Release build must refuse to run without signing
+        run: |
+          if ./gradlew assembleRelease; then echo "release build ran without signing config" >&2; exit 1; fi
+
+      - name: Validate dev catalog
+        run: python3 tools/catalog.py validate app/src/debug/assets/catalog.json
 
       - name: Upload test report
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: test-report
-          path: app/build/reports/tests/
+          path: app/build/reports/

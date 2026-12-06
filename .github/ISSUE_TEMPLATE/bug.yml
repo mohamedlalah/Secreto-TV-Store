@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Open Shelf doesn't work
+description: Something in Secreto TV Store doesn't work
 labels: [bug]
 body:
   - type: markdown
@@ -28,7 +28,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Open Shelf version
+      label: Secreto TV Store version
       description: Shown at the bottom of Settings
     validations:
       required: true
