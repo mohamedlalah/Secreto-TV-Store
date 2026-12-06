@@ -42,16 +42,16 @@ The exact diff: `git diff upstream-baseline-6513657 HEAD`.
 | added | `app/src/main/java/com/secreto/tvstore/Config.kt` |
 | added | `app/src/main/java/com/secreto/tvstore/Trust.kt` |
 | removed | `app/src/main/java/io/github/wingedpanther/openshelf/Companion.kt` |
-| moved and modified | `app/src/main/java/com/secreto/tvstore/Data.kt ← `app/src/main/java/io/github/wingedpanther/openshelf/Data.kt`
+| moved and modified | `app/src/main/java/com/secreto/tvstore/Data.kt` ← `app/src/main/java/io/github/wingedpanther/openshelf/Data.kt` |
 | removed | `app/src/main/java/io/github/wingedpanther/openshelf/Direct.kt` |
-| moved and modified | `app/src/main/java/com/secreto/tvstore/HomeRow.kt ← `app/src/main/java/io/github/wingedpanther/openshelf/HomeRow.kt`
-| moved and modified | `app/src/main/java/com/secreto/tvstore/Installer.kt ← `app/src/main/java/io/github/wingedpanther/openshelf/Installer.kt`
-| moved and modified | `app/src/main/java/com/secreto/tvstore/Lock.kt ← `app/src/main/java/io/github/wingedpanther/openshelf/Lock.kt`
-| moved and modified | `app/src/main/java/com/secreto/tvstore/MainActivity.kt ← `app/src/main/java/io/github/wingedpanther/openshelf/MainActivity.kt`
+| moved and modified | `app/src/main/java/com/secreto/tvstore/HomeRow.kt` ← `app/src/main/java/io/github/wingedpanther/openshelf/HomeRow.kt` |
+| moved and modified | `app/src/main/java/com/secreto/tvstore/Installer.kt` ← `app/src/main/java/io/github/wingedpanther/openshelf/Installer.kt` |
+| moved and modified | `app/src/main/java/com/secreto/tvstore/Lock.kt` ← `app/src/main/java/io/github/wingedpanther/openshelf/Lock.kt` |
+| moved and modified | `app/src/main/java/com/secreto/tvstore/MainActivity.kt` ← `app/src/main/java/io/github/wingedpanther/openshelf/MainActivity.kt` |
 | removed | `app/src/main/java/io/github/wingedpanther/openshelf/ManualLinks.kt` |
-| moved and modified | `app/src/main/java/com/secreto/tvstore/Screens.kt ← `app/src/main/java/io/github/wingedpanther/openshelf/Screens.kt`
-| moved and modified | `app/src/main/java/com/secreto/tvstore/Tls.kt ← `app/src/main/java/io/github/wingedpanther/openshelf/Tls.kt`
-| moved and modified | `app/src/main/java/com/secreto/tvstore/Ui.kt ← `app/src/main/java/io/github/wingedpanther/openshelf/Ui.kt`
+| moved and modified | `app/src/main/java/com/secreto/tvstore/Screens.kt` ← `app/src/main/java/io/github/wingedpanther/openshelf/Screens.kt` |
+| moved and modified | `app/src/main/java/com/secreto/tvstore/Tls.kt` ← `app/src/main/java/io/github/wingedpanther/openshelf/Tls.kt` |
+| moved and modified | `app/src/main/java/com/secreto/tvstore/Ui.kt` ← `app/src/main/java/io/github/wingedpanther/openshelf/Ui.kt` |
 | removed | `app/src/main/res/drawable-nodpi/mark.png` |
 | removed | `app/src/main/res/drawable-nodpi/mark_dark.png` |
 | removed | `app/src/main/res/drawable-xhdpi/banner.png` |
@@ -72,18 +72,18 @@ The exact diff: `git diff upstream-baseline-6513657 HEAD`.
 | added | `app/src/test/java/com/secreto/tvstore/CatalogRulesTest.kt` |
 | added | `app/src/test/java/com/secreto/tvstore/CatalogTrustTest.kt` |
 | added | `app/src/test/java/com/secreto/tvstore/DisabledFeaturesTest.kt` |
-| moved and modified | `app/src/test/java/com/secreto/tvstore/AbiTest.kt ← `app/src/test/java/io/github/wingedpanther/openshelf/AbiTest.kt`
-| moved and modified | `app/src/test/java/com/secreto/tvstore/CatalogParseTest.kt ← `app/src/test/java/io/github/wingedpanther/openshelf/CatalogParseTest.kt`
-| moved and modified | `app/src/test/java/com/secreto/tvstore/CatalogSignatureTest.kt ← `app/src/test/java/io/github/wingedpanther/openshelf/CatalogSignatureTest.kt`
-| moved and modified | `app/src/test/java/com/secreto/tvstore/DownloadTest.kt ← `app/src/test/java/io/github/wingedpanther/openshelf/DownloadTest.kt`
-| moved and modified | `app/src/test/java/com/secreto/tvstore/GitHubCacheTest.kt ← `app/src/test/java/io/github/wingedpanther/openshelf/GitHubCacheTest.kt`
-| moved and modified | `app/src/test/java/com/secreto/tvstore/KeyStatusTest.kt ← `app/src/test/java/io/github/wingedpanther/openshelf/KeyStatusTest.kt`
-| moved and modified | `app/src/test/java/com/secreto/tvstore/ListedAsTest.kt ← `app/src/test/java/io/github/wingedpanther/openshelf/ListedAsTest.kt`
-| moved and modified | `app/src/test/java/com/secreto/tvstore/NewsTest.kt ← `app/src/test/java/io/github/wingedpanther/openshelf/NewsTest.kt`
+| moved and modified | `app/src/test/java/com/secreto/tvstore/AbiTest.kt` ← `app/src/test/java/io/github/wingedpanther/openshelf/AbiTest.kt` |
+| moved and modified | `app/src/test/java/com/secreto/tvstore/CatalogParseTest.kt` ← `app/src/test/java/io/github/wingedpanther/openshelf/CatalogParseTest.kt` |
+| moved and modified | `app/src/test/java/com/secreto/tvstore/CatalogSignatureTest.kt` ← `app/src/test/java/io/github/wingedpanther/openshelf/CatalogSignatureTest.kt` |
+| moved and modified | `app/src/test/java/com/secreto/tvstore/DownloadTest.kt` ← `app/src/test/java/io/github/wingedpanther/openshelf/DownloadTest.kt` |
+| moved and modified | `app/src/test/java/com/secreto/tvstore/GitHubCacheTest.kt` ← `app/src/test/java/io/github/wingedpanther/openshelf/GitHubCacheTest.kt` |
+| moved and modified | `app/src/test/java/com/secreto/tvstore/KeyStatusTest.kt` ← `app/src/test/java/io/github/wingedpanther/openshelf/KeyStatusTest.kt` |
+| moved and modified | `app/src/test/java/com/secreto/tvstore/ListedAsTest.kt` ← `app/src/test/java/io/github/wingedpanther/openshelf/ListedAsTest.kt` |
+| moved and modified | `app/src/test/java/com/secreto/tvstore/NewsTest.kt` ← `app/src/test/java/io/github/wingedpanther/openshelf/NewsTest.kt` |
 | removed | `app/src/test/java/io/github/wingedpanther/openshelf/RepoParseTest.kt` |
-| moved and modified | `app/src/test/java/com/secreto/tvstore/SignatureRulesTest.kt ← `app/src/test/java/io/github/wingedpanther/openshelf/SignatureRulesTest.kt`
-| moved and modified | `app/src/test/java/com/secreto/tvstore/SortTest.kt ← `app/src/test/java/io/github/wingedpanther/openshelf/SortTest.kt`
-| moved and modified | `app/src/test/java/com/secreto/tvstore/VersionTest.kt ← `app/src/test/java/io/github/wingedpanther/openshelf/VersionTest.kt`
+| moved and modified | `app/src/test/java/com/secreto/tvstore/SignatureRulesTest.kt` ← `app/src/test/java/io/github/wingedpanther/openshelf/SignatureRulesTest.kt` |
+| moved and modified | `app/src/test/java/com/secreto/tvstore/SortTest.kt` ← `app/src/test/java/io/github/wingedpanther/openshelf/SortTest.kt` |
+| moved and modified | `app/src/test/java/com/secreto/tvstore/VersionTest.kt` ← `app/src/test/java/io/github/wingedpanther/openshelf/VersionTest.kt` |
 | removed | `art/mark.svg` |
 | added | `catalog/dev/TEST-ONLY-catalog-key.pem` |
 | added | `catalog/dev/source.json` |
