@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="tagline">اكتشف. ثبّت. حدّث.</string>
     <string name="tab_discover">استكشف</string>
     <string name="tab_categories">الأقسام</string>
     <string name="tab_search">بحث</string>
@@ -52,7 +53,7 @@
     <string name="action_update">تحديث</string>
     <string name="action_open">فتح</string>
 
-    <string name="err_allow_install">اسمح لتطبيق Open Shelf بتثبيت التطبيقات، ثم اضغط «تثبيت» مرة أخرى.</string>
+    <string name="err_allow_install">اسمح لتطبيق Secreto TV Store بتثبيت التطبيقات، ثم اضغط «تثبيت» مرة أخرى.</string>
     <string name="err_allow_install_stuck">إذا لم يعمل زر السماح، نفّذ هذا الأمر من الكمبيوتر: adb shell appops set %1$s REQUEST_INSTALL_PACKAGES allow</string>
     <string name="err_generic">حدث خطأ. حاول مرة أخرى.</string>
     <string name="err_download_http">فشل التنزيل (خطأ %1$d). حاول مرة أخرى.</string>
@@ -61,7 +62,6 @@
     <string name="err_conflict">النسخة المثبّتة حالياً موقّعة من مصدر مختلف. احذفها أولاً ثم ثبّتها من هنا.</string>
     <string name="err_storage">لا توجد مساحة تخزين كافية على الشاشة.</string>
     <string name="err_incompatible">هذه النسخة لا تعمل على شاشتك.</string>
-    <string name="held_key_changed">توقيع هذا التحديث يختلف عن التوقيع المسجّل لتطبيق %1$s. تم إيقاف التحديث مؤقتاً للمراجعة.</string>
     <string name="held_sibling">تطبيق %1$s المثبّت على الشاشة هو نسخة %2$s. احذفه أولاً ثم ثبّت هذه النسخة.</string>
     <string name="held_other_build">تطبيق %1$s المثبّت حالياً من مطوّر آخر، ونظام أندرويد لا يستطيع تحديثه بهذا الملف.</string>
 
@@ -77,7 +77,7 @@
     <string name="view_app">عرض التطبيق</string>
     <string name="row_tv">تطبيقات مصمّمة للتلفزيون</string>
     <string name="row_tv_sub">تتضمّن صوراً مخصّصة للتلفزيون</string>
-    <string name="row_new">جديد في Open Shelf</string>
+    <string name="row_new">جديد في Secreto TV Store</string>
     <string name="row_new_sub">أُضيفت خلال آخر شهرين</string>
     <string name="news_one">تطبيق جديد: %1$s.</string>
     <plurals name="news_many">
@@ -120,8 +120,6 @@
     <string name="sig_checked">تم التحقّق من مطابقته لتوقيع المطوّر قبل التثبيت</string>
     <string name="sig_mismatch">يختلف عن توقيع المطوّر الأصلي. تم إيقاف التحديثات.</string>
     <string name="sig_ignored">تم تجاهله لهذا التطبيق. ينبّه مجدداً عند تغيّره.</string>
-    <string name="key_ignore">تجاهل لهذا التطبيق</string>
-    <string name="key_check_on">إعادة تفعيل الفحص</string>
     <string name="sig_sibling">شاشتك فيها نسخة %1$s. احذفها لتتمكّن من التحوّل لهذه النسخة.</string>
     <string name="sig_matches">مطابق لتوقيع المطوّر</string>
     <string name="file_picked_any">الملف المختار والمتوافق مع جميع الشاشات</string>
@@ -160,7 +158,7 @@
         <item quantity="other">%1$d تحديث جاهز</item>
     </plurals>
     <string name="held_count">بانتظار المراجعة: %1$d</string>
-    <string name="from_shelf_count">%1$d من Open Shelf</string>
+    <string name="from_shelf_count">%1$d من Secreto TV Store</string>
     <plurals name="other_apps">
         <item quantity="zero">لا توجد تطبيقات أخرى على شاشتك</item>
         <item quantity="one">تطبيق آخر على شاشتك</item>
@@ -170,8 +168,8 @@
         <item quantity="other">%1$d تطبيق آخر على شاشتك</item>
     </plurals>
     <string name="update_all">تحديث الكل</string>
-    <string name="section_from_shelf">مثبّتة من Open Shelf</string>
-    <string name="mine_empty">التطبيقات التي تثبّتها من Open Shelf تظهر هنا مع تحديثاتها.</string>
+    <string name="section_from_shelf">مثبّتة من Secreto TV Store</string>
+    <string name="mine_empty">التطبيقات التي تثبّتها من Secreto TV Store تظهر هنا مع تحديثاتها.</string>
     <string name="find_app">ابحث عن تطبيق</string>
     <string name="held_sub">%1$s · توقيعه مختلف</string>
     <string name="update_held">التحديث معلّق</string>
@@ -180,9 +178,9 @@
     <string name="up_to_date">محدّث لآخر إصدار</string>
     <string name="details">التفاصيل</string>
     <string name="section_other">تطبيقات أخرى على شاشتك</string>
-    <string name="not_in_list">غير موجودة في قائمة Open Shelf</string>
-    <string name="other_listed">لدى Open Shelf نسخة خاصة به</string>
-    <string name="other_view">عرض في Open Shelf</string>
+    <string name="not_in_list">غير موجودة في قائمة Secreto TV Store</string>
+    <string name="other_listed">لدى Secreto TV Store نسخة خاصة به</string>
+    <string name="other_view">عرض في Secreto TV Store</string>
 
     <string name="set_accent">لون التمييز</string>
     <string name="set_accent_help">يغيّر لون إطار التحديد بالريموت، والأزرار، وعلامة التطبيقات المثبّتة. اضغط OK لتجربة اللون التالي.</string>
@@ -190,21 +188,19 @@
     <string name="set_language">اللغة</string>
     <string name="set_language_help">خيار «تلقائي حسب لغة الشاشة» يختار لغة شاشتك إن كانت مدعومة، وإلا يعرض الإنجليزية. وصف التطبيقات يبقى بالإنجليزية. اضغط OK للتبديل.</string>
     <string name="set_appearance_help">«فاتح» يعطيك واجهة بيضاء مشرقة، و«داكن» مريح للعين ليلاً. «تلقائي» يتبع إعداد شاشتك. اضغط OK للتبديل.</string>
-    <string name="set_install">السماح لـ Open Shelf بتثبيت التطبيقات</string>
+    <string name="set_install">السماح لـ Secreto TV Store بتثبيت التطبيقات</string>
     <string name="allowed">مسموح</string>
     <string name="not_allowed">غير مسموح بعد</string>
     <string name="set_install_help">يطلب منك النظام السماح مرة واحدة فقط. بعدها يستطيع المتجر تثبيت التطبيقات وتحديثها، مع بقاء شاشة التأكيد عند كل تثبيت.</string>
     <string name="set_apk">نوع ملف التثبيت (APK)</string>
     <string name="apk_auto">تلقائي · %1$s</string>
-    <string name="set_apk_help">كثير من التطبيقات توفّر أكثر من ملف حسب معالج الشاشة. يختار Open Shelf الملف المناسب لشاشتك تلقائياً. المدعوم هنا: %1$s.</string>
+    <string name="set_apk_help">كثير من التطبيقات توفّر أكثر من ملف حسب معالج الشاشة. يختار Secreto TV Store الملف المناسب لشاشتك تلقائياً. المدعوم هنا: %1$s.</string>
     <string name="set_key">إذا تغيّر توقيع التطبيق</string>
     <string name="set_key_value">إيقاف التحديث مؤقتاً</string>
-    <string name="set_key_help">كل إصدار يوقّعه مطوّره. إذا نزل تحديث بتوقيع مختلف، يحتفظ المتجر بنسختك الحالية ولا يثبّته حمايةً لك. للسماح بتطبيق واحد رغم ذلك، افتح صفحته واختر «تجاهل لهذا التطبيق».</string>
+    <string name="set_key_help">كل إصدار يوقّعه مطوّره. لا يثبّت Secreto TV Store إلا ملفًا تطابق شهادة توقيعه الشهادة المسجّلة في قائمته المُراجَعة، ولا يستبدل تطبيقًا مثبّتًا بنسخة موقّعة من جهة أخرى.</string>
     <string name="set_catalog">فهرس التطبيقات</string>
     <string name="catalog_value">عدد التطبيقات: %1$s · %2$s</string>
-    <string name="catalog_help">كل تطبيقات Android TV على GitHub التي تنشر ملف APK وصدر لها إصدار خلال آخر 3 سنوات. فُحصت في %1$s. يُنزّل Open Shelf قائمة جديدة كل أسبوع ويتحقق من توقيعها قبل استخدامها.</string>
-    <string name="set_stars">إخفاء التطبيقات التي نجومها أقل من</string>
-    <string name="set_stars_help">يبعد التطبيقات الجديدة جداً أو قليلة الاستخدام عن صفحة «استكشف». تم إخفاء %1$s تطبيق، ويمكنك إيجادها بالبحث عن اسمها.</string>
+    <string name="catalog_help">قائمة قصيرة ومُراجَعة من تطبيقات Android TV، موقّعة من Secreto TV Store. فُحصت في %1$s. يرفض المتجر أي قائمة لا يمكن التحقق من توقيعها أو حداثتها أو محتواها.</string>
     <string name="set_streams">إخفاء تطبيقات البث والقنوات (IPTV)</string>
     <string name="streams_on">مفعّل · تم إخفاء %1$s</string>
     <string name="streams_off">معطّل</string>
@@ -213,32 +209,19 @@
     <string name="cache_value">%1$s · مسح</string>
     <string name="set_cache_help">ملفات APK التي نزّلتها تُحفظ هنا لتعيد تثبيتها دون تنزيلها مجدداً. اضغط OK لمسحها.</string>
     <string name="set_about">حول التطبيق</string>
-    <string name="about_value">Open Shelf %1$s</string>
-    <string name="about_help">تطبيق Open Shelf مفتوح المصدر برخصة GPL-3.0 على github.com/wingedpanther/openshelf. أسماء التطبيقات وصورها وإصداراتها مأخوذة من صفحاتها على GitHub.</string>
+    <string name="about_value">Secreto TV Store %1$s</string>
+    <string name="about_help">تطبيق Secreto TV Store مفتوح المصدر برخصة GPL-3.0، وهو مبني على مشروع Open Shelf من wingedpanther (%1$s) المرخّص أيضًا بـ GPL-3.0. أسماء التطبيقات وصورها وإصداراتها مأخوذة من مصادرها الرسمية.</string>
     <string name="settings_footer">الإصدار %1$s · عدد التطبيقات: %2$s</string>
 
     <string name="self_update_title">يتوفّر تحديث جديد</string>
-    <string name="self_update_body">يتوفّر الإصدار %2$s من Open Shelf. إصدارك الحالي %1$s.</string>
+    <string name="self_update_body">يتوفّر الإصدار %2$s من Secreto TV Store. إصدارك الحالي %1$s.</string>
     <string name="self_update_later">لاحقاً</string>
-    <string name="set_self_update">التحقّق من تحديثات Open Shelf</string>
+    <string name="set_self_update">التحقّق من تحديثات Secreto TV Store</string>
     <string name="set_self_update_help">يفحص GitHub عند فتح التطبيق إن نزل إصدار جديد، ويستأذنك قبل تنزيل أي شيء.</string>
     <string name="on">مفعّل</string>
     <string name="off">معطّل</string>
-    <string name="set_discord">مجتمع Discord</string>
-    <string name="discord_value">انضم</string>
-    <string name="discord_help">للأسئلة واقتراح التطبيقات وأخبار التحديثات. أما المشاكل البرمجية فتُرسل في صفحة Issues على GitHub.</string>
-    <string name="discord_title">انضم لمجتمع Open Shelf على Discord</string>
-    <string name="discord_body">امسح الرمز بكاميرا جوالك، أو اكتب الرابط أدناه.</string>
     <string name="action_close">إغلاق</string>
     <string name="whats_new">الجديد في %1$s</string>
-    <string name="older_title">تثبيت %1$s؟</string>
-    <string name="older_checking">جارٍ البحث عن هذا الإصدار في GitHub…</string>
-    <string name="older_install_body">يقوم Open Shelf بتنزيل %1$s من صفحة الإصدارات في GitHub وتثبيته، بعد التحقّق من التوقيع كأي تحديث.</string>
-    <string name="older_uninstall_body">الإصدار %2$s من %1$s مثبّت حالياً. للرجوع إلى %3$s، احذف النسخة الحالية أولاً (ستُحذف بياناتها وإعداداتها)، ثم اختر %3$s مجدداً.</string>
-    <string name="older_uninstall">احذف النسخة الحالية أولاً</string>
-    <string name="older_no_apk">هذا الإصدار لا يحتوي على ملف APK يمكن للمتجر تثبيته.</string>
-    <string name="older_failed">تعذّر الاتصال بـ GitHub. حاول مرة أخرى بعد دقيقة.</string>
-    <string name="action_cancel">إلغاء</string>
     <string name="whats_new_short">ما الجديد</string>
     <string name="permissions_title">الأذونات المطلوبة</string>
     <string name="permissions_action">الأذونات</string>
@@ -262,26 +245,12 @@
     <string name="perm_record_audio">الميكروفون</string>
     <string name="perm_overlay">الظهور فوق التطبيقات الأخرى</string>
     <string name="perm_query_packages">رؤية كل التطبيقات المثبّتة</string>
-    <string name="link_action">ربط</string>
-    <string name="link_cancel">إلغاء</string>
-    <string name="link_confirm">تحقّق واربط</string>
-    <string name="link_err_abi">لا يوجد ملف APK يناسب معالج شاشتك.</string>
-    <string name="link_err_cert">شهادة توقيع ملف APK لا تطابق التطبيق المثبّت.</string>
-    <string name="link_err_duplicate">هذا المستودع مربوط بالفعل.</string>
-    <string name="link_err_no_apk">هذا الإصدار لا يحتوي على ملفات APK.</string>
-    <string name="link_err_package">اسم حزمة ملف APK لا يطابق التطبيق المثبّت.</string>
-    <string name="link_err_release">لم يُعثر على إصدار لهذا المستودع.</string>
-    <string name="link_err_url">هذا ليس عنوان مستودع GitHub صالحاً.</string>
-    <string name="link_hint">github.com/owner/repo</string>
-    <string name="link_title">ربط مستودع على GitHub</string>
-    <string name="link_unlink">إلغاء الربط</string>
-    <string name="link_working">جارٍ التحقّق…</string>
     <string name="unsupported_title">لا يمكن التثبيت على هذا التلفاز</string>
     <string name="unsupported_android">يتطلب %1$s إصدار %2$s أو أحدث. هذا التلفاز يعمل بإصدار %3$s.</string>
     <string name="unsupported_cpu">لا يتوفر %1$s إلا لمعالجات %2$s. معالج هذا التلفاز %3$s.</string>
-    <string name="err_install_timeout">لم يستجب أندرويد، لذلك توقف Open Shelf عن الانتظار. بعض أجهزة التلفاز تمنع التثبيت الذي تبدأه التطبيقات. حاول مرة أخرى، أو ثبّت ملف APK من الكمبيوتر باستخدام adb.</string>
+    <string name="err_install_timeout">لم يستجب أندرويد، لذلك توقف Secreto TV Store عن الانتظار. بعض أجهزة التلفاز تمنع التثبيت الذي تبدأه التطبيقات. حاول مرة أخرى، أو ثبّت ملف APK من الكمبيوتر باستخدام adb.</string>
     <string name="set_report">الإبلاغ عن مشكلة</string>
-    <string name="report_help">يعرض رمزًا تمسحه بهاتفك. يفتح بلاغًا جديدًا على GitHub وفيه طراز التلفاز وإصدار أندرويد وإصدار Open Shelf مكتوبة مسبقًا.</string>
+    <string name="report_help">يعرض رمزًا تمسحه بهاتفك. يفتح بلاغًا جديدًا وفيه طراز التلفاز وإصدار أندرويد وإصدار Secreto TV Store مكتوبة مسبقًا.</string>
     <string name="report_title">الإبلاغ عن مشكلة</string>
     <string name="report_body">امسح الرمز بكاميرا هاتفك. سيفتح بلاغًا جديدًا على GitHub بهذه التفاصيل. ثم صف ما حدث.</string>
     <string name="report_tv">التلفاز</string>
@@ -298,16 +267,15 @@
     <string name="help_title">اسمح لهذا التلفاز بتثبيت التطبيقات</string>
     <string name="help_step1">افتح إعدادات التلفاز وابحث عن مصادر غير معروفة أو تثبيت تطبيقات غير معروفة.</string>
     <string name="help_step2">في Google TV تجده في التطبيقات > الأمان والقيود. وفي أجهزة Android TV الأخرى في إعدادات الجهاز > الأمان والقيود.</string>
-    <string name="help_step3">فعّله لـ Open Shelf، ثم ارجع واضغط تثبيت مرة أخرى.</string>
+    <string name="help_step3">فعّله لـ Secreto TV Store، ثم ارجع واضغط تثبيت مرة أخرى.</string>
     <string name="help_fire">في Fire TV تجده في My Fire TV > خيارات المطور > تثبيت تطبيقات غير معروفة.</string>
     <string name="help_operator">أجهزة مزودي التلفاز والإنترنت كثيرًا ما تمنع التثبيت من التطبيقات. إن لم تنجح الخطوات أعلاه، ثبّت ملف APK من الكمبيوتر باستخدام adb.</string>
-    <string name="help_more">امسح الرمز لمزيد من المساعدة على هاتفك</string>
     <string name="pin_enter">أدخل رمز PIN الأبوي</string>
     <string name="pin_wait">محاولات كثيرة. انتظر %1$d ث</string>
     <string name="pin_short">استخدم 4 أرقام على الأقل</string>
     <string name="pin_wrong">رمز PIN خاطئ</string>
     <string name="set_pin">رمز PIN الأبوي</string>
-    <string name="set_pin_help">يطلب رمز PIN قبل تثبيت أي تطبيق أو تحديثه أو إلغاء تثبيته. بعد إدخال الرمز الصحيح لا يطلبه Open Shelf مرة أخرى لمدة 10 دقائق. اضغط OK لتعيينه أو إزالته.</string>
+    <string name="set_pin_help">يطلب رمز PIN قبل تثبيت أي تطبيق أو تحديثه أو إلغاء تثبيته. بعد إدخال الرمز الصحيح لا يطلبه Secreto TV Store مرة أخرى لمدة 10 دقائق. اضغط OK لتعيينه أو إزالته.</string>
     <string name="pin_turn_off">أدخل الرمز لإيقافه</string>
     <string name="pin_new">اختر رمز PIN من 4 إلى 6 أرقام</string>
     <string name="pin_again">أدخل الرمز نفسه مرة أخرى</string>
@@ -322,17 +290,6 @@
     <string name="pack_install">تثبيت %1$d · %2$s</string>
     <string name="pack_failed">لم يُثبَّت</string>
     <string name="unsupported_short">لا يعمل هنا</string>
-    <string name="set_backup">نسخ تطبيقاتي احتياطيًا</string>
-    <string name="backup_help">يعرض رمزًا لكل تطبيق ثبّته من Open Shelf. احفظه على هاتفك، ثم اكتبه في استعادة التطبيقات على تلفاز جديد.</string>
-    <string name="set_restore">استعادة التطبيقات</string>
-    <string name="restore_value">أدخل الرموز</string>
-    <string name="restore_help">اكتب الرموز من النسخة الاحتياطية وسيعرض Open Shelf تلك التطبيقات جاهزة للتثبيت.</string>
-    <string name="backup_title">تطبيقاتك</string>
-    <string name="backup_body">امسح رمز QR لتحفظ القائمة على هاتفك، أو دوّن الرموز. على تلفاز جديد افتح الإعدادات ثم استعادة التطبيقات واكتبها.</string>
-    <string name="backup_empty">لا توجد تطبيقات من Open Shelf على هذا التلفاز بعد.</string>
-    <string name="restore_title">استعادة التطبيقات</string>
-    <string name="restore_body">اكتب الرموز المكوّنة من 5 أرقام من نسختك الاحتياطية، مع مسافات بينها.</string>
-    <string name="restore_show">ابحث عن التطبيقات (%1$d)</string>
     <string name="digest_action">هذا الأسبوع · %1$d</string>
     <string name="digest_title">حُدّثت هذا الأسبوع</string>
     <string name="digest_no_notes">لا توجد ملاحظات للإصدار.</string>
@@ -345,22 +302,7 @@
         <item quantity="other">%1$d تطبيق من نسختك الاحتياطية</item>
     </plurals>
     <string name="channel_update">تحديث جاهز: %1$s ← %2$s</string>
-    <string name="direct_lookup">ابحث عن %1$s في GitHub</string>
-    <string name="direct_looking">جارٍ البحث عن %1$s…</string>
-    <string name="direct_failed">لا يوجد إصدار فيه ملف APK.</string>
-    <string name="direct_note">ليس في قائمة Open Shelf.</string>
-    <string name="direct_warning">ليس في قائمة Open Shelf، لذا لم يتحقق أحد من أنه مصمم للتلفاز. بعد تثبيته يُبقيه Open Shelf محدّثًا.</string>
-    <string name="set_phone">التحكم من الهاتف</string>
-    <string name="phone_value">فتح</string>
-    <string name="phone_help">ابحث عن التطبيقات واخترها من هاتفك وسيثبّتها التلفاز. يجب أن يكون هاتفك على شبكة Wi-Fi نفسها.</string>
-    <string name="set_github">رمز GitHub</string>
-    <string name="github_on">مُضاف</string>
-    <string name="github_off">غير مُضاف</string>
-    <string name="set_github_help">بدون رمز يسمح GitHub بـ 60 طلبًا في الساعة لملاحظات الإصدار والإصدارات الأقدم والتثبيت عبر owner/repo. ومع رمز يسمح بـ 5000. اضغط OK لإضافة رمز من هاتفك أو لإزالة الرمز الذي أضفته.</string>
     <string name="github_limit">نفد حد GitHub لهذا الاتصال حتى %1$s. ستنتظر ملاحظات الإصدار والتثبيت عبر owner/repo حتى ذلك الوقت. رمز GitHub في الإعدادات يرفع الحد.</string>
-    <string name="phone_title">استخدم هاتفك</string>
-    <string name="phone_body">امسح الرمز بهاتفك وهو على شبكة Wi-Fi نفسها. ابحث هناك واضغط تثبيت ثم أكّد على التلفاز. اترك هذه الشاشة مفتوحة أثناء الاستخدام.</string>
-    <string name="phone_offline">هذا التلفاز ليس على شبكة منزلية، فلا يستطيع هاتفك الوصول إليه. صِله بشبكة Wi-Fi أو سلكية وحاول مرة أخرى.</string>
     <string name="pack_held">معلّق، مفتاح مختلف</string>
     <string name="job_speed">%1$s، يتبقى نحو %2$s</string>
     <string name="eta_seconds">%d ث</string>
@@ -371,6 +313,35 @@
     <string name="vt_flagged">أبلغ %1$d من %2$d ماسحًا عن مشكلة</string>
     <string name="vt_title">تقرير VirusTotal</string>
     <string name="vt_body">فحص VirusTotal الملف %1$s في %2$s. %3$s. امسح الرمز بهاتفك لرؤية التقرير الكامل.</string>
-    <string name="vt_body_unscanned">لم يبحث Open Shelf عن %1$s في VirusTotal بعد. امسح الرمز بهاتفك للتحقق منه هناك.</string>
-    <string name="upload_note">أُرسل من هاتفك</string>
+    <string name="vt_body_unscanned">لم يبحث Secreto TV Store عن %1$s في VirusTotal بعد. امسح الرمز بهاتفك للتحقق منه هناك.</string>
+    <!-- Secreto TV Store: security, collections, compatibility -->
+    <string name="err_untrusted">هذا التطبيق ليس في قائمة Secreto TV Store الموثّقة، لذا لا يمكن تثبيته.</string>
+    <string name="err_hash_missing">لا تحتوي القائمة على بصمة صالحة لـ %1$s، لذا لا يمكن تثبيته بأمان.</string>
+    <string name="err_hash_mismatch">الملف الذي نُزّل لا يطابق بصمته، فحُذف. حاول لاحقًا.</string>
+    <string name="err_corrupt">الملف الذي نُزّل تالف أو ناقص، فحُذف. حاول مرة أخرى.</string>
+    <string name="err_package">الملف الذي نُزّل ليس %1$s. حُذف ولم يُثبَّت شيء.</string>
+    <string name="err_version">الملف الذي نُزّل ليس الإصدار المتوقع من %1$s، فحُذف.</string>
+    <string name="err_downgrade">هذا سيستبدل %1$s بإصدار أقدم، لذا لم يُثبَّت.</string>
+    <string name="err_cert">ملف %1$s غير موقّع من مطوّره المعروف. حُذف ولم يُثبَّت شيء.</string>
+    <string name="catalog_untrusted">تعذّر التحقق من قائمة التطبيقات، لذا لا يُعرض شيء. تحقّق من الاتصال وحاول لاحقًا.</string>
+    <string name="row_official">تطبيقات SecretoTools الرسمية</string>
+    <string name="row_official_sub">من صنع SecretoTools لتلفازك</string>
+    <string name="official_soon">قريبًا</string>
+    <string name="official_soon_sub">ستظهر تطبيقات SecretoTools الرسمية هنا بعد نشرها ومراجعتها.</string>
+    <string name="row_recommended">موصى بها</string>
+    <string name="row_recommended_sub">تطبيقات مُراجَعة تعمل جيدًا على التلفاز</string>
+    <string name="row_opensource">مفتوحة المصدر</string>
+    <string name="row_opensource_sub">تطبيقات مجانية مفتوحة المصدر من إصداراتها الرسمية</string>
+    <string name="official_badge">رسمي</string>
+    <string name="prov_integrity">السلامة</string>
+    <string name="integrity_value">تُفحص البصمة والحزمة والإصدار والتوقيع قبل التثبيت</string>
+    <string name="prov_compat">هذا التلفاز</string>
+    <string name="compat_ok">متوافق (%1$s)</string>
+    <string name="set_licences">التراخيص</string>
+    <string name="licences_help">رخصة Secreto TV Store وأصله والمكوّنات مفتوحة المصدر التي يستخدمها.</string>
+    <string name="licences_text">Secreto TV Store برنامج حر مرخّص بموجب GNU General Public License v3.0. يمكنك الحصول على شيفرته المصدرية وإعادة توزيعها أو تعديلها وفق هذه الرخصة.\n\nوهو مبني على Open Shelf من wingedpanther، برخصة GPL-3.0: %1$s\n\nيستخدم AndroidX وJetpack Compose (Apache 2.0) وKotlin (Apache 2.0) وخطوطًا مرخّصة بـ SIL Open Font License 1.1. أسماء التطبيقات وأيقوناتها وصورها ملك لمطوّريها.</string>
+    <string name="set_privacy">الخصوصية</string>
+    <string name="privacy_value">بلا إعلانات أو تتبّع</string>
+    <string name="privacy_help">ما يفعله Secreto TV Store وما لا يفعله ببياناتك.</string>
+    <string name="privacy_text">لا يحتوي Secreto TV Store على إعلانات أو تحليلات أو تتبّع، ولا يحتاج إلى حساب. يتصل فقط لتنزيل قائمة التطبيقات الموقّعة وصور التطبيقات والتطبيقات التي تختار تثبيتها من مصادرها الرسمية. تبقى إعداداتك على هذا التلفاز.</string>
 </resources>

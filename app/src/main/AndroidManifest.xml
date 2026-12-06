@@ -29,8 +29,8 @@
     </queries>
 
     <application
-        android:label="Open Shelf"
-        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_launcher"
         android:banner="@drawable/banner"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:supportsRtl="true">
@@ -50,7 +50,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="openshelf" />
+                <data android:scheme="secretotvstore" />
             </intent-filter>
         </activity>
 

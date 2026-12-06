@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name" translatable="false">Secreto TV Store</string>
+    <string name="tagline">Discover. Install. Update.</string>
     <string name="tab_discover">Discover</string>
     <string name="tab_categories">Categories</string>
     <string name="tab_search">Search</string>
@@ -52,7 +54,7 @@
     <string name="action_update">Update</string>
     <string name="action_open">Open</string>
 
-    <string name="err_allow_install">Allow Open Shelf to install apps, then press Install again.</string>
+    <string name="err_allow_install">Allow Secreto TV Store to install apps, then press Install again.</string>
     <string name="err_allow_install_stuck">If the switch won’t turn on, run this from a computer: adb shell appops set %1$s REQUEST_INSTALL_PACKAGES allow</string>
     <string name="err_generic">Something went wrong. Try again.</string>
     <string name="err_download_http">Download failed (HTTP %1$d). Try again.</string>
@@ -61,7 +63,6 @@
     <string name="err_conflict">The installed copy was signed by someone else. Uninstall it first, then install from here.</string>
     <string name="err_storage">Not enough space on this TV.</string>
     <string name="err_incompatible">This build doesn\'t run on this TV.</string>
-    <string name="held_key_changed">This file is signed with a different key than the one Open Shelf recorded for %1$s. Held for review.</string>
     <string name="held_sibling">The %1$s on this TV is the %2$s build. Uninstall it first, then install this one.</string>
     <string name="held_other_build">The %1$s on this TV came from someone else\'s build. Android won\'t update it with this file.</string>
 
@@ -77,7 +78,7 @@
     <string name="view_app">View app</string>
     <string name="row_tv">Built for TV</string>
     <string name="row_tv_sub">apps that ship TV artwork</string>
-    <string name="row_new">New in Open Shelf</string>
+    <string name="row_new">New in Secreto TV Store</string>
     <string name="row_new_sub">added in the last two months</string>
     <string name="news_one">1 new app added: %1$s.</string>
     <plurals name="news_many">
@@ -87,7 +88,7 @@
     <string name="news_and">%1$s and %2$s</string>
     <string name="news_see">See new apps</string>
     <string name="news_title">New apps</string>
-    <string name="news_body">Added since Open Shelf last updated its list.</string>
+    <string name="news_body">Added since Secreto TV Store last updated its list.</string>
     <string name="row_recent">Recently updated</string>
     <string name="row_recent_sub">new releases on GitHub</string>
     <string name="row_starred">Most starred</string>
@@ -130,8 +131,6 @@
     <string name="sig_checked">Checked against the developer’s key before install</string>
     <string name="sig_mismatch">Different from the developer’s key. Updates are held.</string>
     <string name="sig_ignored">Ignored for this app. Warns again if it changes.</string>
-    <string name="key_ignore">Ignore for this app</string>
-    <string name="key_check_on">Turn check back on</string>
     <string name="sig_sibling">This TV has the %1$s build. Uninstall it to switch.</string>
     <string name="sig_matches">Matches the developer’s key</string>
     <string name="file_picked_any">File picked for every TV</string>
@@ -162,14 +161,14 @@
         <item quantity="other">%1$d updates ready</item>
     </plurals>
     <string name="held_count">%1$d held for review</string>
-    <string name="from_shelf_count">%1$d from Open Shelf</string>
+    <string name="from_shelf_count">%1$d from Secreto TV Store</string>
     <plurals name="other_apps">
         <item quantity="one">%1$d other app on this TV</item>
         <item quantity="other">%1$d other apps on this TV</item>
     </plurals>
     <string name="update_all">Update all</string>
-    <string name="section_from_shelf">From Open Shelf</string>
-    <string name="mine_empty">Apps you install from Open Shelf appear here, with updates.</string>
+    <string name="section_from_shelf">From Secreto TV Store</string>
+    <string name="mine_empty">Apps you install from Secreto TV Store appear here, with updates.</string>
     <string name="find_app">Find an app</string>
     <string name="held_sub">%1$s · signed with a different key</string>
     <string name="update_held">Update held</string>
@@ -178,31 +177,29 @@
     <string name="up_to_date">Up to date</string>
     <string name="details">Details</string>
     <string name="section_other">Other apps on this TV</string>
-    <string name="not_in_list">not in the Open Shelf list</string>
-    <string name="other_listed">Open Shelf has its own build</string>
-    <string name="other_view">View in Open Shelf</string>
+    <string name="not_in_list">not in the Secreto TV Store list</string>
+    <string name="other_listed">Secreto TV Store has its own build</string>
+    <string name="other_view">View in Secreto TV Store</string>
 
     <string name="set_accent">Accent colour</string>
     <string name="set_accent_help">Colours the focus ring, the focused button and the dot that marks installed apps. Press OK to try the next one.</string>
     <string name="set_appearance">Appearance</string>
     <string name="set_language">Language</string>
-    <string name="set_language_help">Match TV uses the TV’s own language when Open Shelf has it, and English when it doesn’t. App descriptions stay in English. Press OK to switch.</string>
+    <string name="set_language_help">Match TV uses the TV’s own language when Secreto TV Store has it, and English when it doesn’t. App descriptions stay in English. Press OK to switch.</string>
     <string name="set_appearance_help">Light hangs the shelf on a white wall, Dark on a charcoal one for evenings. Match TV follows the TV’s own dark setting. Press OK to switch.</string>
-    <string name="set_install">Install apps from Open Shelf</string>
+    <string name="set_install">Install apps from Secreto TV Store</string>
     <string name="allowed">Allowed</string>
     <string name="not_allowed">Not allowed yet</string>
-    <string name="set_install_help">Android asks you to allow this once. After that, Open Shelf can install and update apps, and each install still asks you to confirm.</string>
+    <string name="set_install_help">Android asks you to allow this once. After that, Secreto TV Store can install and update apps, and each install still asks you to confirm.</string>
     <string name="set_apk">APK type</string>
     <string name="apk_auto">Automatic · %1$s</string>
-    <string name="set_apk_help">Many apps publish a different file for each kind of chip. Open Shelf picks the one that fits this TV. Supported here: %1$s.</string>
+    <string name="set_apk_help">Many apps publish a different file for each kind of chip. Secreto TV Store picks the one that fits this TV. Supported here: %1$s.</string>
     <string name="set_key">If an app’s signing key changes</string>
     <string name="set_key_value">Hold the update</string>
-    <string name="set_key_help">Every release is signed by its developer. If a new file is signed by someone else, Open Shelf keeps your current version and doesn’t install it. To allow one app anyway, open its page and choose Ignore for this app.</string>
+    <string name="set_key_help">Every release is signed by its developer. Secreto TV Store only installs a file whose signing certificate matches the one in its reviewed list, and never replaces an installed app with one signed by someone else.</string>
     <string name="set_catalog">Catalog</string>
     <string name="catalog_value">%1$s apps · %2$s</string>
-    <string name="catalog_help">Every Android TV app on GitHub that publishes an APK and has had a release in the last 3 years. Checked on %1$s. Open Shelf downloads a new list each week and checks its signature before using it.</string>
-    <string name="set_stars">Hide apps with fewer stars than</string>
-    <string name="set_stars_help">Keeps very new or little-used apps out of Discover. %1$s apps are hidden. Search still finds them by their exact name.</string>
+    <string name="catalog_help">A short, reviewed list of Android TV apps, signed by Secreto TV Store. Checked on %1$s. The store refuses any list whose signature, freshness or contents can’t be verified.</string>
     <string name="set_streams">Hide IPTV and stream apps</string>
     <string name="streams_on">On · %1$s hidden</string>
     <string name="streams_off">Off</string>
@@ -211,54 +208,26 @@
     <string name="cache_value">%1$s · Clear</string>
     <string name="set_cache_help">Downloaded APK files are kept here so you can reinstall without downloading again. Press OK to clear them.</string>
     <string name="set_about">About</string>
-    <string name="about_value">Open Shelf %1$s</string>
-    <string name="about_help">Open Shelf is open source under GPL-3.0, at github.com/wingedpanther/openshelf. App names, art and releases come from each project’s GitHub repository.</string>
+    <string name="about_value">Secreto TV Store %1$s</string>
+    <string name="about_help">Secreto TV Store is open source under GPL-3.0. It is based on Open Shelf by wingedpanther (%1$s), used under GPL-3.0. App names, art and releases come from each project’s official sources.</string>
     <string name="settings_footer">Version %1$s · %2$s apps</string>
 
     <string name="self_update_title">Update available</string>
-    <string name="self_update_body">Open Shelf %2$s is available. You are on %1$s.</string>
+    <string name="self_update_body">Secreto TV Store %2$s is available. You are on %1$s.</string>
     <string name="self_update_later">Later</string>
-    <string name="set_self_update">Check for Open Shelf updates</string>
-    <string name="set_self_update_help">Checks GitHub for a new Open Shelf release when the app opens. A prompt asks before anything is downloaded.</string>
+    <string name="set_self_update">Check for Secreto TV Store updates</string>
+    <string name="set_self_update_help">Checks GitHub for a new Secreto TV Store release when the app opens. A prompt asks before anything is downloaded.</string>
     <string name="on">On</string>
     <string name="off">Off</string>
-    <string name="set_discord">Discord</string>
-    <string name="discord_value">Join</string>
-    <string name="discord_help">Questions, app suggestions and release news. Bugs still go to GitHub issues.</string>
-    <string name="discord_title">Join the Open Shelf Discord</string>
-    <string name="discord_body">Scan the code with your phone’s camera, or type the link below.</string>
     <string name="action_close">Close</string>
-    <string name="discord_link" translatable="false">discord.gg/DA9tEsHQHf</string>
     <string name="whats_new">What’s new in %1$s</string>
-    <string name="older_title">Install %1$s?</string>
-    <string name="older_checking">Looking up this release on GitHub…</string>
-    <string name="older_install_body">Open Shelf downloads %1$s from the project’s GitHub releases and installs it. It checks the signing key first, like any update.</string>
-    <string name="older_uninstall_body">%1$s %2$s is installed. To go back to %3$s, uninstall it first, which deletes its data and settings. Then pick %3$s again.</string>
-    <string name="older_uninstall">Uninstall first</string>
-    <string name="older_no_apk">This release has no APK that Open Shelf can install.</string>
-    <string name="older_failed">Couldn’t reach GitHub. Try again in a minute.</string>
-    <string name="action_cancel">Cancel</string>
     <string name="whats_new_short">What’s new</string>
-    <string name="link_action">Link</string>
-    <string name="link_cancel">Cancel</string>
-    <string name="link_confirm">Verify and link</string>
-    <string name="link_err_abi">No APK matches this TV\'s architecture.</string>
-    <string name="link_err_cert">The APK signing certificate does not match the installed app.</string>
-    <string name="link_err_duplicate">This repository is already linked.</string>
-    <string name="link_err_no_apk">This release has no APK files.</string>
-    <string name="link_err_package">The APK package name does not match the installed app.</string>
-    <string name="link_err_release">Could not find a release for this repository.</string>
-    <string name="link_err_url">That is not a valid GitHub repository address.</string>
-    <string name="link_hint">github.com/owner/repo</string>
-    <string name="link_title">Link a GitHub repository</string>
-    <string name="link_unlink">Unlink</string>
-    <string name="link_working">Verifying…</string>
     <string name="unsupported_title">Can’t install on this TV</string>
     <string name="unsupported_android">%1$s needs %2$s or newer. This TV runs %3$s.</string>
     <string name="unsupported_cpu">%1$s only has builds for %2$s. This TV has a %3$s processor.</string>
-    <string name="err_install_timeout">Android didn’t answer, so Open Shelf stopped waiting. Some TVs block installs started by apps. Try again, or install the APK from a computer with adb.</string>
+    <string name="err_install_timeout">Android didn’t answer, so Secreto TV Store stopped waiting. Some TVs block installs started by apps. Try again, or install the APK from a computer with adb.</string>
     <string name="set_report">Report a problem</string>
-    <string name="report_help">Shows a code to scan with your phone. It opens a new GitHub issue with this TV’s model, Android version and Open Shelf version already filled in.</string>
+    <string name="report_help">Shows a code to scan with your phone. It opens a new issue with this TV’s model, Android version and Secreto TV Store version already filled in.</string>
     <string name="report_title">Report a problem</string>
     <string name="report_body">Scan the code with your phone’s camera. It opens a new GitHub issue with these details filled in. Then describe what went wrong.</string>
     <string name="report_tv">TV</string>
@@ -275,16 +244,15 @@
     <string name="help_title">Let this TV install apps</string>
     <string name="help_step1">Open the TV’s Settings and look for Unknown sources or Install unknown apps.</string>
     <string name="help_step2">On Google TV it’s under Apps > Security &amp; restrictions. On other Android TVs it’s under Device Preferences > Security &amp; restrictions.</string>
-    <string name="help_step3">Turn it on for Open Shelf, then come back and press Install again.</string>
+    <string name="help_step3">Turn it on for Secreto TV Store, then come back and press Install again.</string>
     <string name="help_fire">On Fire TV it’s under My Fire TV > Developer options > Install unknown apps.</string>
     <string name="help_operator">Boxes from TV and internet providers often block installs from apps. If the steps above don’t work, install the APK from a computer with adb.</string>
-    <string name="help_more">Scan for more help with this TV on your phone</string>
     <string name="pin_enter">Enter the parental PIN</string>
     <string name="pin_wait">Too many tries. Wait %1$d s</string>
     <string name="pin_short">Use at least 4 digits</string>
     <string name="pin_wrong">Wrong PIN</string>
     <string name="set_pin">Parental PIN</string>
-    <string name="set_pin_help">Asks for a PIN before any app is installed, updated or uninstalled. After the right PIN, Open Shelf doesn’t ask again for 10 minutes. Press OK to set or remove it.</string>
+    <string name="set_pin_help">Asks for a PIN before any app is installed, updated or uninstalled. After the right PIN, Secreto TV Store doesn’t ask again for 10 minutes. Press OK to set or remove it.</string>
     <string name="pin_turn_off">Enter the PIN to turn it off</string>
     <string name="pin_new">Choose a PIN of 4 to 6 digits</string>
     <string name="pin_again">Enter the same PIN again</string>
@@ -299,17 +267,6 @@
     <string name="pack_install">Install %1$d · %2$s</string>
     <string name="pack_failed">Didn’t install</string>
     <string name="unsupported_short">Won’t run here</string>
-    <string name="set_backup">Back up my apps</string>
-    <string name="backup_help">Shows a code for every app you installed from Open Shelf. Keep it on your phone, then type it into Restore apps on a new TV.</string>
-    <string name="set_restore">Restore apps</string>
-    <string name="restore_value">Enter codes</string>
-    <string name="restore_help">Type the codes from a backup and Open Shelf lists those apps, ready to install.</string>
-    <string name="backup_title">Your apps</string>
-    <string name="backup_body">Scan the QR code to keep this list on your phone, or write the codes down. On a new TV, go to Settings, then Restore apps, and type them in.</string>
-    <string name="backup_empty">No apps from Open Shelf on this TV yet.</string>
-    <string name="restore_title">Restore apps</string>
-    <string name="restore_body">Type the 5-digit codes from your backup, with spaces between them.</string>
-    <string name="restore_show">Find apps (%1$d)</string>
     <string name="digest_action">This week · %1$d</string>
     <string name="digest_title">Updated this week</string>
     <string name="digest_no_notes">No release notes.</string>
@@ -318,22 +275,7 @@
         <item quantity="other">%1$d apps from your backup</item>
     </plurals>
     <string name="channel_update">Update ready: %1$s → %2$s</string>
-    <string name="direct_lookup">Look up %1$s on GitHub</string>
-    <string name="direct_looking">Looking up %1$s…</string>
-    <string name="direct_failed">No release with an APK there.</string>
-    <string name="direct_note">Not in the Open Shelf list.</string>
-    <string name="direct_warning">Not in the Open Shelf list, so nobody checked it’s made for TV. After you install it, Open Shelf keeps it updated.</string>
-    <string name="set_phone">Phone companion</string>
-    <string name="phone_value">Open</string>
-    <string name="phone_help">Search and pick apps on your phone, and the TV installs them. Your phone needs to be on the same Wi-Fi.</string>
-    <string name="set_github">GitHub token</string>
-    <string name="github_on">Added</string>
-    <string name="github_off">Not added</string>
-    <string name="set_github_help">Without a token, GitHub allows 60 lookups an hour for release notes, older versions and owner/repo installs. With one it allows 5,000. Press OK to add one from your phone, or to remove the one you added.</string>
     <string name="github_limit">GitHub’s limit for this connection is used up until %1$s. Release notes and owner/repo installs wait until then. A GitHub token in Settings raises the limit.</string>
-    <string name="phone_title">Use your phone</string>
-    <string name="phone_body">Scan the code with your phone on the same Wi-Fi. Search there, press Install, then confirm on the TV. Keep this screen open while you use it.</string>
-    <string name="phone_offline">This TV isn’t on a home network, so your phone can’t reach it. Connect the TV to Wi-Fi or Ethernet and try again.</string>
     <string name="pack_held">Held, key differs</string>
     <string name="job_speed">%1$s, about %2$s left</string>
     <string name="eta_seconds">%d s</string>
@@ -344,7 +286,36 @@
     <string name="vt_flagged">%1$d of %2$d scanners flagged it</string>
     <string name="vt_title">VirusTotal report</string>
     <string name="vt_body">VirusTotal checked %1$s on %2$s. %3$s. Scan the code with your phone to see the full report.</string>
-    <string name="vt_body_unscanned">Open Shelf hasn’t looked up %1$s on VirusTotal yet. Scan the code with your phone to check it there.</string>
-    <string name="upload_note">Sent from your phone</string>
+    <string name="vt_body_unscanned">Secreto TV Store hasn’t looked up %1$s on VirusTotal yet. Scan the code with your phone to check it there.</string>
     <string name="prov_virustotal" translatable="false">VirusTotal</string>
+    <!-- Secreto TV Store: security, collections, compatibility -->
+    <string name="err_untrusted">This app isn’t in the verified Secreto TV Store list, so it can’t be installed.</string>
+    <string name="err_hash_missing">The list has no valid checksum for %1$s, so it can’t be installed safely.</string>
+    <string name="err_hash_mismatch">The downloaded file didn’t match its checksum and was deleted. Try again later.</string>
+    <string name="err_corrupt">The downloaded file is damaged or incomplete and was deleted. Try again.</string>
+    <string name="err_package">The downloaded file isn’t %1$s. It was deleted and nothing was installed.</string>
+    <string name="err_version">The downloaded file isn’t the expected version of %1$s. It was deleted.</string>
+    <string name="err_downgrade">This would replace %1$s with an older version, so it wasn’t installed.</string>
+    <string name="err_cert">The file for %1$s isn’t signed by its known developer. It was deleted and nothing was installed.</string>
+    <string name="catalog_untrusted">The app list couldn’t be verified, so nothing is shown. Check your connection and try again later.</string>
+    <string name="row_official">Official SecretoTools apps</string>
+    <string name="row_official_sub">Made by SecretoTools for your TV</string>
+    <string name="official_soon">Coming soon</string>
+    <string name="official_soon_sub">Official SecretoTools apps will appear here once they’re published and reviewed.</string>
+    <string name="row_recommended">Recommended</string>
+    <string name="row_recommended_sub">Reviewed apps that work well on TV</string>
+    <string name="row_opensource">Open source</string>
+    <string name="row_opensource_sub">Free, open-source apps from their official releases</string>
+    <string name="official_badge">Official</string>
+    <string name="prov_integrity">Integrity</string>
+    <string name="integrity_value">Checksum, package, version and signature are checked before installing</string>
+    <string name="prov_compat">This TV</string>
+    <string name="compat_ok">Compatible (%1$s)</string>
+    <string name="set_licences">Licences</string>
+    <string name="licences_help">Secreto TV Store’s licence, its origin, and the open-source parts it uses.</string>
+    <string name="licences_text">Secreto TV Store is free software under the GNU General Public License v3.0. You can get its source code and redistribute or change it under that licence.\n\nIt is based on Open Shelf by wingedpanther, GPL-3.0: %1$s\n\nIt uses AndroidX and Jetpack Compose (Apache 2.0), Kotlin (Apache 2.0) and fonts under the SIL Open Font License 1.1. App names, icons and art belong to their developers.</string>
+    <string name="set_privacy">Privacy</string>
+    <string name="privacy_value">No ads or tracking</string>
+    <string name="privacy_help">What Secreto TV Store does and doesn’t do with your data.</string>
+    <string name="privacy_text">Secreto TV Store has no ads, analytics or tracking and no account. It only connects to download its signed app list, app art and the apps you choose to install, from their official sources. Your settings stay on this TV.</string>
 </resources>
