@@ -1,0 +1,124 @@
+{
+ "_comment": "DEV / TEST catalog source. Signed only with the TEST-ONLY key; never trusted by release builds. Package, versionCode, certificate, sha256, size and minSdk are read from the APK files by tools/catalog.py build.",
+ "apps": [
+  {
+   "id": "jellyfin-androidtv",
+   "repo": "jellyfin/jellyfin-androidtv",
+   "name": "Jellyfin",
+   "room": "Video",
+   "collection": "opensource",
+   "note": "Plays films, shows and music from your own Jellyfin server.",
+   "desc": "Official Android TV client for Jellyfin.",
+   "maker": "Jellyfin",
+   "licence": "GPL-2.0",
+   "version": "v0.20.1",
+   "date": "2026-11-26",
+   "art": {
+    "banner": "https://raw.githubusercontent.com/jellyfin/jellyfin-androidtv/master/fastlane/metadata/android/en-US/images/tvBanner.png",
+    "icon": "https://raw.githubusercontent.com/jellyfin/jellyfin-androidtv/master/fastlane/metadata/android/en-US/images/icon.png",
+    "feature": "https://raw.githubusercontent.com/jellyfin/jellyfin-androidtv/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "jellyfin-androidtv-v0.20.1-release.apk",
+     "url": "https://github.com/jellyfin/jellyfin-androidtv/releases/download/v0.20.1/jellyfin-androidtv-v0.20.1-release.apk"
+    }
+   ]
+  },
+  {
+   "id": "nova-video-player",
+   "repo": "nova-video-player/aos-AVP",
+   "name": "Nova Video Player",
+   "room": "Video players",
+   "collection": "opensource",
+   "note": "Plays video files from this TV, USB drives and your home network.",
+   "desc": "Open-source video player for Android and Android TV.",
+   "maker": "Nova Video Player",
+   "licence": "Apache-2.0",
+   "version": "v6.6.10",
+   "date": "2026-12-06",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/nova-video-player/aos-AVP/nova/fastlane/metadata/android/en-US/images/icon.png",
+    "feature": "https://raw.githubusercontent.com/nova-video-player/aos-AVP/nova/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "org.courville.nova-2677105-6.6.10-20261206.1838-armeabi-v7a-release.apk",
+     "url": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.10/org.courville.nova-2677105-6.6.10-20261206.1838-armeabi-v7a-release.apk"
+    },
+    {
+     "name": "org.courville.nova-2677105-6.6.10-20261206.1838-arm64-v8a-release.apk",
+     "url": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.10/org.courville.nova-2677105-6.6.10-20261206.1838-arm64-v8a-release.apk"
+    }
+   ]
+  },
+  {
+   "id": "moonlight",
+   "repo": "moonlight-stream/moonlight-android",
+   "name": "Moonlight",
+   "room": "Games",
+   "collection": "opensource",
+   "note": "Streams games from your PC to this TV.",
+   "desc": "Open-source game streaming client for NVIDIA GameStream and Sunshine.",
+   "maker": "Moonlight",
+   "licence": "GPL-3.0",
+   "version": "v12.2",
+   "date": "2026-09-12",
+   "art": {
+    "banner": "https://raw.githubusercontent.com/moonlight-stream/moonlight-android/master/fastlane/metadata/android/en-US/images/tvBanner.png",
+    "icon": "https://raw.githubusercontent.com/moonlight-stream/moonlight-android/master/fastlane/metadata/android/en-US/images/icon.png",
+    "feature": "https://raw.githubusercontent.com/moonlight-stream/moonlight-android/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "app-nonRoot-release.apk",
+     "url": "https://github.com/moonlight-stream/moonlight-android/releases/download/v12.2/app-nonRoot-release.apk"
+    }
+   ]
+  },
+  {
+   "id": "aerial-views",
+   "repo": "theothernt/AerialViews",
+   "name": "Aerial Views",
+   "room": "Screensavers",
+   "collection": "recommended",
+   "note": "A screensaver of slow aerial videos for your TV.",
+   "desc": "Screensaver for Android TV and Google TV devices.",
+   "maker": "Neil Turner",
+   "version": "1.9.0",
+   "date": "2026-12-03",
+   "art": {
+    "banner": "https://raw.githubusercontent.com/theothernt/AerialViews/master/app/src/main/res/mipmap-xhdpi/ic_banner.png"
+   },
+   "apks": [
+    {
+     "name": "aerial-views-1.9.0.apk",
+     "url": "https://github.com/theothernt/AerialViews/releases/download/1.9.0/aerial-views-1.9.0.apk"
+    }
+   ]
+  },
+  {
+   "id": "tv-bro",
+   "repo": "truefedex/tv-bro",
+   "name": "TV Bro",
+   "room": "Browsers",
+   "collection": "recommended",
+   "note": "A web browser made for the TV remote.",
+   "desc": "Web browser for Android TV, controlled with the D-pad.",
+   "maker": "truefedex",
+   "version": "v3.1.1",
+   "date": "2026-12-01",
+   "art": {
+    "banner": "https://raw.githubusercontent.com/truefedex/tv-bro/master/metadata/en-US/images/tvBanner.png",
+    "icon": "https://raw.githubusercontent.com/truefedex/tv-bro/master/metadata/en-US/images/icon.png",
+    "feature": "https://raw.githubusercontent.com/truefedex/tv-bro/master/metadata/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "tvbro-3.1.1-generic-geckoExcluded.apk",
+     "url": "https://github.com/truefedex/tv-bro/releases/download/v3.1.1/tvbro-3.1.1-generic-geckoExcluded.apk"
+    }
+   ]
+  }
+ ]
+}

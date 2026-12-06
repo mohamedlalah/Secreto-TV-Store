@@ -1,0 +1,204 @@
+{
+ "format": "secreto-tv-store-catalog/1",
+ "generated": "2026-12-06T20:44:58Z",
+ "expires": "2027-03-06T20:44:58Z",
+ "apps": [
+  {
+   "id": "jellyfin-androidtv",
+   "repo": "jellyfin/jellyfin-androidtv",
+   "name": "Jellyfin",
+   "room": "Video",
+   "collection": "opensource",
+   "note": "Plays films, shows and music from your own Jellyfin server.",
+   "desc": "Official Android TV client for Jellyfin.",
+   "maker": "Jellyfin",
+   "licence": "GPL-2.0",
+   "version": "v0.20.1",
+   "date": "2026-11-26",
+   "art": {
+    "banner": "https://raw.githubusercontent.com/jellyfin/jellyfin-androidtv/master/fastlane/metadata/android/en-US/images/tvBanner.png",
+    "icon": "https://raw.githubusercontent.com/jellyfin/jellyfin-androidtv/master/fastlane/metadata/android/en-US/images/icon.png",
+    "feature": "https://raw.githubusercontent.com/jellyfin/jellyfin-androidtv/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "package": "org.jellyfin.androidtv",
+   "versionCode": 200199,
+   "certSha256": "d881796ed2a67ff6ef9f676828723c6b1fa18e09388962cba4abc4a594a69131",
+   "versionName": "0.20.1",
+   "minSdk": 23,
+   "apks": [
+    {
+     "name": "jellyfin-androidtv-v0.20.1-release.apk",
+     "abi": "universal",
+     "url": "https://github.com/jellyfin/jellyfin-androidtv/releases/download/v0.20.1/jellyfin-androidtv-v0.20.1-release.apk",
+     "size": 29957341,
+     "sha256": "5a9ec1d489b542eafc6fe628278f6aa2c077fd1b15f8f9b7da1924b52566111c"
+    }
+   ],
+   "stars": 0,
+   "releases": [
+    {
+     "tag": "v0.20.1",
+     "date": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "id": "nova-video-player",
+   "repo": "nova-video-player/aos-AVP",
+   "name": "Nova Video Player",
+   "room": "Video players",
+   "collection": "opensource",
+   "note": "Plays video files from this TV, USB drives and your home network.",
+   "desc": "Open-source video player for Android and Android TV.",
+   "maker": "Nova Video Player",
+   "licence": "Apache-2.0",
+   "version": "v6.6.10",
+   "date": "2026-12-06",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/nova-video-player/aos-AVP/nova/fastlane/metadata/android/en-US/images/icon.png",
+    "feature": "https://raw.githubusercontent.com/nova-video-player/aos-AVP/nova/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "package": "org.courville.nova",
+   "versionCode": 2677105,
+   "certSha256": "05af6804bcad9e7e6d22d2ffc39fca1857a4aeb4385097cad91b11e5bac1f615",
+   "versionName": "6.6.10-20261206.1838",
+   "minSdk": 23,
+   "apks": [
+    {
+     "name": "org.courville.nova-2677105-6.6.10-20261206.1838-armeabi-v7a-release.apk",
+     "abi": "armeabi-v7a",
+     "url": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.10/org.courville.nova-2677105-6.6.10-20261206.1838-armeabi-v7a-release.apk",
+     "size": 30652894,
+     "sha256": "dcb26580cdc8f2a29eaed30abfdfe4ca3bbd347b471dca52dfa98233a90bf99c"
+    },
+    {
+     "name": "org.courville.nova-2677105-6.6.10-20261206.1838-arm64-v8a-release.apk",
+     "abi": "arm64-v8a",
+     "url": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.10/org.courville.nova-2677105-6.6.10-20261206.1838-arm64-v8a-release.apk",
+     "size": 33664182,
+     "sha256": "d0836a193849532f083c4a9d8a9f927ff5417dc43a4d5e1376c7d878a3210fc0"
+    }
+   ],
+   "stars": 0,
+   "releases": [
+    {
+     "tag": "v6.6.10",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "id": "moonlight",
+   "repo": "moonlight-stream/moonlight-android",
+   "name": "Moonlight",
+   "room": "Games",
+   "collection": "opensource",
+   "note": "Streams games from your PC to this TV.",
+   "desc": "Open-source game streaming client for NVIDIA GameStream and Sunshine.",
+   "maker": "Moonlight",
+   "licence": "GPL-3.0",
+   "version": "v12.2",
+   "date": "2026-09-12",
+   "art": {
+    "banner": "https://raw.githubusercontent.com/moonlight-stream/moonlight-android/master/fastlane/metadata/android/en-US/images/tvBanner.png",
+    "icon": "https://raw.githubusercontent.com/moonlight-stream/moonlight-android/master/fastlane/metadata/android/en-US/images/icon.png",
+    "feature": "https://raw.githubusercontent.com/moonlight-stream/moonlight-android/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "package": "com.limelight",
+   "versionCode": 315,
+   "certSha256": "d6ce3a4df15060fe488fe52441a549dee4ba199b36e2cb1ed9085cca8bfa1aca",
+   "versionName": "12.2",
+   "minSdk": 21,
+   "apks": [
+    {
+     "name": "app-nonRoot-release.apk",
+     "abi": "universal",
+     "url": "https://github.com/moonlight-stream/moonlight-android/releases/download/v12.2/app-nonRoot-release.apk",
+     "size": 11137885,
+     "sha256": "a871f6190365386ef3ac5722a016d4da015ee1555631ec257f6e5dc3f4a45fe0"
+    }
+   ],
+   "stars": 0,
+   "releases": [
+    {
+     "tag": "v12.2",
+     "date": "2026-09-12"
+    }
+   ]
+  },
+  {
+   "id": "aerial-views",
+   "repo": "theothernt/AerialViews",
+   "name": "Aerial Views",
+   "room": "Screensavers",
+   "collection": "recommended",
+   "note": "A screensaver of slow aerial videos for your TV.",
+   "desc": "Screensaver for Android TV and Google TV devices.",
+   "maker": "Neil Turner",
+   "version": "1.9.0",
+   "date": "2026-12-03",
+   "art": {
+    "banner": "https://raw.githubusercontent.com/theothernt/AerialViews/master/app/src/main/res/mipmap-xhdpi/ic_banner.png"
+   },
+   "package": "com.neilturner.aerialviews",
+   "versionCode": 156,
+   "certSha256": "383b3b2df6d2b17cec60542c576408b0deae502f37749eb5ac7fef2f206fa51b",
+   "versionName": "1.9.0",
+   "minSdk": 24,
+   "apks": [
+    {
+     "name": "aerial-views-1.9.0.apk",
+     "abi": "universal",
+     "url": "https://github.com/theothernt/AerialViews/releases/download/1.9.0/aerial-views-1.9.0.apk",
+     "size": 9929429,
+     "sha256": "c512ccef9d8ea32c7b03286e6b6d3bed393a0b02dadb3b5db23d79e4beee3d0d"
+    }
+   ],
+   "stars": 0,
+   "releases": [
+    {
+     "tag": "1.9.0",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "id": "tv-bro",
+   "repo": "truefedex/tv-bro",
+   "name": "TV Bro",
+   "room": "Browsers",
+   "collection": "recommended",
+   "note": "A web browser made for the TV remote.",
+   "desc": "Web browser for Android TV, controlled with the D-pad.",
+   "maker": "truefedex",
+   "version": "v3.1.1",
+   "date": "2026-12-01",
+   "art": {
+    "banner": "https://raw.githubusercontent.com/truefedex/tv-bro/master/metadata/en-US/images/tvBanner.png",
+    "icon": "https://raw.githubusercontent.com/truefedex/tv-bro/master/metadata/en-US/images/icon.png",
+    "feature": "https://raw.githubusercontent.com/truefedex/tv-bro/master/metadata/en-US/images/featureGraphic.png"
+   },
+   "package": "com.phlox.tvwebbrowser",
+   "versionCode": 87,
+   "certSha256": "1e5124be7e7fcb7a6462b47a42a8567863c6fccc6fe7708cd278be4f43047c75",
+   "versionName": "3.1.1",
+   "minSdk": 24,
+   "apks": [
+    {
+     "name": "tvbro-3.1.1-generic-geckoExcluded.apk",
+     "abi": "universal",
+     "url": "https://github.com/truefedex/tv-bro/releases/download/v3.1.1/tvbro-3.1.1-generic-geckoExcluded.apk",
+     "size": 4050821,
+     "sha256": "da9e0b34d67251604b6430b51647601141905450396a0acb75a986550cf31f12"
+    }
+   ],
+   "stars": 0,
+   "releases": [
+    {
+     "tag": "v3.1.1",
+     "date": "2026-12-01"
+    }
+   ]
+  }
+ ]
+}
