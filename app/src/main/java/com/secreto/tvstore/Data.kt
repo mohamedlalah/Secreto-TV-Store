@@ -77,9 +77,25 @@ data class App(
     val trend: Int = 0,
     val code: Int? = null,
     val collection: String? = null,
+    /** How the app is distributed: [Distribution.GITHUB_APK] (verified APK download) or [Distribution.GOOGLE_PLAY] (listing only). */
+    val distribution: String = Distribution.GITHUB_APK,
+    val noteAr: String? = null,
+    val descAr: String? = null,
 ) {
     val runsHere: Boolean get() = unsupported(this) == null
+
+    /** Google Play entries never enter the APK download or install pipeline; they only open the Play listing or the installed app. */
+    val play: Boolean get() = distribution == Distribution.GOOGLE_PLAY
 }
+
+object Distribution {
+    const val GITHUB_APK = "GITHUB_APK"
+    const val GOOGLE_PLAY = "GOOGLE_PLAY"
+    val ALL = setOf(GITHUB_APK, GOOGLE_PLAY)
+}
+
+/** The short line in the user's language (the catalog may carry an Arabic translation). */
+val App.line: String get() = if (L.arabic) noteAr ?: note else note
 
 data class Pack(val id: String, val title: String, val repos: List<String>) {
     val apps: List<App> get() = repos.mapNotNull { Catalog.byRepo(it) }
@@ -144,31 +160,36 @@ object Catalog {
     private fun JSONArray.objects() = (0 until length()).map { getJSONObject(it) }
 
     internal fun parse(o: JSONObject): App {
+        val distribution = o.optString("distribution", Distribution.GITHUB_APK)
+        val play = distribution == Distribution.GOOGLE_PLAY
+        val ar = o.optJSONObject("ar")
         val art = o.optJSONObject("art") ?: JSONObject()
         val shots = art.optJSONArray("shots")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty()
         return App(
             id = o.getString("id"), repo = o.getString("repo"), name = o.getString("name"),
-            pkg = o.getString("package"), versionCode = o.getLong("versionCode"), versionName = o.str("versionName"),
+            pkg = o.getString("package"), versionCode = if (play) o.optLong("versionCode", 0) else o.getLong("versionCode"), versionName = o.str("versionName"),
             minSdk = if (o.has("minSdk") && !o.isNull("minSdk")) o.getInt("minSdk") else null,
             room = o.getString("room"), note = o.getString("note"), desc = o.optString("desc"),
-            maker = o.getString("maker"), stars = o.getInt("stars"), licence = o.str("licence"),
+            maker = o.getString("maker"), stars = o.optInt("stars"), licence = o.str("licence"),
             archived = o.optBoolean("archived"),
             streams = STREAMS.containsMatchIn(listOf(o.getString("name"), o.getString("note"), o.optString("desc"), o.getString("repo"), o.getString("package"), o.optJSONArray("topics")?.toString().orEmpty()).joinToString(" ")),
             version = o.getString("version"), date = o.getString("date"),
             certSha256 = o.str("certSha256"),
             art = AppArt(art.str("banner"), art.str("feature"), art.str("icon"), shots),
-            apks = o.getJSONArray("apks").objects().map {
+            apks = (if (play) o.optJSONArray("apks") ?: JSONArray() else o.getJSONArray("apks")).objects().map {
                 Apk(
                     it.getString("name"), it.getString("abi").let { a -> if (a == "any") abiOf(it.getString("name")) else a }, it.getString("url"), it.getLong("size"),
                     it.str("sha256"), it.optJSONObject("vt")?.let { v -> Scan(v.getInt("bad"), v.getInt("of"), v.getString("on")) },
                 )
             },
-            releases = o.getJSONArray("releases").objects().map { Release(it.getString("tag"), it.getString("date")) },
+            releases = (if (play) o.optJSONArray("releases") ?: JSONArray() else o.getJSONArray("releases")).objects().map { Release(it.getString("tag"), it.getString("date")) },
             forkOf = o.str("forkOf"), parentStars = o.optInt("parentStars"), added = o.str("added"), basedOn = o.str("basedOn"),
             pushed = o.str("pushed"), downloads = o.optInt("downloads"),
             perms = o.optJSONArray("perms")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty(),
             trend = o.optInt("trend"), code = if (o.has("code")) o.getInt("code") else null,
             collection = o.str("collection"),
+            distribution = distribution,
+            noteAr = ar?.str("note"), descAr = ar?.str("desc"),
         )
     }
 
@@ -184,6 +205,24 @@ object Catalog {
     val visible: List<App> get() = apps.filter { shown(it) }
 
     fun collection(name: String): List<App> = visible.filter { it.collection == name }
+
+    /** Discover shelves by kind of app, in display order; each groups catalog rooms. Empty groups are not shown. */
+    val groups: List<Pair<String, Set<String>>> = listOf(
+        "media" to setOf("Video", "Video players", "Music", "Streaming", "Photos"),
+        "tools" to setOf("Tools", "Other", "Smart home", "Reading", "Learning", "AI", "App stores", "Chat & social"),
+        "files" to setOf("Files & downloads"),
+        "launchers" to setOf("Launchers"),
+        "browsers" to setOf("Browsers"),
+        "screensavers" to setOf("Screensavers"),
+        "games" to setOf("Games"),
+        "network" to setOf("VPN & network"),
+    )
+
+    /** Apps of a shelf group; official apps are left out because they always have their own first row. */
+    fun group(rooms: Set<String>): List<App> = visible.filter { it.room in rooms && it.collection != "official" }
+
+    /** Recently released APK apps (Google Play entries carry no release date of their own). */
+    fun recent(): List<App> = visible.filter { !it.play && it.date.isNotEmpty() }.sortedByDescending { it.date }
 
     fun trending(): List<App> = visible.filter { it.trend > 0 }.sortedByDescending { it.trend }
 
@@ -264,7 +303,7 @@ object CatalogUpdate {
 
 /** Self-update comes only from this app's own entry in the authenticated catalog (same verification as any app). */
 object SelfUpdate {
-    val app: App? get() = Catalog.apps.firstOrNull { it.pkg == BuildConfig.APPLICATION_ID }
+    val app: App? get() = Catalog.apps.firstOrNull { it.pkg == BuildConfig.APPLICATION_ID && !it.play }
 
     fun ready(ctx: Context): Boolean = app?.let { a -> Device.installed(ctx, a.pkg)?.let { it.versionCode < a.versionCode } } == true
 
@@ -500,7 +539,7 @@ fun unsupported(app: App): String? {
 
 /** The APK to install on this device, or null when no variant is compatible (never offer an incompatible one). */
 fun compatibleApk(app: App, supported: List<String> = Build.SUPPORTED_ABIS.toList(), sdk: Int = Build.VERSION.SDK_INT): Apk? {
-    if ((app.minSdk ?: 0) > sdk) return null
+    if (app.play || (app.minSdk ?: 0) > sdk) return null
     for (abi in supported) app.apks.firstOrNull { it.abi == abi }?.let { return it }
     return app.apks.firstOrNull { it.abi == "universal" } ?: app.apks.firstOrNull { it.abi == "any" }
 }
@@ -531,6 +570,8 @@ object L {
     }
 
     val rtl get() = res.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL
+
+    val arabic: Boolean get() = current != null && Locale.getDefault().language == "ar"
 
     fun wrap(s: String): String = when {
         !rtl -> s

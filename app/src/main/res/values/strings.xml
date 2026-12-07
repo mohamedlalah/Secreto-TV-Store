@@ -76,8 +76,6 @@
     <string name="fact_stars">Stars</string>
     <string name="licence_unknown">See repository</string>
     <string name="view_app">View app</string>
-    <string name="row_tv">Built for TV</string>
-    <string name="row_tv_sub">apps that ship TV artwork</string>
     <string name="row_new">New in Secreto TV Store</string>
     <string name="row_new_sub">added in the last two months</string>
     <string name="news_one">1 new app added: %1$s.</string>
@@ -90,7 +88,7 @@
     <string name="news_title">New apps</string>
     <string name="news_body">Added since Secreto TV Store last updated its list.</string>
     <string name="row_recent">Recently updated</string>
-    <string name="row_recent_sub">new releases on GitHub</string>
+    <string name="row_recent_sub">latest official releases</string>
     <string name="row_starred">Recommended apps</string>
     <string name="version_date">%1$s, %2$s</string>
     <string name="row_categories">Categories</string>
@@ -186,7 +184,7 @@
     <string name="set_accent_help">Colours the focus ring, the focused button and the dot that marks installed apps. Press OK to try the next one.</string>
     <string name="set_appearance">Appearance</string>
     <string name="set_language">Language</string>
-    <string name="set_language_help">Match TV uses the TV’s own language when Secreto TV Store has it, and English when it doesn’t. App descriptions stay in English. Press OK to switch.</string>
+    <string name="set_language_help">Match TV uses the TV’s own language when Secreto TV Store has it, and English when it doesn’t. Some app descriptions are only in English. Press OK to switch.</string>
     <string name="set_appearance_help">Light hangs the shelf on a white wall, Dark on a charcoal one for evenings. Match TV follows the TV’s own dark setting. Press OK to switch.</string>
     <string name="set_install">Install apps from Secreto TV Store</string>
     <string name="allowed">Allowed</string>
@@ -295,13 +293,11 @@
     <string name="err_downgrade">This would replace %1$s with an older version, so it wasn’t installed.</string>
     <string name="err_cert">The file for %1$s isn’t signed by its known developer. It was deleted and nothing was installed.</string>
     <string name="catalog_untrusted">The app list couldn’t be verified, so nothing is shown. Check your connection and try again later.</string>
-    <string name="row_official">Official SecretoTools apps</string>
-    <string name="row_official_sub">Made by SecretoTools for your TV</string>
-    <string name="official_soon">Coming soon</string>
-    <string name="official_soon_sub">Official SecretoTools apps will appear here once they’re published and reviewed.</string>
-    <string name="row_recommended">Recommended</string>
+    <string name="row_official">Official SecretoTools Apps</string>
+    <string name="row_official_sub">made by SecretoTools for Android TV and Google TV</string>
+    <string name="row_recommended">Recommended Apps</string>
     <string name="row_recommended_sub">Reviewed apps that work well on TV</string>
-    <string name="row_opensource">Open source</string>
+    <string name="row_opensource">Open Source Apps</string>
     <string name="row_opensource_sub">Free, open-source apps from their official releases</string>
     <string name="official_badge">Official</string>
     <string name="prov_integrity">Integrity</string>
@@ -315,4 +311,21 @@
     <string name="privacy_value">No ads or tracking</string>
     <string name="privacy_help">What Secreto TV Store does and doesn’t do with your data.</string>
     <string name="privacy_text">Secreto TV Store has no ads, analytics or tracking and no account. It only connects to download its signed app list, app art and the apps you choose to install, from their official sources. Your settings stay on this TV.</string>
+    <string name="fact_source">Source</string>
+    <string name="google_play">Google Play</string>
+    <string name="github_release">Official release</string>
+    <string name="get_on_play">Get it on Google Play</string>
+    <string name="play_managed">Installed and updated by Google Play. Secreto TV Store never downloads or installs this app.</string>
+    <string name="play_compat">Google Play checks that it works on this TV</string>
+    <string name="play_package">Package</string>
+    <string name="play_missing_title">Google Play isn’t available</string>
+    <string name="play_missing_body">Google Play couldn’t be opened on this TV. Scan the code with your phone to open %1$s on Google Play.</string>
+    <string name="shelf_media">Media &amp; Video</string>
+    <string name="shelf_tools">Tools &amp; Utilities</string>
+    <string name="shelf_files">File Management</string>
+    <string name="shelf_launchers">Launchers</string>
+    <string name="shelf_browsers">Browsers</string>
+    <string name="shelf_screensavers">Screensavers</string>
+    <string name="shelf_games">Gaming &amp; Streaming</string>
+    <string name="shelf_network">Network &amp; Connectivity</string>
 </resources>

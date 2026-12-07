@@ -1,44 +1,397 @@
 {
- "_comment": "DEV / TEST catalog source. Signed only with the TEST-ONLY key; never trusted by release builds. Package, versionCode, certificate, sha256, size and minSdk are read from the APK files by tools/catalog.py build.",
+ "_comment": "DEV / TEST copy of the production source. Signed only with the TEST-ONLY key; never trusted by release builds.",
  "apps": [
   {
-   "id": "jellyfin-androidtv",
-   "repo": "jellyfin/jellyfin-androidtv",
-   "name": "Jellyfin",
-   "room": "Video",
-   "collection": "opensource",
-   "note": "Plays films, shows and music from your own Jellyfin server.",
-   "desc": "Official Android TV client for Jellyfin.",
-   "maker": "Jellyfin",
-   "licence": "GPL-2.0",
-   "version": "v0.20.1",
-   "date": "2026-11-26",
+   "id": "secreto-tv-launcher",
+   "repo": "mohamedlalah/SecretoTVLauncher",
+   "distribution": "GITHUB_APK",
+   "name": "Secreto TV Launcher",
+   "room": "Launchers",
+   "collection": "official",
+   "note": "A light, customizable home screen for Android TV and Google TV.",
+   "desc": "Lightweight Android TV and Google TV launcher with app shortcuts, favorites, search, hidden apps and multilingual support.",
+   "ar": {
+    "note": "شاشة رئيسية خفيفة وقابلة للتخصيص لأجهزة Android TV وGoogle TV.",
+    "desc": "واجهة تشغيل خفيفة لأجهزة Android TV وGoogle TV مع اختصارات التطبيقات والمفضلة والبحث وإخفاء التطبيقات ودعم عدة لغات."
+   },
+   "maker": "SecretoTools",
+   "version": "v1.3.3",
+   "date": "2026-11-19",
    "art": {
-    "banner": "https://raw.githubusercontent.com/jellyfin/jellyfin-androidtv/master/fastlane/metadata/android/en-US/images/tvBanner.png",
-    "icon": "https://raw.githubusercontent.com/jellyfin/jellyfin-androidtv/master/fastlane/metadata/android/en-US/images/icon.png",
-    "feature": "https://raw.githubusercontent.com/jellyfin/jellyfin-androidtv/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
+    "feature": "https://raw.githubusercontent.com/mohamedlalah/SecretoTVLauncher/main/banner.png"
    },
    "apks": [
     {
-     "name": "jellyfin-androidtv-v0.20.1-release.apk",
-     "url": "https://github.com/jellyfin/jellyfin-androidtv/releases/download/v0.20.1/jellyfin-androidtv-v0.20.1-release.apk"
+     "name": "SecretoTVLauncher-v1.3.3-vc11.apk",
+     "url": "https://github.com/mohamedlalah/SecretoTVLauncher/releases/download/v1.3.3/SecretoTVLauncher-v1.3.3-vc11.apk"
     }
    ]
   },
   {
+   "id": "secretotools-tv",
+   "repo": "play:com.secretofnet.secretotoolstv",
+   "distribution": "GOOGLE_PLAY",
+   "package": "com.secretofnet.secretotoolstv",
+   "name": "SecretoTools TV",
+   "room": "Tools",
+   "collection": "official",
+   "note": "Device info, storage, network and codec tools for your TV.",
+   "desc": "A toolkit for Android TV and Google TV: device and hardware information, installed apps, storage, network diagnostics, media codecs and streaming compatibility checks.",
+   "ar": {
+    "note": "أدوات معلومات الجهاز والتخزين والشبكة والترميزات لتلفازك.",
+    "desc": "مجموعة أدوات لأجهزة Android TV وGoogle TV: معلومات الجهاز والعتاد، والتطبيقات المثبتة، والتخزين، وتشخيص الشبكة، وترميزات الوسائط، وفحص توافق البث."
+   },
+   "maker": "SecretoTools",
+   "art": {
+    "icon": "https://secretotools.com/assets/img/app-icon.png",
+    "feature": "https://secretotools.com/assets/img/home.webp"
+   }
+  },
+  {
+   "id": "secreto-tv-shortcuts",
+   "repo": "play:com.secreto.tvshortcuts",
+   "distribution": "GOOGLE_PLAY",
+   "package": "com.secreto.tvshortcuts",
+   "name": "Secreto TV Shortcuts",
+   "room": "Tools",
+   "collection": "official",
+   "note": "Quick access to Wi-Fi, apps, storage and other TV settings.",
+   "desc": "Opens 15 useful Android TV and Google TV system settings directly: Play Store, Settings, Wi-Fi, Bluetooth, apps, unknown apps, storage, display, sound, accessibility, developer options and more.",
+   "ar": {
+    "note": "وصول سريع إلى الواي فاي والتطبيقات والتخزين وإعدادات التلفاز الأخرى.",
+    "desc": "يفتح 15 إعدادًا مفيدًا في Android TV وGoogle TV مباشرة: متجر Play والإعدادات والواي فاي والبلوتوث والتطبيقات والتطبيقات غير المعروفة والتخزين والعرض والصوت وتسهيل الاستخدام وخيارات المطوّر وغيرها."
+   },
+   "maker": "SecretoTools",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/mohamedlalah/SecretoTVShortcuts/main/app/src/main/ic_launcher-playstore.png",
+    "banner": "https://raw.githubusercontent.com/mohamedlalah/SecretoTVShortcuts/main/app/src/main/res/drawable-xhdpi/tv_banner.png"
+   }
+  },
+  {
+   "id": "secreto-hub",
+   "repo": "play:com.secretotools.hub",
+   "distribution": "GOOGLE_PLAY",
+   "package": "com.secretotools.hub",
+   "name": "Secreto Hub",
+   "room": "Files & downloads",
+   "collection": "official",
+   "note": "Send files to your TV from any browser on your local network.",
+   "desc": "Receive files on Android TV and Google TV from a phone, tablet or computer browser over your local network, with a QR code, session pairing and multi-file transfer. No companion app needed.",
+   "ar": {
+    "note": "أرسل الملفات إلى تلفازك من أي متصفح على شبكتك المحلية.",
+    "desc": "استقبل الملفات على Android TV وGoogle TV من متصفح الهاتف أو الجهاز اللوحي أو الحاسوب عبر شبكتك المحلية، مع رمز QR واقتران الجلسة ونقل عدة ملفات. لا حاجة لتطبيق مرافق."
+   },
+   "maker": "SecretoTools",
+   "art": {
+    "icon": "https://secretotools.com/assets/img/secreto-hub-icon.webp",
+    "feature": "https://secretotools.com/assets/img/hub/home-ready.webp"
+   }
+  },
+  {
+   "id": "secreto-tv-cleaner",
+   "repo": "mohamedlalah/SecretoTVCleaner",
+   "distribution": "GITHUB_APK",
+   "name": "Secreto TV Cleaner",
+   "room": "Tools",
+   "collection": "official",
+   "note": "Find running apps and safely stop the ones you don't need.",
+   "desc": "ADB-powered app manager for Android TV and Google TV: scan running apps and safely force-stop eligible ones. No root required.",
+   "ar": {
+    "note": "اعرض التطبيقات العاملة وأوقف غير الضروري منها بأمان.",
+    "desc": "مدير تطبيقات لأجهزة Android TV وGoogle TV يعمل عبر ADB: يفحص التطبيقات العاملة ويوقف المؤهَّل منها بأمان. لا يتطلب صلاحيات الروت."
+   },
+   "maker": "SecretoTools",
+   "version": "v1.0.0",
+   "date": "2026-10-20",
+   "art": {
+    "feature": "https://raw.githubusercontent.com/mohamedlalah/SecretoTVCleaner/main/banner.png"
+   },
+   "apks": [
+    {
+     "name": "Secreto-TV-Cleaner-v1.0.0.apk",
+     "url": "https://github.com/mohamedlalah/SecretoTVCleaner/releases/download/v1.0.0/Secreto-TV-Cleaner-v1.0.0.apk"
+    }
+   ]
+  },
+  {
+   "id": "secreto-tv-screen-test",
+   "repo": "play:com.secreto.tvscreentest",
+   "distribution": "GOOGLE_PLAY",
+   "name": "Secreto TV Screen Test",
+   "room": "Tools",
+   "collection": "official",
+   "note": "Test your TV screen for dead pixels, colours, gradients and overscan.",
+   "desc": "Screen tests and display diagnostics for Android TV and Google TV, with remote-friendly visual patterns and display information.",
+   "ar": {
+    "note": "اختبر شاشة تلفازك: البكسلات الميتة والألوان والتدرجات وحواف الصورة.",
+    "desc": "اختبارات الشاشة وتشخيص العرض لأجهزة Android TV وGoogle TV، مع أنماط مرئية سهلة الاستخدام بجهاز التحكم ومعلومات عن الشاشة."
+   },
+   "maker": "SecretoTools",
+   "art": {
+    "banner": "https://raw.githubusercontent.com/mohamedlalah/SecretoTVScreenTest/main/app/src/main/res/drawable-xhdpi/tv_banner.png",
+    "feature": "https://raw.githubusercontent.com/mohamedlalah/SecretoTVScreenTest/main/Secreto-TV-Screen-Test-TV-Banner-1280x720-Final.png",
+    "shots": [
+     "https://raw.githubusercontent.com/mohamedlalah/SecretoTVScreenTest/main/screenshots/home-screen.jpeg",
+     "https://raw.githubusercontent.com/mohamedlalah/SecretoTVScreenTest/main/screenshots/display-info.jpeg"
+    ]
+   },
+   "package": "com.secreto.tvscreentest"
+  },
+  {
+   "id": "remouse-multilingual",
+   "repo": "mohamedlalah/remouse",
+   "distribution": "GITHUB_APK",
+   "name": "Remouse Multilingual",
+   "room": "Tools",
+   "collection": "official",
+   "basedOn": "zy0816/remouse",
+   "note": "A mouse cursor you move with the remote's arrow keys.",
+   "desc": "SecretoTools edition of Remouse: an on-screen mouse cursor controlled with the remote's D-pad, translated into Arabic, French, English and more.",
+   "ar": {
+    "note": "مؤشر فأرة تحرّكه بأزرار الأسهم في جهاز التحكم.",
+    "desc": "إصدار SecretoTools من Remouse: مؤشر فأرة على الشاشة يُتحكم به بأزرار الاتجاهات في جهاز التحكم، مترجم إلى العربية والفرنسية والإنجليزية وغيرها."
+   },
+   "maker": "SecretoTools",
+   "licence": "MIT",
+   "version": "v3.0",
+   "date": "2026-09-21",
+   "art": {},
+   "apks": [
+    {
+     "name": "Remouse-Multilingual-v3.0.apk",
+     "url": "https://github.com/mohamedlalah/remouse/releases/download/v3.0/Remouse-Multilingual-v3.0.apk"
+    }
+   ]
+  },
+  {
+   "id": "aerial-views",
+   "repo": "theothernt/AerialViews",
+   "distribution": "GITHUB_APK",
+   "name": "Aerial Views",
+   "room": "Screensavers",
+   "collection": "recommended",
+   "note": "A screensaver of slow aerial videos for your TV.",
+   "desc": "Screensaver for Android TV and Google TV that plays aerial and nature videos, and can also show your own videos and photos from local or network storage.",
+   "ar": {
+    "note": "شاشة توقف تعرض مقاطع جوية هادئة على تلفازك.",
+    "desc": "شاشة توقف لأجهزة Android TV وGoogle TV تعرض مقاطع جوية وطبيعية، ويمكنها أيضًا عرض مقاطعك وصورك من التخزين المحلي أو الشبكي."
+   },
+   "maker": "Neil Turner",
+   "licence": "GPL-3.0-only",
+   "version": "1.9.0",
+   "date": "2026-12-03",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/theothernt/AerialViews/master/app/src/main/ic_launcher-playstore.png",
+    "banner": "https://raw.githubusercontent.com/theothernt/AerialViews/master/app/src/main/res/mipmap-xhdpi/ic_banner.png"
+   },
+   "apks": [
+    {
+     "name": "aerial-views-1.9.0.apk",
+     "url": "https://github.com/theothernt/AerialViews/releases/download/1.9.0/aerial-views-1.9.0.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert (CN=Neil Turner) as official 1.8.6 APK; matches cert of the existing catalog entry lineage. Not on F-Droid/IzzyOnDroid for an independent cross-check.",
+    "concerns": "Includes Google Play install-referrer/AD_ID permissions (Firebase/analytics libs); SYSTEM_ALERT_WINDOW for overlays. GitHub shows licence as 'Other' but LICENSE file is GPL-3.0 text.",
+    "permissions": 18
+   }
+  },
+  {
+   "id": "flauncher",
+   "repo": "osrosal/flauncher",
+   "distribution": "GITHUB_APK",
+   "name": "FLauncher",
+   "room": "Launchers",
+   "collection": "recommended",
+   "note": "A simple, ad-free home screen for your TV.",
+   "desc": "Open-source Android TV launcher with customisable app categories, wallpapers and a clock. This is the maintained fork of the original FLauncher.",
+   "ar": {
+    "note": "شاشة رئيسية بسيطة وخالية من الإعلانات لتلفازك.",
+    "desc": "واجهة رئيسية مفتوحة المصدر لأجهزة Android TV مع فئات تطبيقات قابلة للتخصيص وخلفيات وساعة. هذا هو الفرع المُحدَّث من FLauncher الأصلي."
+   },
+   "maker": "Oscar Rojas (osrosal), fork of FLauncher by Étienne Fesser",
+   "licence": "GPL-3.0-only",
+   "version": "v2025.07.001",
+   "date": "2025-07-27",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/osrosal/flauncher/master/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "banner": "https://raw.githubusercontent.com/osrosal/flauncher/master/android/app/src/main/res/drawable-xhdpi/banner.jpg"
+   },
+   "apks": [
+    {
+     "name": "flauncher-armeabi-v7a-release.apk",
+     "url": "https://github.com/osrosal/flauncher/releases/download/v2025.07.001/flauncher-armeabi-v7a-release.apk"
+    },
+    {
+     "name": "flauncher-arm64-v8a-release.apk",
+     "url": "https://github.com/osrosal/flauncher/releases/download/v2025.07.001/flauncher-arm64-v8a-release.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert (CN=Oscar Rojas, O=FLauncher) as official v2024.12.004 armeabi-v7a APK. Not on F-Droid/IzzyOnDroid.",
+    "concerns": "Keeps the original package id me.efesser.flauncher but with a different signer (original GitLab 0.18.0 cert e017f5b7...) and a LOWER versionCode (20 vs 366): it cannot be installed over the original FLauncher; user must uninstall the original first. Last release July 2025 (~16 months). Also offered: x86/x86_64/universal assets (not listed).",
+    "permissions": 3
+   }
+  },
+  {
+   "id": "jellyfin-androidtv",
+   "repo": "jellyfin/jellyfin-androidtv",
+   "distribution": "GITHUB_APK",
+   "name": "Jellyfin",
+   "room": "Video",
+   "collection": "recommended",
+   "note": "Watch your own Jellyfin server library on TV.",
+   "desc": "Official Android TV client for the Jellyfin media server. Browse and play films, shows and music from your own server.",
+   "ar": {
+    "note": "شاهد مكتبة خادم Jellyfin الخاص بك على التلفاز.",
+    "desc": "العميل الرسمي لخادم الوسائط Jellyfin على Android TV. تصفّح وشغّل الأفلام والمسلسلات والموسيقى من خادمك الخاص."
+   },
+   "maker": "Jellyfin project",
+   "licence": "GPL-2.0-only",
+   "version": "v0.20.2",
+   "date": "2026-12-07",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/jellyfin/jellyfin-androidtv/master/fastlane/metadata/android/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/jellyfin/jellyfin-androidtv/master/fastlane/metadata/android/en-US/images/tvBanner.png",
+    "feature": "https://raw.githubusercontent.com/jellyfin/jellyfin-androidtv/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "jellyfin-androidtv-v0.20.2-release.apk",
+     "url": "https://github.com/jellyfin/jellyfin-androidtv/releases/download/v0.20.2/jellyfin-androidtv-v0.20.2-release.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert as v0.20.1 release APK; matches F-Droid AllowedAPKSigningKeys (d881796e...).",
+    "concerns": "RECORD_AUDIO for voice search; released today (2026-12-07).",
+    "permissions": 10
+   }
+  },
+  {
+   "id": "kodi",
+   "repo": "xbmc/xbmc",
+   "distribution": "GITHUB_APK",
+   "name": "Kodi",
+   "room": "Video",
+   "collection": "recommended",
+   "note": "Full media center for your local and network media.",
+   "desc": "Open-source media center for playing and organising your own videos, music and photos from local and network sources, with a 10-foot interface.",
+   "ar": {
+    "note": "مركز وسائط متكامل لملفاتك المحلية وعلى الشبكة.",
+    "desc": "مركز وسائط مفتوح المصدر لتشغيل وتنظيم مقاطع الفيديو والموسيقى والصور الخاصة بك من المصادر المحلية والشبكية، بواجهة مصمّمة للشاشة الكبيرة."
+   },
+   "maker": "Team Kodi (XBMC Foundation)",
+   "licence": "GPL-2.0-or-later",
+   "version": "21.3-Omega",
+   "date": "2025-12-13",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/xbmc/xbmc/master/media/icon256x256.png",
+    "banner": "https://raw.githubusercontent.com/xbmc/xbmc/master/media/banner.png"
+   },
+   "apks": [
+    {
+     "name": "kodi-21.3-Omega-armeabi-v7a.apk",
+     "url": "https://mirrors.kodi.tv/releases/android/arm/kodi-21.3-Omega-armeabi-v7a.apk"
+    },
+    {
+     "name": "kodi-21.3-Omega-arm64-v8a.apk",
+     "url": "https://mirrors.kodi.tv/releases/android/arm64-v8a/kodi-21.3-Omega-arm64-v8a.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert as official 21.2-Omega armeabi-v7a APK from mirrors.kodi.tv.",
+    "concerns": "MANAGE_EXTERNAL_STORAGE, RECORD_AUDIO; third-party add-on repos can host piracy add-ons (not bundled). 22.0 Piers is still RC; both ABIs share versionCode 2103000.",
+    "permissions": 10
+   }
+  },
+  {
+   "id": "material-files",
+   "repo": "zhanghai/MaterialFiles",
+   "distribution": "GITHUB_APK",
+   "name": "Material Files",
+   "room": "Files & downloads",
+   "collection": "recommended",
+   "note": "Browse files on the TV, USB drives and network shares.",
+   "desc": "Open-source file manager that can copy, move and open files on internal and USB storage. It also connects to network shares over SMB, SFTP, FTP and WebDAV.",
+   "ar": {
+    "note": "تصفح الملفات على التلفاز ووحدات USB ومجلدات الشبكة.",
+    "desc": "مدير ملفات مفتوح المصدر يتيح نسخ الملفات ونقلها وفتحها على التخزين الداخلي ووحدات USB. ويتصل أيضًا بمجلدات الشبكة عبر SMB وSFTP وFTP وWebDAV."
+   },
+   "maker": "Hai Zhang",
+   "licence": "GPL-3.0-only",
+   "version": "v1.7.5",
+   "date": "2026-09-20",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/zhanghai/MaterialFiles/master/fastlane/metadata/android/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/zhanghai/MaterialFiles/master/app/src/main/res/drawable-xhdpi/banner.png",
+    "feature": "https://raw.githubusercontent.com/zhanghai/MaterialFiles/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "app-release-fdroid.apk",
+     "url": "https://github.com/zhanghai/MaterialFiles/releases/download/v1.7.5/app-release-fdroid.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "app-release-fdroid.apk v1.7.5 and v1.7.4 share cert 9c22a742... (CN=FDroid); v1.7.5 asset is byte-identical (sha256) to f-droid.org/repo/me.zhanghai.android.files_40.apk, so it is the F-Droid-built, F-Droid-signed APK re-published by the developer.",
+    "concerns": "Chose the fdroid flavour: app-release-universal.apk is a Play bundletool universal APK with an extra Google Source Stamp signer (catalog.py counts it as a 2nd signer) and Play AD_ID/referrer permissions. Different signer from Play/universal builds, so it cannot update over a Play install. Generic asset filename. Broad file permissions (MANAGE_EXTERNAL_STORAGE, REQUEST_INSTALL_PACKAGES, QUERY_ALL_PACKAGES) are expected for a file manager. D-pad works but UI is phone-first (open 'Full Android TV support' request).",
+    "permissions": 13
+   }
+  },
+  {
+   "id": "moonlight",
+   "repo": "moonlight-stream/moonlight-android",
+   "distribution": "GITHUB_APK",
+   "name": "Moonlight",
+   "room": "Games",
+   "collection": "recommended",
+   "note": "Stream PC games to your TV with a gamepad.",
+   "desc": "Open-source client for NVIDIA GameStream and Sunshine. Streams games from your own PC to the TV over the local network.",
+   "ar": {
+    "note": "بثّ ألعاب الحاسوب إلى تلفازك والعب بيد التحكم.",
+    "desc": "عميل مفتوح المصدر لـ NVIDIA GameStream وSunshine. يبثّ الألعاب من حاسوبك الخاص إلى التلفاز عبر الشبكة المحلية."
+   },
+   "maker": "Moonlight Game Streaming Project",
+   "licence": "GPL-3.0-only",
+   "version": "v12.2",
+   "date": "2026-09-12",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/moonlight-stream/moonlight-android/master/fastlane/metadata/android/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/moonlight-stream/moonlight-android/master/fastlane/metadata/android/en-US/images/tvBanner.png",
+    "feature": "https://raw.githubusercontent.com/moonlight-stream/moonlight-android/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "app-nonRoot-release.apk",
+     "url": "https://github.com/moonlight-stream/moonlight-android/releases/download/v12.2/app-nonRoot-release.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert as v12.1 nonRoot release APK (F-Droid builds its own, no AllowedAPKSigningKeys).",
+    "concerns": "Use the nonRoot APK only (root variant skipped).",
+    "permissions": 9
+   }
+  },
+  {
    "id": "nova-video-player",
    "repo": "nova-video-player/aos-AVP",
+   "distribution": "GITHUB_APK",
    "name": "Nova Video Player",
-   "room": "Video players",
-   "collection": "opensource",
-   "note": "Plays video files from this TV, USB drives and your home network.",
-   "desc": "Open-source video player for Android and Android TV.",
-   "maker": "Nova Video Player",
+   "room": "Video",
+   "collection": "recommended",
+   "note": "Play videos from USB, your network shares or the TV itself.",
+   "desc": "Open-source video player with a TV interface. Indexes local, USB, SMB, UPnP and FTP sources and fetches movie and show info.",
+   "ar": {
+    "note": "شغّل الفيديو من USB أو مشاركات الشبكة أو التلفاز نفسه.",
+    "desc": "مشغّل فيديو مفتوح المصدر بواجهة مخصّصة للتلفاز. يفهرس المصادر المحلية وUSB وSMB وUPnP وFTP ويجلب معلومات الأفلام والمسلسلات."
+   },
+   "maker": "Nova Video Player team (Courville)",
    "licence": "Apache-2.0",
    "version": "v6.6.10",
    "date": "2026-12-06",
    "art": {
-    "icon": "https://raw.githubusercontent.com/nova-video-player/aos-AVP/nova/fastlane/metadata/android/en-US/images/icon.png",
+    "icon": "https://raw.githubusercontent.com/nova-video-player/aos-Video/nova/src/community/res/mipmap-xxxhdpi/ic_launcher.png",
+    "banner": "https://raw.githubusercontent.com/nova-video-player/aos-Video/nova/src/community/res/drawable-xhdpi/androidtv_banner.png",
     "feature": "https://raw.githubusercontent.com/nova-video-player/aos-AVP/nova/fastlane/metadata/android/en-US/images/featureGraphic.png"
    },
    "apks": [
@@ -50,67 +403,33 @@
      "name": "org.courville.nova-2677105-6.6.10-20261206.1838-arm64-v8a-release.apk",
      "url": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.10/org.courville.nova-2677105-6.6.10-20261206.1838-arm64-v8a-release.apk"
     }
-   ]
-  },
-  {
-   "id": "moonlight",
-   "repo": "moonlight-stream/moonlight-android",
-   "name": "Moonlight",
-   "room": "Games",
-   "collection": "opensource",
-   "note": "Streams games from your PC to this TV.",
-   "desc": "Open-source game streaming client for NVIDIA GameStream and Sunshine.",
-   "maker": "Moonlight",
-   "licence": "GPL-3.0",
-   "version": "v12.2",
-   "date": "2026-09-12",
-   "art": {
-    "banner": "https://raw.githubusercontent.com/moonlight-stream/moonlight-android/master/fastlane/metadata/android/en-US/images/tvBanner.png",
-    "icon": "https://raw.githubusercontent.com/moonlight-stream/moonlight-android/master/fastlane/metadata/android/en-US/images/icon.png",
-    "feature": "https://raw.githubusercontent.com/moonlight-stream/moonlight-android/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
-   },
-   "apks": [
-    {
-     "name": "app-nonRoot-release.apk",
-     "url": "https://github.com/moonlight-stream/moonlight-android/releases/download/v12.2/app-nonRoot-release.apk"
-    }
-   ]
-  },
-  {
-   "id": "aerial-views",
-   "repo": "theothernt/AerialViews",
-   "name": "Aerial Views",
-   "room": "Screensavers",
-   "collection": "recommended",
-   "note": "A screensaver of slow aerial videos for your TV.",
-   "desc": "Screensaver for Android TV and Google TV devices.",
-   "maker": "Neil Turner",
-   "version": "1.9.0",
-   "date": "2026-12-03",
-   "art": {
-    "banner": "https://raw.githubusercontent.com/theothernt/AerialViews/master/app/src/main/res/mipmap-xhdpi/ic_banner.png"
-   },
-   "apks": [
-    {
-     "name": "aerial-views-1.9.0.apk",
-     "url": "https://github.com/theothernt/AerialViews/releases/download/1.9.0/aerial-views-1.9.0.apk"
-    }
-   ]
+   ],
+   "review": {
+    "certBaseline": "Same cert as v6.6.9 armeabi-v7a release APK.",
+    "concerns": "SYSTEM_ALERT_WINDOW, storage and RECORD_AUDIO (voice search); very frequent releases (x86/x86_64/universal also offered).",
+    "permissions": 23
+   }
   },
   {
    "id": "tv-bro",
    "repo": "truefedex/tv-bro",
+   "distribution": "GITHUB_APK",
    "name": "TV Bro",
    "room": "Browsers",
    "collection": "recommended",
    "note": "A web browser made for the TV remote.",
-   "desc": "Web browser for Android TV, controlled with the D-pad.",
-   "maker": "truefedex",
+   "desc": "Web browser for Android TV, controlled with the D-pad. This build uses the system WebView engine.",
+   "ar": {
+    "note": "متصفح ويب مصمم للتحكم بجهاز التحكم عن بعد.",
+    "desc": "متصفح ويب لأجهزة Android TV يُتحكم به بأزرار الاتجاهات. يستخدم هذا الإصدار محرك WebView الخاص بالنظام."
+   },
+   "maker": "Fedir Tsapana (truefedex)",
+   "licence": "LicenseRef-TV-Bro",
    "version": "v3.1.1",
    "date": "2026-12-01",
    "art": {
-    "banner": "https://raw.githubusercontent.com/truefedex/tv-bro/master/metadata/en-US/images/tvBanner.png",
     "icon": "https://raw.githubusercontent.com/truefedex/tv-bro/master/metadata/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/truefedex/tv-bro/master/metadata/en-US/images/tvBanner.png",
     "feature": "https://raw.githubusercontent.com/truefedex/tv-bro/master/metadata/en-US/images/featureGraphic.png"
    },
    "apks": [
@@ -118,7 +437,858 @@
      "name": "tvbro-3.1.1-generic-geckoExcluded.apk",
      "url": "https://github.com/truefedex/tv-bro/releases/download/v3.1.1/tvbro-3.1.1-generic-geckoExcluded.apk"
     }
-   ]
+   ],
+   "review": {
+    "certBaseline": "same cert (CN=Pheodor Tsapana, O=PhloX Development Team) as official v3.0.7 geckoExcluded APK.",
+    "concerns": "Custom BSD-style licence: unmodified binary redistribution allowed only if identical to the author's GitHub release (we link the official asset, so OK). Requests CAMERA/RECORD_AUDIO/location (runtime, for web pages and voice search), REQUEST_INSTALL_PACKAGES (APK downloads), QUERY_ALL_PACKAGES. Icon is only 192px.",
+    "permissions": 16
+   }
+  },
+  {
+   "id": "vlc",
+   "repo": "videolan/vlc-android",
+   "distribution": "GITHUB_APK",
+   "name": "VLC",
+   "room": "Video",
+   "collection": "recommended",
+   "note": "Plays almost any video or audio file and network stream.",
+   "desc": "VideoLAN's open-source media player with an Android TV interface, supporting most formats, network shares and streams.",
+   "ar": {
+    "note": "يشغّل تقريبًا أي ملف فيديو أو صوت وبثًّا عبر الشبكة.",
+    "desc": "مشغّل الوسائط مفتوح المصدر من VideoLAN بواجهة لـ Android TV، يدعم معظم الصيغ ومشاركات الشبكة والبث."
+   },
+   "maker": "VideoLAN",
+   "licence": "GPL-2.0-or-later",
+   "version": "3.7.1",
+   "date": "2026-07-14",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/videolan/vlc-android/master/application/resources/assets/images/svg/play_console_icon.png",
+    "banner": "https://raw.githubusercontent.com/videolan/vlc-android/master/application/resources/src/main/res/drawable-xhdpi/banner.png"
+   },
+   "apks": [
+    {
+     "name": "VLC-Android-3.7.1-armeabi-v7a.apk",
+     "url": "https://get.videolan.org/vlc-android/3.7.1/VLC-Android-3.7.1-armeabi-v7a.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert as official 3.7.0 armeabi-v7a APK from get.videolan.org.",
+    "concerns": "Broad permissions (MANAGE_EXTERNAL_STORAGE, READ_LOGS, SYSTEM_ALERT_WINDOW, WRITE_SETTINGS). F-Droid lists 3.7.2 but get.videolan.org has no 3.7.2 folder yet. Banner is 640x352 (not 16:9 exact).",
+    "permissions": 29
+   }
+  },
+  {
+   "id": "wireguard",
+   "repo": "WireGuard/wireguard-android",
+   "distribution": "GITHUB_APK",
+   "name": "WireGuard",
+   "room": "VPN & network",
+   "collection": "recommended",
+   "note": "Connect to your own WireGuard VPN server.",
+   "desc": "Official WireGuard VPN client. Import tunnels from a config file or create them by hand; includes a TV interface.",
+   "ar": {
+    "note": "اتصل بخادم WireGuard VPN الخاص بك.",
+    "desc": "تطبيق WireGuard الرسمي لشبكات VPN. يمكنك استيراد الأنفاق من ملف إعدادات أو إنشاؤها يدويًا، ويتضمن واجهة مخصصة للتلفاز."
+   },
+   "maker": "WireGuard (Jason A. Donenfeld)",
+   "licence": "Apache-2.0",
+   "version": "1.0.20260315",
+   "date": "2026-03-15",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/WireGuard/wireguard-android/master/ui/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "banner": "https://raw.githubusercontent.com/WireGuard/wireguard-android/master/ui/src/main/res/mipmap-xhdpi/banner.png"
+   },
+   "apks": [
+    {
+     "name": "com.wireguard.android-1.0.20260315.apk",
+     "url": "https://download.wireguard.com/android-client/com.wireguard.android-1.0.20260315.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert as official com.wireguard.android-1.0.20250531.apk from download.wireguard.com (no F-Droid/Izzy signer metadata available)",
+    "concerns": "VPN app (BIND_VPN_SERVICE). Direct-download build requests REQUEST_INSTALL_PACKAGES (built-in self-updater) and SYSTEM_ALERT_WINDOW; CAMERA only for QR import. Icon is 192px (no 512px asset in repo). No tags/releases on GitHub; the only official APK host is download.wireguard.com, which lists only the latest file.",
+    "permissions": 8
+   }
+  },
+  {
+   "id": "app-manager",
+   "repo": "MuntashirAkon/AppManager",
+   "distribution": "GITHUB_APK",
+   "name": "App Manager",
+   "room": "Tools",
+   "collection": "opensource",
+   "note": "Inspect, back up and uninstall apps on your TV.",
+   "desc": "Advanced app manager: view app details, permissions and components, export APKs, clear data and uninstall apps. Extra features work through ADB or root.",
+   "ar": {
+    "note": "افحص التطبيقات وانسخها احتياطيًا وأزل تثبيتها على تلفازك.",
+    "desc": "مدير تطبيقات متقدم: يعرض تفاصيل التطبيقات وأذوناتها ومكوناتها، ويصدّر ملفات APK، ويمسح البيانات ويزيل التطبيقات. تعمل الميزات الإضافية عبر ADB أو صلاحيات الجذر."
+   },
+   "maker": "Muntashir Al-Islam",
+   "licence": "GPL-3.0",
+   "version": "v4.1.1",
+   "date": "2026-09-04",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/MuntashirAkon/AppManager/master/fastlane/metadata/android/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/MuntashirAkon/AppManager/master/app/src/main/res/mipmap-xhdpi/ic_banner.png"
+   },
+   "apks": [
+    {
+     "name": "AppManager_v4.1.1.apk",
+     "url": "https://github.com/MuntashirAkon/AppManager/releases/download/v4.1.1/AppManager_v4.1.1.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert as v4.1.0 GitHub APK; matches IzzyOnDroid signer for 4.1.1",
+    "concerns": "Declares ~60 permissions, many signature/privileged ones (INSTALL_PACKAGES, DELETE_PACKAGES, WRITE_SECURE_SETTINGS, READ_LOGS, MANAGE_USERS, SUSPEND_APPS...) that only take effect via ADB/root mode; without them it is a read-mostly inspector. Power-user tool: in ADB mode a user can disable or remove system apps and break the TV.",
+    "permissions": 62
+   }
+  },
+  {
+   "id": "artemis",
+   "repo": "ClassicOldSong/moonlight-android",
+   "distribution": "GITHUB_APK",
+   "name": "Artemis",
+   "room": "Games",
+   "collection": "opensource",
+   "note": "Moonlight-based game streaming with extra features.",
+   "desc": "Fork of Moonlight for streaming games from a PC running Apollo or Sunshine, adding features such as virtual display and clipboard sync.",
+   "ar": {
+    "note": "بثّ ألعاب مبني على Moonlight مع ميزات إضافية.",
+    "desc": "نسخة متفرّعة من Moonlight لبثّ الألعاب من حاسوب يشغّل Apollo أو Sunshine، مع ميزات إضافية مثل الشاشة الافتراضية ومزامنة الحافظة."
+   },
+   "maker": "ClassicOldSong (Yukino Song)",
+   "licence": "GPL-3.0-only",
+   "version": "v20.2.6",
+   "date": "2025-08-08",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/ClassicOldSong/moonlight-android/moonlight-noir/fastlane/metadata/android/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/ClassicOldSong/moonlight-android/moonlight-noir/fastlane/metadata/android/en-US/images/tvBanner.png",
+    "feature": "https://raw.githubusercontent.com/ClassicOldSong/moonlight-android/moonlight-noir/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "artemis-nonRoot_game-release.apk",
+     "url": "https://github.com/ClassicOldSong/moonlight-android/releases/download/v20.2.6/artemis-nonRoot_game-release.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert as v20.1.5 artemis-nonRoot_game-release.apk (not on F-Droid).",
+    "concerns": "Last stable is Aug 2025; newer builds are experimental pre-releases. Best paired with the Apollo host.",
+    "permissions": 10
+   }
+  },
+  {
+   "id": "cpu-info",
+   "repo": "kamgurgul/cpu-info",
+   "distribution": "GITHUB_APK",
+   "name": "CPU Info",
+   "room": "Tools",
+   "collection": "opensource",
+   "note": "See your TV's processor, memory, storage and Android details.",
+   "desc": "Shows hardware and system information: CPU, GPU, RAM, storage, display, sensors, Android version and installed apps.",
+   "ar": {
+    "note": "اعرض معلومات المعالج والذاكرة والتخزين وإصدار أندرويد في تلفازك.",
+    "desc": "يعرض معلومات العتاد والنظام: المعالج ومعالج الرسوميات والذاكرة والتخزين والشاشة والمستشعرات وإصدار أندرويد والتطبيقات المثبتة."
+   },
+   "maker": "Kamil Gurgul",
+   "licence": "Apache-2.0",
+   "version": "android-6.7.0",
+   "date": "2026-09-26",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/kamgurgul/cpu-info/master/fastlane/metadata/android/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/kamgurgul/cpu-info/master/androidApp/src/main/res/mipmap-xhdpi/ic_banner.png",
+    "feature": "https://raw.githubusercontent.com/kamgurgul/cpu-info/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "androidApp-release.apk",
+     "url": "https://github.com/kamgurgul/cpu-info/releases/download/android-6.7.0/androidApp-release.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert as android-6.6.2 androidApp-release.apk",
+    "concerns": "Generic asset name androidApp-release.apk reused every release. Repo's 'latest' release is a desktop (jvm-) tag; Android releases use android-* tags. READ_GSERVICES, QUERY_ALL_PACKAGES, KILL_BACKGROUND_PROCESSES (app list / task manager features).",
+    "permissions": 8
+   }
+  },
+  {
+   "id": "fsclock",
+   "repo": "schorschii/FsClock-Android",
+   "distribution": "GITHUB_APK",
+   "name": "Fullscreen Clock",
+   "room": "Screensavers",
+   "collection": "opensource",
+   "note": "A big clock screensaver, with date and calendar events.",
+   "desc": "Fullscreen analog or digital clock that can run as the TV screensaver. It can also show the date, battery level and upcoming calendar events.",
+   "ar": {
+    "note": "شاشة توقف بساعة كبيرة مع التاريخ ومواعيد التقويم.",
+    "desc": "ساعة تناظرية أو رقمية بملء الشاشة يمكن استخدامها كشاشة توقف للتلفاز. ويمكنها أيضًا عرض التاريخ ومستوى البطارية ومواعيد التقويم القادمة."
+   },
+   "maker": "Georg Sieber (schorschii)",
+   "licence": "GPL-3.0-only",
+   "version": "v2.3",
+   "date": "2026-11-17",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/schorschii/FsClock-Android/master/fastlane/metadata/android/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/schorschii/FsClock-Android/master/app/src/main/res/mipmap-xhdpi/ic_banner.png",
+    "feature": "https://raw.githubusercontent.com/schorschii/FsClock-Android/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "fsclock.apk",
+     "url": "https://github.com/schorschii/FsClock-Android/releases/download/v2.3/fsclock.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert (CN=Georg Sieber) as official v2.2 APK; matches F-Droid fdroiddata AllowedAPKSigningKeys 4d8a9f12... (F-Droid uses the GitHub binary).",
+    "concerns": "Optional READ_CALENDAR (to show events). Generic asset filename fsclock.apk. Banner is 512x288 (16:9).",
+    "permissions": 5
+   }
+  },
+  {
+   "id": "home-assistant",
+   "repo": "home-assistant/android",
+   "distribution": "GITHUB_APK",
+   "name": "Home Assistant",
+   "room": "Smart home",
+   "collection": "opensource",
+   "note": "Control your Home Assistant smart home from the TV.",
+   "desc": "Official Home Assistant companion app. Shows your dashboards and lets you control lights, media and other devices on your Home Assistant server.",
+   "ar": {
+    "note": "تحكم في منزلك الذكي عبر Home Assistant من التلفاز.",
+    "desc": "تطبيق Home Assistant المرافق الرسمي. يعرض لوحات التحكم ويتيح لك التحكم في الإضاءة والوسائط والأجهزة الأخرى المرتبطة بخادم Home Assistant."
+   },
+   "maker": "Home Assistant (Open Home Foundation)",
+   "licence": "Apache-2.0",
+   "version": "2026.11.1",
+   "date": "2026-11-02",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/home-assistant/android/main/fastlane/metadata/android/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/home-assistant/android/main/app/src/main/res/mipmap-xhdpi/ic_banner.png",
+    "feature": "https://raw.githubusercontent.com/home-assistant/android/main/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "app-full-release.apk",
+     "url": "https://github.com/home-assistant/android/releases/download/2026.11.1/app-full-release.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert as 2026.10.1 app-full-release.apk; app-minimal-release.apk of 2026.11.1 has the same cert",
+    "concerns": "Needs a Home Assistant server. Very long permission list (location incl. background, camera, mic, Health Connect, phone state, SYSTEM_ALERT_WINDOW, WRITE_SETTINGS, PACKAGE_USAGE_STATS) because the same APK serves phones; all dangerous ones are runtime opt-in for sensors. 'full' flavor uses Google Play services (FCM push); for devices without GMS (e.g. Fire TV) the 'app-minimal-release.apk' (package io.homeassistant.companion.android.minimal, same signer, leanback too) is the alternative. Asset names are generic (app-full-release.apk) and identical across releases. Newer 2026.11.2+ tags are marked pre-release on GitHub, so 2026.11.1 is the latest stable.",
+    "permissions": 74
+   }
+  },
+  {
+   "id": "immich-tv",
+   "repo": "giejay/Immich-Android-TV",
+   "distribution": "GITHUB_APK",
+   "name": "Immich for Android TV",
+   "room": "Photos",
+   "collection": "opensource",
+   "note": "View photos from your own Immich server, or use them as a screensaver.",
+   "desc": "Unofficial Android TV client for Immich, the self-hosted photo and video backup server. It browses albums, plays slideshows and can act as a photo screensaver.",
+   "ar": {
+    "note": "اعرض الصور من خادم Immich الخاص بك أو استخدمها كشاشة توقف.",
+    "desc": "تطبيق غير رسمي لأجهزة Android TV لخادم Immich المستضاف ذاتيًا لنسخ الصور والفيديو احتياطيًا. يتيح تصفح الألبومات وتشغيل عروض الشرائح والعمل كشاشة توقف للصور."
+   },
+   "maker": "giejay",
+   "licence": "GPL-3.0-only",
+   "version": "v7.0.0",
+   "date": "2026-11-13",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/giejay/Immich-Android-TV/main/app/src/main/res/drawable/icon_600px.png",
+    "banner": "https://raw.githubusercontent.com/giejay/Immich-Android-TV/main/app/src/main/res/mipmap-xhdpi/icon_banner.png"
+   },
+   "apks": [
+    {
+     "name": "ImmichTV-7.0.0.apk",
+     "url": "https://github.com/giejay/Immich-Android-TV/releases/download/v7.0.0/ImmichTV-7.0.0.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert (CN=GJ Compagner, O=GieJay.Inc) as official 6.2.0 APK. Not on F-Droid/IzzyOnDroid.",
+    "concerns": "Requires the user's own Immich server. Includes Play BILLING (optional donation) and AD_ID attribution/install-referrer permissions from Google libraries. Single APK with all four ABIs (~30 MB).",
+    "permissions": 9
+   }
+  },
+  {
+   "id": "invizible",
+   "repo": "Gedsh/InviZible",
+   "distribution": "GITHUB_APK",
+   "name": "InviZible",
+   "room": "VPN & network",
+   "collection": "opensource",
+   "note": "Encrypted DNS and Tor routing for apps on your TV.",
+   "desc": "Combines DNSCrypt, Tor and I2P to encrypt DNS, block trackers and route selected apps through Tor, without root using a local VPN.",
+   "ar": {
+    "note": "DNS مشفر وتوجيه عبر Tor للتطبيقات على تلفازك.",
+    "desc": "يجمع بين DNSCrypt وTor وI2P لتشفير DNS وحظر أدوات التتبع وتوجيه تطبيقات مختارة عبر Tor، دون صلاحيات الجذر باستخدام VPN محلي."
+   },
+   "maker": "Garmatin Oleksandr (Gedsh)",
+   "licence": "GPL-3.0",
+   "version": "v7.6.0-stable",
+   "date": "2026-10-27",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/Gedsh/InviZible/master/fastlane/metadata/android/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/Gedsh/InviZible/master/fastlane/metadata/android/en-US/images/tvBanner.png",
+    "feature": "https://raw.githubusercontent.com/Gedsh/InviZible/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "Invizible_Lite_ver.7.6.0.apk",
+     "url": "https://github.com/Gedsh/InviZible/releases/download/v7.6.0-stable/Invizible_Lite_ver.7.6.0.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert as v7.5.0-stable Invizible_Lite_ver.7.5.0.apk",
+    "concerns": "Only the armeabi-v7a APK is listed: the official _arm64 APK has a different versionCode (3276 vs 2276), which catalog.py rejects within one entry; 32-bit build runs on arm64 TVs that support 32-bit. Complex app aimed at power users; takes the VPN slot. Permissions include MANAGE_USERS, INTERACT_ACROSS_USERS, WRITE_SETTINGS, REQUEST_INSTALL_PACKAGES (self-update), QUERY_ALL_PACKAGES. Tor use may be restricted or illegal in some countries - consider regional suitability. GitHub also has frequent '-beta' Pro releases (not used).",
+    "permissions": 20
+   }
+  },
+  {
+   "id": "jellybox",
+   "repo": "avdept/JellyBoxPlayer",
+   "distribution": "GITHUB_APK",
+   "name": "JellyBox",
+   "room": "Music",
+   "collection": "opensource",
+   "note": "Music player for Jellyfin, Navidrome and Emby servers.",
+   "desc": "Open-source music player for self-hosted Jellyfin, Navidrome and Emby libraries, with a TV interface built for the remote.",
+   "ar": {
+    "note": "مشغّل موسيقى لخوادم Jellyfin وNavidrome وEmby.",
+    "desc": "مشغّل موسيقى مفتوح المصدر لمكتبات Jellyfin وNavidrome وEmby المستضافة ذاتيًا، بواجهة للتلفاز مصمّمة لجهاز التحكم."
+   },
+   "maker": "ProdigyTech (avdept)",
+   "licence": "AGPL-3.0-only",
+   "version": "v2.13.0",
+   "date": "2026-11-25",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/avdept/JellyBoxPlayer/main/web/icons/Icon-512.png"
+   },
+   "apks": [
+    {
+     "name": "jellybox-universal.apk",
+     "url": "https://github.com/avdept/JellyBoxPlayer/releases/download/v2.13.0/jellybox-universal.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert as v2.12.0 jellybox-universal.apk (not on F-Droid).",
+    "concerns": "c2dm RECEIVE (push); no x86 32-bit; no TV banner art found in repo.",
+    "permissions": 13
+   }
+  },
+  {
+   "id": "just-player",
+   "repo": "moneytoo/Player",
+   "distribution": "GITHUB_APK",
+   "name": "Just Player",
+   "room": "Video",
+   "collection": "opensource",
+   "note": "Simple, fast video player for local and network files.",
+   "desc": "Lightweight video player built on Media3/ExoPlayer with wide format support, frame rate matching and tunneled playback on Android TV.",
+   "ar": {
+    "note": "مشغّل فيديو بسيط وسريع للملفات المحلية وملفات الشبكة.",
+    "desc": "مشغّل فيديو خفيف مبني على Media3/ExoPlayer يدعم صيغًا كثيرة، مع مطابقة معدل الإطارات والتشغيل النفقي على Android TV."
+   },
+   "maker": "Marcel Dopita (moneytoo)",
+   "licence": "Unlicense",
+   "version": "v0.220",
+   "date": "2026-11-12",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/moneytoo/Player/master/web_hi_res_512.png",
+    "banner": "https://raw.githubusercontent.com/moneytoo/Player/master/app/src/main/res/mipmap-xhdpi/banner.png"
+   },
+   "apks": [
+    {
+     "name": "Just.Player.v0.220.apk",
+     "url": "https://github.com/moneytoo/Player/releases/download/v0.220/Just.Player.v0.220.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert as v0.217 release APK (F-Droid builds its own).",
+    "concerns": "WRITE_SETTINGS (brightness). Chose standard APK over the -legacy variant (same cert, differs only in file-access mode).",
+    "permissions": 7
+   }
+  },
+  {
+   "id": "leankeyboard",
+   "repo": "yuliskov/LeanKeyboard",
+   "distribution": "GITHUB_APK",
+   "name": "LeanKeyboard",
+   "room": "Tools",
+   "collection": "opensource",
+   "note": "An on-screen keyboard designed for the TV remote.",
+   "desc": "A keyboard for Android TV that is easy to use with a remote's arrow keys. Supports many languages including Arabic, and voice input.",
+   "ar": {
+    "note": "لوحة مفاتيح على الشاشة مصممة لجهاز التحكم عن بعد.",
+    "desc": "لوحة مفاتيح لأجهزة Android TV سهلة الاستخدام بأزرار الأسهم في جهاز التحكم. تدعم لغات عديدة منها العربية، إضافة إلى الإدخال الصوتي."
+   },
+   "maker": "Yuriy Liskov",
+   "licence": "MIT",
+   "version": "6.1.31",
+   "date": "2025-04-22",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/yuliskov/LeanKeyboard/master/leankeykeyboard/src/main/res/mipmap-nodpi/ic_launcher_main.png",
+    "banner": "https://raw.githubusercontent.com/yuliskov/LeanKeyboard/master/leankeykeyboard/src/main/res/mipmap-nodpi/ic_banner_main.png"
+   },
+   "apks": [
+    {
+     "name": "LeanKeyboard_v6.1.31_playstore_r.apk",
+     "url": "https://github.com/yuliskov/LeanKeyboard/releases/download/6.1.31/LeanKeyboard_v6.1.31_playstore_r.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert as 6.1.28 GitHub APK",
+    "concerns": "Input method: as with any keyboard it sees typed text (no INTERNET permission, which limits exfiltration risk). RECORD_AUDIO for voice input, KILL_BACKGROUND_PROCESSES. Last release Apr 2025 (~20 months) - slow but within window. Arabic layout support not verified on device. Same developer as SmartTube (which is excluded), but this keyboard itself is unrelated to YouTube.",
+    "permissions": 5
+   }
+  },
+  {
+   "id": "lemuroid",
+   "repo": "Swordfish90/Lemuroid",
+   "distribution": "GITHUB_APK",
+   "name": "Lemuroid",
+   "room": "Games",
+   "collection": "opensource",
+   "note": "Play retro console games you own with a gamepad.",
+   "desc": "Libretro-based retro game emulator with a TV interface and gamepad support. You supply your own game files.",
+   "ar": {
+    "note": "العب ألعاب الأجهزة القديمة التي تملكها بيد التحكم.",
+    "desc": "محاكي ألعاب قديمة مبني على Libretro بواجهة للتلفاز ودعم ليد التحكم. تضيف ملفات ألعابك بنفسك."
+   },
+   "maker": "Filippo Scognamiglio (Swordfish90)",
+   "licence": "GPL-3.0-only",
+   "version": "1.17.0",
+   "date": "2026-04-21",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/Swordfish90/Lemuroid/master/lemuroid-app/src/main/lemuroid_launcher-web.png",
+    "banner": "https://raw.githubusercontent.com/Swordfish90/Lemuroid/master/fastlane/metadata/android/en-US/images/tvBanner.png",
+    "feature": "https://raw.githubusercontent.com/Swordfish90/Lemuroid/master/lemuroid-app/icon/lemuroid_featured.png"
+   },
+   "apks": [
+    {
+     "name": "lemuroid-app-free-dynamic-release.apk",
+     "url": "https://github.com/Swordfish90/Lemuroid/releases/download/1.17.0/lemuroid-app-free-dynamic-release.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert as 1.16.2 release APK.",
+    "concerns": "\"free-dynamic\" flavour downloads emulator cores (native code) at runtime from the project's own core repo. No ROMs/BIOS provided. RECORD_AUDIO for DS mic.",
+    "permissions": 12
+   }
+  },
+  {
+   "id": "ltvlauncher",
+   "repo": "leanbitlab-org/LtvLauncher",
+   "distribution": "GITHUB_APK",
+   "name": "LTvLauncher",
+   "room": "Launchers",
+   "collection": "opensource",
+   "note": "An ad-free TV home screen with themes and Continue Watching.",
+   "desc": "Open-source Android TV launcher based on FLauncher, with themes, a Continue Watching row, input switching and a clock screensaver. It has no internet permission.",
+   "ar": {
+    "note": "شاشة رئيسية للتلفاز بلا إعلانات مع سمات وقسم متابعة المشاهدة.",
+    "desc": "واجهة رئيسية مفتوحة المصدر لأجهزة Android TV مبنية على FLauncher، مع سمات وصف لمتابعة المشاهدة وتبديل مصادر الإدخال وشاشة توقف بساعة. لا يملك إذن الوصول إلى الإنترنت."
+   },
+   "maker": "LeanBitLab",
+   "licence": "GPL-3.0-only",
+   "version": "v2026.12.06",
+   "date": "2026-12-05",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/leanbitlab-org/LtvLauncher/master/fastlane/metadata/android/en-US/images/icon.png"
+   },
+   "apks": [
+    {
+     "name": "LTvLauncher-armeabi-v7a-release.apk",
+     "url": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.06/LTvLauncher-armeabi-v7a-release.apk"
+    },
+    {
+     "name": "LTvLauncher-arm64-v8a-release.apk",
+     "url": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.06/LTvLauncher-arm64-v8a-release.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert (CN=Arjun Radhakrishnan) as official v2026.11.28 armeabi-v7a APK; matches IzzyOnDroid index-v2 signer df819e59... for versionCode 8118 and 8119.",
+    "concerns": "Young project (org created Jan 2026, very frequent releases). Ships optional accessibility service (Home-button fix), notification listener, SYSTEM_ALERT_WINDOW, PACKAGE_USAGE_STATS and WRITE_SETTINGS — all user-granted; mitigated by the absence of the INTERNET permission. No proper TV banner in repo (banner.png is square).",
+    "permissions": 12
+   }
+  },
+  {
+   "id": "moonfin",
+   "repo": "Moonfin-Client/Moonfin-Core",
+   "distribution": "GITHUB_APK",
+   "name": "Moonfin",
+   "room": "Video",
+   "collection": "opensource",
+   "note": "Client for Jellyfin, Emby and Plex servers.",
+   "desc": "Open-source Flutter media client for Jellyfin, Emby, Plex and Silo servers with a TV interface and D-pad navigation.",
+   "ar": {
+    "note": "عميل لخوادم Jellyfin وEmby وPlex.",
+    "desc": "عميل وسائط مفتوح المصدر مبني بـ Flutter لخوادم Jellyfin وEmby وPlex وSilo، بواجهة للتلفاز وتنقّل بأزرار الاتجاه."
+   },
+   "maker": "Moonfin-Client",
+   "licence": "GPL-3.0-or-later",
+   "version": "3.1.1",
+   "date": "2026-11-19",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/Moonfin-Client/Moonfin-Core/main/fdroid/metadata/org.moonfin.androidtv/en-US/icon.png",
+    "banner": "https://raw.githubusercontent.com/Moonfin-Client/Moonfin-Core/main/android/app/src/main/res/drawable-nodpi/moonfin_tv_banner.png"
+   },
+   "apks": [
+    {
+     "name": "Moonfin_Android_v3.1.1.apk",
+     "url": "https://github.com/Moonfin-Client/Moonfin-Core/releases/download/3.1.1/Moonfin_Android_v3.1.1.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert and package as 3.1.0 Moonfin_AndroidTV_v3.1.0.apk (3.1.1 merged phone+TV into one APK; not on F-Droid).",
+    "concerns": "Large (146 MB, no x86); c2dm RECEIVE (push); some features need the Moonbase server plugin; fast release cadence.",
+    "permissions": 18
+   }
+  },
+  {
+   "id": "mpv-android",
+   "repo": "mpv-android/mpv-android",
+   "distribution": "GITHUB_APK",
+   "name": "mpv",
+   "room": "Video",
+   "collection": "opensource",
+   "note": "Powerful video player based on mpv.",
+   "desc": "Android port of the mpv media player with hardware decoding and broad codec and subtitle support.",
+   "ar": {
+    "note": "مشغّل فيديو قوي مبني على mpv.",
+    "desc": "نسخة Android من مشغّل الوسائط mpv مع فك ترميز بالعتاد ودعم واسع للترميزات والترجمات."
+   },
+   "maker": "mpv-android project",
+   "licence": "MIT",
+   "version": "2026-09-17",
+   "date": "2026-09-17",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/mpv-android/mpv-android/master/fastlane/metadata/android/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/mpv-android/mpv-android/master/fastlane/metadata/android/en-US/images/tvBanner.png"
+   },
+   "apks": [
+    {
+     "name": "app-default-armeabi-v7a-release.apk",
+     "url": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-armeabi-v7a-release.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert as 2026-08-11 app-default-armeabi-v7a release APK.",
+    "concerns": "File browser is basic on TV; per-ABI versionCodes 1048/2048 (x86/x86_64 also offered).",
+    "permissions": 8
+   }
+  },
+  {
+   "id": "mullvad-vpn",
+   "repo": "mullvad/mullvadvpn-app",
+   "distribution": "GITHUB_APK",
+   "name": "Mullvad VPN",
+   "room": "VPN & network",
+   "collection": "opensource",
+   "note": "Privacy-focused VPN; needs a paid Mullvad account.",
+   "desc": "Official Mullvad VPN app using WireGuard. Accounts are anonymous numbers with no email required; the service is paid.",
+   "ar": {
+    "note": "شبكة VPN تركز على الخصوصية؛ تتطلب حساب Mullvad مدفوعًا.",
+    "desc": "تطبيق Mullvad VPN الرسمي القائم على WireGuard. الحسابات أرقام مجهولة الهوية دون الحاجة إلى بريد إلكتروني، والخدمة مدفوعة."
+   },
+   "maker": "Mullvad VPN AB",
+   "licence": "GPL-3.0",
+   "version": "android/2026.13",
+   "date": "2026-12-03",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/mullvad/mullvadvpn-app/main/android/src/main/play/listings/en-US/graphics/icon/icon.png",
+    "feature": "https://raw.githubusercontent.com/mullvad/mullvadvpn-app/main/android/src/main/play/listings/en-US/graphics/feature-graphic/feature-graphic.png"
+   },
+   "apks": [
+    {
+     "name": "MullvadVPN-2026.13.apk",
+     "url": "https://github.com/mullvad/mullvadvpn-app/releases/download/android/2026.13/MullvadVPN-2026.13.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert as android/2026.12 GitHub APK; releases also carry detached .asc PGP signatures (not checked)",
+    "concerns": "VPN app; paid service required to use. Leanback entries are activity-aliases (aapt badging shows no leanback-launchable-activity line, but the manifest has LEANBACK_LAUNCHER intent filters). QUERY_ALL_PACKAGES for split tunnelling. No TV banner asset found in repo. Tag contains a slash (android/2026.13).",
+    "permissions": 7
+   }
+  },
+  {
+   "id": "pcapdroid",
+   "repo": "emanuele-f/PCAPdroid",
+   "distribution": "GITHUB_APK",
+   "name": "PCAPdroid",
+   "room": "VPN & network",
+   "collection": "opensource",
+   "note": "See which apps on your TV connect to the internet.",
+   "desc": "Monitors and records the network connections made by apps, without root, using a local VPN. Captures can be exported as PCAP files.",
+   "ar": {
+    "note": "اعرف أي التطبيقات على تلفازك تتصل بالإنترنت.",
+    "desc": "يراقب اتصالات الشبكة التي تجريها التطبيقات ويسجلها دون الحاجة إلى صلاحيات الجذر، باستخدام VPN محلي. يمكن تصدير الالتقاطات كملفات PCAP."
+   },
+   "maker": "Emanuele Faranda",
+   "licence": "GPL-3.0",
+   "version": "v2.0.5",
+   "date": "2026-11-23",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/emanuele-f/PCAPdroid/master/fastlane/metadata/android/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/emanuele-f/PCAPdroid/master/app/src/main/res/mipmap-xhdpi/banner.png",
+    "feature": "https://raw.githubusercontent.com/emanuele-f/PCAPdroid/master/fastlane/metadata/android/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "PCAPdroid_v2.0.5.apk",
+     "url": "https://github.com/emanuele-f/PCAPdroid/releases/download/v2.0.5/PCAPdroid_v2.0.5.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert as v2.0.4 GitHub APK; matches IzzyOnDroid signer for 2.0.5",
+    "concerns": "Uses a local VPN to inspect traffic (takes the single VPN slot, so it cannot run alongside another VPN). QUERY_ALL_PACKAGES to map traffic to apps. Icon 192px.",
+    "permissions": 13
+   }
+  },
+  {
+   "id": "ppsspp",
+   "repo": "hrydgard/ppsspp",
+   "distribution": "GITHUB_APK",
+   "name": "PPSSPP",
+   "room": "Games",
+   "collection": "opensource",
+   "note": "PSP emulator for games you own, with gamepad support.",
+   "desc": "Open-source PlayStation Portable emulator with upscaling and controller support. You supply your own game files.",
+   "ar": {
+    "note": "محاكي PSP للألعاب التي تملكها، مع دعم يد التحكم.",
+    "desc": "محاكي مفتوح المصدر لجهاز PlayStation Portable مع تحسين الدقة ودعم يد التحكم. تضيف ملفات ألعابك بنفسك."
+   },
+   "maker": "Henrik Rydgard (PPSSPP project)",
+   "licence": "GPL-2.0-or-later",
+   "version": "v1.20.4",
+   "date": "2026-05-16",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/hrydgard/ppsspp/master/android/normal/res/mipmap-xxxhdpi/ic_launcher.png",
+    "banner": "https://raw.githubusercontent.com/hrydgard/ppsspp/master/android/normal/res/drawable-xhdpi/ic_banner.png"
+   },
+   "apks": [
+    {
+     "name": "ppsspp.apk",
+     "url": "https://www.ppsspp.org/files/1_20_4/ppsspp.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert as official 1.20.3 ppsspp.apk from ppsspp.org.",
+    "concerns": "Declares CAMERA, location and TRANSMIT_IR (optional emulated-hardware features, runtime-prompted); no 32-bit x86; icon only 192px.",
+    "permissions": 10
+   }
+  },
+  {
+   "id": "proton-vpn",
+   "repo": "ProtonVPN/android-app",
+   "distribution": "GITHUB_APK",
+   "name": "Proton VPN",
+   "room": "VPN & network",
+   "collection": "opensource",
+   "note": "VPN with a free plan; needs a Proton account.",
+   "desc": "Official Proton VPN app with a TV interface. Includes a free tier with no data limit; paid plans add more servers.",
+   "ar": {
+    "note": "شبكة VPN مع خطة مجانية؛ تتطلب حساب Proton.",
+    "desc": "تطبيق Proton VPN الرسمي مع واجهة للتلفاز. يتضمن خطة مجانية بلا حد للبيانات، وتضيف الخطط المدفوعة مزيدًا من الخوادم."
+   },
+   "maker": "Proton AG",
+   "licence": "GPL-3.0",
+   "version": "5.22.3.0",
+   "date": "2026-12-02",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/ProtonVPN/android-app/master/metadata/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/ProtonVPN/android-app/master/metadata/en-US/images/tvBanner.png",
+    "feature": "https://raw.githubusercontent.com/ProtonVPN/android-app/master/metadata/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "ProtonVPN-5.22.3.0.605220300.-production-vanilla-direct-release.apk",
+     "url": "https://github.com/ProtonVPN/android-app/releases/download/5.22.3.0/ProtonVPN-5.22.3.0.605220300.-production-vanilla-direct-release.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert as 5.21.57.0 production-vanilla-direct GitHub APK (the -fdroid asset is a separate F-Droid-signed flavor and was not used)",
+    "concerns": "VPN app; requires a Proton account. CAMERA (QR sign-in), QUERY_ALL_PACKAGES (split tunnelling). Uses the 'direct' flavor which has its own in-app updater. Large (~60 MB).",
+    "permissions": 11
+   }
+  },
+  {
+   "id": "retroarch",
+   "repo": "libretro/RetroArch",
+   "distribution": "GITHUB_APK",
+   "name": "RetroArch",
+   "room": "Games",
+   "collection": "opensource",
+   "note": "Multi-system emulator frontend for games you own.",
+   "desc": "Libretro frontend that runs emulators, game engines and media players as cores, with a gamepad-friendly interface.",
+   "ar": {
+    "note": "واجهة محاكاة لعدة أنظمة لتشغيل الألعاب التي تملكها.",
+    "desc": "واجهة Libretro تشغّل المحاكيات ومحركات الألعاب ومشغّلات الوسائط كأنوية، بواجهة مناسبة ليد التحكم."
+   },
+   "maker": "Libretro",
+   "licence": "GPL-3.0-only",
+   "version": "v1.22.2",
+   "date": "2025-11-20",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/libretro/RetroArch/master/fastlane/metadata/android/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/libretro/RetroArch/master/pkg/android/phoenix-common/res/drawable-xhdpi/banner.png",
+    "feature": "https://raw.githubusercontent.com/libretro/RetroArch/master/fastlane/metadata/android/en-US/images/feature_graphic.png"
+   },
+   "apks": [
+    {
+     "name": "RetroArch.apk",
+     "url": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert as official 1.22.1 RetroArch_ra32.apk from buildbot stable (same signing key across variants).",
+    "concerns": "198 MB; core downloader fetches native cores from buildbot at runtime; menu is complex for casual users; versionName \"1.22.2_GIT\".",
+    "permissions": 4
+   }
+  },
+  {
+   "id": "scummvm",
+   "repo": "scummvm/scummvm",
+   "distribution": "GITHUB_APK",
+   "name": "ScummVM",
+   "room": "Games",
+   "collection": "opensource",
+   "note": "Play classic point-and-click adventure games.",
+   "desc": "Runs classic adventure and role-playing games by replacing their original engines. Several freeware games are available from scummvm.org.",
+   "ar": {
+    "note": "العب ألعاب المغامرات الكلاسيكية بأسلوب التأشير والنقر.",
+    "desc": "يشغّل ألعاب المغامرات ولعب الأدوار الكلاسيكية عبر استبدال محركاتها الأصلية. تتوفر عدة ألعاب مجانية من موقع scummvm.org."
+   },
+   "maker": "ScummVM team",
+   "licence": "GPL-3.0-or-later",
+   "version": "2026.4.1",
+   "date": "2026-11-28",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/scummvm/scummvm/master/dists/android/store/scummvm_icon_512.png",
+    "banner": "https://raw.githubusercontent.com/scummvm/scummvm/master/dists/android/res/drawable-xhdpi/leanback_icon.png"
+   },
+   "apks": [
+    {
+     "name": "scummvm-2026.4.1-android-armeabi-v7a.apk",
+     "url": "https://downloads.scummvm.org/frs/scummvm/2026.4.0/scummvm-2026.4.1-android-armeabi-v7a.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert as official 2026.3.0 armeabi-v7a APK from downloads.scummvm.org.",
+    "concerns": "~129 MB per APK; hosted in the 2026.4.0 folder; mouse-centric games are usable but clunky with a D-pad.",
+    "permissions": 6
+   }
+  },
+  {
+   "id": "syncthing-fork",
+   "repo": "researchxxl/syncthing-android",
+   "distribution": "GITHUB_APK",
+   "name": "Syncthing-Fork",
+   "room": "Files & downloads",
+   "collection": "opensource",
+   "note": "Sync folders between the TV and your other devices.",
+   "desc": "Android wrapper for Syncthing, which keeps folders in sync between devices directly over your network without a cloud service.",
+   "ar": {
+    "note": "زامن المجلدات بين التلفاز وأجهزتك الأخرى.",
+    "desc": "تطبيق أندرويد لبرنامج Syncthing، يُبقي المجلدات متزامنة بين الأجهزة مباشرة عبر شبكتك دون خدمة سحابية."
+   },
+   "maker": "Syncthing-Fork contributors (Catfriend1, researchxxl)",
+   "licence": "MPL-2.0",
+   "version": "v2.1.7.1",
+   "date": "2026-11-24",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/researchxxl/syncthing-android/main/app/src/main/play/listings/en-US/graphics/icon/1.png",
+    "banner": "https://raw.githubusercontent.com/researchxxl/syncthing-android/main/app/src/main/play/listings/en-US/graphics/tv-banner/1.png",
+    "feature": "https://raw.githubusercontent.com/researchxxl/syncthing-android/main/app/src/main/play/listings/en-US/graphics/feature-graphic/1.png"
+   },
+   "apks": [
+    {
+     "name": "com.github.catfriend1.syncthingfork_release_v2.1.7.1_armeabi-v7a.apk",
+     "url": "https://github.com/researchxxl/syncthing-android/releases/download/v2.1.7.1/com.github.catfriend1.syncthingfork_release_v2.1.7.1_armeabi-v7a.apk"
+    },
+    {
+     "name": "com.github.catfriend1.syncthingfork_release_v2.1.7.1_arm64-v8a.apk",
+     "url": "https://github.com/researchxxl/syncthing-android/releases/download/v2.1.7.1/com.github.catfriend1.syncthingfork_release_v2.1.7.1_arm64-v8a.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "same cert as official v2.1.7.0 armeabi-v7a APK; matches F-Droid fdroiddata AllowedAPKSigningKeys d374b8de... for com.github.catfriend1.syncthingfork (F-Droid ships the GitHub binary).",
+    "concerns": "Repo moved from Catfriend1/syncthing-android to researchxxl/syncthing-android (GitHub redirect; F-Droid points to the new repo). Declares android.hardware.location as required feature (sideload unaffected, but devices without it may be filtered by stores). Location (for Wi-Fi SSID rules), CAMERA (QR scan), MANAGE_EXTERNAL_STORAGE, INTERACT_ACROSS_USERS. Setup is advanced for TV users. A v2.2.0.0-rc.1 pre-release exists (ignored). x86/x86_64/universal assets also offered.",
+    "permissions": 18
+   }
+  },
+  {
+   "id": "tailscale",
+   "repo": "tailscale/tailscale-android",
+   "distribution": "GITHUB_APK",
+   "name": "Tailscale",
+   "room": "VPN & network",
+   "collection": "opensource",
+   "note": "Reach your devices securely from anywhere with Tailscale.",
+   "desc": "Official Tailscale client. Joins the TV to your private Tailscale network (WireGuard-based) so you can reach home servers and devices.",
+   "ar": {
+    "note": "صِل إلى أجهزتك بأمان من أي مكان باستخدام Tailscale.",
+    "desc": "تطبيق Tailscale الرسمي. يضم التلفاز إلى شبكة Tailscale الخاصة بك (المبنية على WireGuard) لتتمكن من الوصول إلى خوادمك وأجهزتك المنزلية."
+   },
+   "maker": "Tailscale Inc.",
+   "licence": "BSD-3-Clause",
+   "version": "1.106.4-t88274021a-g546ee14c9",
+   "date": "2026-12-07",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/tailscale/tailscale-android/main/metadata/en-US/images/icon.png",
+    "banner": "https://raw.githubusercontent.com/tailscale/tailscale-android/main/android/src/main/res/drawable-xhdpi/tv_banner.png",
+    "feature": "https://raw.githubusercontent.com/tailscale/tailscale-android/main/metadata/en-US/images/featureGraphic.png"
+   },
+   "apks": [
+    {
+     "name": "tailscale-android-universal-1.106.4.apk",
+     "url": "https://github.com/tailscale/tailscale-android/releases/download/1.106.4-t88274021a-g546ee14c9/tailscale-android-universal-1.106.4.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "V3 signer 5cdb2955... identical in 1.104.7 GitHub APK; same Source Stamp cert 3257d599... in both. Same file is linked from pkgs.tailscale.com/stable (official host).",
+    "concerns": "Manually inspected (catalog.py inspect aborts: its regex 'Signer(?: #\\d+)?: certificate' also matches apksigner's 'Source Stamp Signer:' line). Universal APK is 108 MB. Requires a Tailscale account (free personal tier). Tag versionName suffix differs slightly from the tag (g4c5748e93 vs g546ee14c9).",
+    "permissions": 11
+   }
+  },
+  {
+   "id": "wholphin",
+   "repo": "damontecres/Wholphin",
+   "distribution": "GITHUB_APK",
+   "name": "Wholphin",
+   "room": "Video",
+   "collection": "opensource",
+   "note": "Alternative Jellyfin app designed for the TV remote.",
+   "desc": "Open-source Android TV client for Jellyfin with a modern interface and built-in player. Requires your own Jellyfin server.",
+   "ar": {
+    "note": "تطبيق بديل لـ Jellyfin مصمّم للتحكم بجهاز التحكم عن بُعد.",
+    "desc": "عميل مفتوح المصدر لـ Jellyfin على Android TV بواجهة حديثة ومشغّل مدمج. يتطلّب خادم Jellyfin خاصًا بك."
+   },
+   "maker": "damontecres",
+   "licence": "GPL-2.0-only",
+   "version": "v1.1.2",
+   "date": "2026-11-20",
+   "art": {
+    "icon": "https://raw.githubusercontent.com/damontecres/Wholphin/main/app/src/main/ic_launcher-playstore.png",
+    "banner": "https://raw.githubusercontent.com/damontecres/Wholphin/main/app/src/main/res/mipmap-xhdpi/ic_banner.png"
+   },
+   "apks": [
+    {
+     "name": "Wholphin-armeabi-v7a.apk",
+     "url": "https://github.com/damontecres/Wholphin/releases/download/v1.1.2/Wholphin-armeabi-v7a.apk"
+    },
+    {
+     "name": "Wholphin-arm64-v8a.apk",
+     "url": "https://github.com/damontecres/Wholphin/releases/download/v1.1.2/Wholphin-arm64-v8a.apk"
+    }
+   ],
+   "review": {
+    "certBaseline": "Same cert as v1.1.1 Wholphin-armeabi-v7a.apk (not on F-Droid).",
+    "concerns": "REQUEST_INSTALL_PACKAGES: built-in self-updater from GitHub (bypasses catalog updates); both ABI APKs share versionCode 63; Amazon voice permission.",
+    "permissions": 14
+   }
   }
  ]
 }

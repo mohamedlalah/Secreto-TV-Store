@@ -24,6 +24,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      # Dependencies are checked against gradle/verification-metadata.xml (sha256) on every build.
       - name: Test, lint and build (debug)
         run: ./gradlew testDebugUnitTest lintDebug assembleDebug
 
@@ -31,8 +32,11 @@ jobs:
         run: |
           if ./gradlew assembleRelease; then echo "release build ran without signing config" >&2; exit 1; fi
 
-      - name: Validate dev catalog
-        run: python3 tools/catalog.py validate app/src/debug/assets/catalog.json
+      - name: Catalog tool tests and dev catalog
+        run: |
+          python3 -I tools/test_catalog.py
+          python3 -I tools/catalog.py validate app/src/debug/assets/catalog.json
+          python3 -I tools/catalog.py verify app/src/debug/assets/catalog.json catalog/dev/trusted-keys.txt
 
       - name: Upload test report
         if: failure()

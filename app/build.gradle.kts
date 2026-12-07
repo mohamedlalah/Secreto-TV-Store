@@ -23,6 +23,7 @@ fun releaseSigningProblem(): String? {
     val store = File(p.getProperty("storeFile")).let { if (it.isAbsolute) it else File(signingFile.parentFile, it.path) }
     if (!store.isFile) return "keystore not found: $store"
     if (store.canonicalPath.startsWith(rootDir.canonicalPath + File.separator)) return "keystore must be stored outside the repository: $store"
+    if (store.name == "debug.keystore" || p.getProperty("keyAlias").equals("androiddebugkey", ignoreCase = true)) return "the Android debug key must never sign a release"
     return null
 }
 

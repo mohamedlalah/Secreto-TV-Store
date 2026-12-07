@@ -83,9 +83,13 @@ object CatalogRules {
         return u.scheme == "https" && !u.host.isNullOrEmpty() && u.userInfo == null
     }
 
+    fun validPackage(pkg: String?): Boolean = pkg != null && pkg.length <= 255 && PACKAGE.matches(pkg)
+
     fun problem(a: App): String? = when {
         !ID.matches(a.id) -> "bad id"
-        !PACKAGE.matches(a.pkg) -> "bad package"
+        !validPackage(a.pkg) -> "bad package"
+        a.distribution !in Distribution.ALL -> "unknown distribution"
+        a.play -> playProblem(a)
         a.versionCode <= 0 -> "bad versionCode"
         !ApkVerify.validHex64(a.certSha256) -> "missing or malformed certSha256"
         a.collection !in COLLECTIONS -> "unknown collection"
@@ -99,8 +103,34 @@ object CatalogRules {
         else -> null
     }
 
+    /**
+     * A Google Play entry is a listing only: it carries no APK, URL, hash or certificate, so nothing about it can be
+     * downloaded or installed by this app. The Play destination is built from the validated package name alone.
+     */
+    private fun playProblem(a: App): String? = when {
+        a.collection !in COLLECTIONS -> "unknown collection"
+        a.apks.isNotEmpty() -> "google play entry must not list apks"
+        a.certSha256 != null -> "google play entry must not carry a certificate"
+        a.versionCode < 0 -> "bad versionCode"
+        a.minSdk != null && a.minSdk !in 1..100 -> "bad minSdk"
+        listOfNotNull(a.art.icon, a.art.banner, a.art.feature).plus(a.art.shots).any { !httpsUrl(it) } -> "art url is not https"
+        else -> null
+    }
+
     /** Only the exact entry from the authenticated catalog can be installed (no arbitrary repositories, no uploads). */
     fun trusted(catalog: List<App>, app: App): App? = catalog.firstOrNull { it.id == app.id }?.takeIf { it == app }
+
+    /** True only for a valid APK entry; Google Play entries can never reach the download/install pipeline. */
+    fun installable(a: App): Boolean = !a.play && a.distribution == Distribution.GITHUB_APK && problem(a) == null
+}
+
+/** Google Play destinations, built only from a validated package name and handled only by the Play Store app. */
+object PlayStore {
+    const val PACKAGE = "com.android.vending"
+
+    fun marketUri(pkg: String): String? = if (CatalogRules.validPackage(pkg)) "market://details?id=$pkg" else null
+
+    fun webUrl(pkg: String): String? = if (CatalogRules.validPackage(pkg)) "https://play.google.com/store/apps/details?id=$pkg" else null
 }
 
 /** Integrity checks for a downloaded APK. Everything expected comes from the authenticated catalog entry. */

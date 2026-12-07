@@ -1,0 +1,137 @@
+{
+ "_comment": "Reviewed allowlist. tools/catalog.py refuses any entry whose repository, APK URL or Google Play package is not listed here. Add to it only by reviewed change.",
+ "repos": [
+  {
+   "repo": "avdept/JellyBoxPlayer"
+  },
+  {
+   "repo": "ClassicOldSong/moonlight-android"
+  },
+  {
+   "repo": "damontecres/Wholphin"
+  },
+  {
+   "repo": "emanuele-f/PCAPdroid"
+  },
+  {
+   "repo": "Gedsh/InviZible"
+  },
+  {
+   "repo": "giejay/Immich-Android-TV"
+  },
+  {
+   "repo": "home-assistant/android"
+  },
+  {
+   "repo": "hrydgard/ppsspp",
+   "hosts": [
+    "https://www.ppsspp.org/files/"
+   ]
+  },
+  {
+   "repo": "jellyfin/jellyfin-androidtv"
+  },
+  {
+   "repo": "kamgurgul/cpu-info"
+  },
+  {
+   "repo": "leanbitlab-org/LtvLauncher"
+  },
+  {
+   "repo": "libretro/RetroArch",
+   "hosts": [
+    "https://buildbot.libretro.com/stable/"
+   ]
+  },
+  {
+   "repo": "mohamedlalah/remouse"
+  },
+  {
+   "repo": "mohamedlalah/SecretoTVCleaner"
+  },
+  {
+   "repo": "mohamedlalah/SecretoTVLauncher"
+  },
+  {
+   "repo": "moneytoo/Player"
+  },
+  {
+   "repo": "Moonfin-Client/Moonfin-Core"
+  },
+  {
+   "repo": "moonlight-stream/moonlight-android"
+  },
+  {
+   "repo": "mpv-android/mpv-android"
+  },
+  {
+   "repo": "mullvad/mullvadvpn-app"
+  },
+  {
+   "repo": "MuntashirAkon/AppManager"
+  },
+  {
+   "repo": "nova-video-player/aos-AVP"
+  },
+  {
+   "repo": "osrosal/flauncher"
+  },
+  {
+   "repo": "ProtonVPN/android-app"
+  },
+  {
+   "repo": "researchxxl/syncthing-android"
+  },
+  {
+   "repo": "schorschii/FsClock-Android"
+  },
+  {
+   "repo": "scummvm/scummvm",
+   "hosts": [
+    "https://downloads.scummvm.org/frs/"
+   ]
+  },
+  {
+   "repo": "Swordfish90/Lemuroid"
+  },
+  {
+   "repo": "tailscale/tailscale-android"
+  },
+  {
+   "repo": "theothernt/AerialViews"
+  },
+  {
+   "repo": "truefedex/tv-bro"
+  },
+  {
+   "repo": "videolan/vlc-android",
+   "hosts": [
+    "https://get.videolan.org/vlc-android/"
+   ]
+  },
+  {
+   "repo": "WireGuard/wireguard-android",
+   "hosts": [
+    "https://download.wireguard.com/android-client/"
+   ]
+  },
+  {
+   "repo": "xbmc/xbmc",
+   "hosts": [
+    "https://mirrors.kodi.tv/releases/"
+   ]
+  },
+  {
+   "repo": "yuliskov/LeanKeyboard"
+  },
+  {
+   "repo": "zhanghai/MaterialFiles"
+  }
+ ],
+ "play": [
+  "com.secreto.tvscreentest",
+  "com.secreto.tvshortcuts",
+  "com.secretofnet.secretotoolstv",
+  "com.secretotools.hub"
+ ]
+}

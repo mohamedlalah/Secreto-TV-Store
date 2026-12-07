@@ -39,7 +39,7 @@ object HomeRow {
             }
             ctx.contentResolver.delete(TvContractCompat.buildPreviewProgramsUriForChannel(id), null, null)
             val shown = updates.map { (a, i) -> a to str(R.string.channel_update, i.versionName ?: "?", a.versionName ?: a.version) } +
-                picks.filter { p -> updates.none { it.first.id == p.id } }.map { it to it.note }
+                picks.filter { p -> updates.none { it.first.id == p.id } }.map { it to it.line }
             shown.take(MAX).forEachIndexed { n, (a, line) ->
                 val art = a.art.tile ?: a.art.wall ?: a.art.icon
                 val program = PreviewProgram.Builder()

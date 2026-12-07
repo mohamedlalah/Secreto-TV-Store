@@ -303,6 +303,16 @@ fun openRepo(ctx: Context, repo: String) {
     runCatching { ctx.startActivity(repoIntent(repo)) }
 }
 
+/**
+ * Opens the exact Google Play listing for a validated package, handled only by the Play Store app (explicit package,
+ * no chooser, no other handler can receive it). Returns false when Google Play is not available.
+ */
+fun openPlay(ctx: Context, pkg: String): Boolean {
+    val uri = PlayStore.marketUri(pkg) ?: return false
+    val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(uri)).setPackage(PlayStore.PACKAGE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    return runCatching { ctx.startActivity(intent); true }.getOrDefault(false)
+}
+
 fun uninstall(ctx: Context, pkg: String) = Lock.guard {
     val intent = Intent(Intent.ACTION_DELETE, android.net.Uri.parse("package:$pkg")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     runCatching { ctx.startActivity(intent) }
@@ -310,6 +320,10 @@ fun uninstall(ctx: Context, pkg: String) = Lock.guard {
 
 @Composable
 fun InstallButton(app: App, modifier: Modifier = Modifier, solid: Boolean = true, requester: FocusRequester? = null) {
+    if (app.play) {
+        PlayButton(app, modifier, solid, requester)
+        return
+    }
     val ctx = LocalContext.current
     val tick = Device.tick
     val installed = remember(app.id, tick) { Device.installedAs(ctx, app) }

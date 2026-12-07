@@ -75,8 +75,6 @@
     <string name="fact_stars">عدد النجوم</string>
     <string name="licence_unknown">عرض المستودع</string>
     <string name="view_app">عرض التطبيق</string>
-    <string name="row_tv">تطبيقات مصمّمة للتلفزيون</string>
-    <string name="row_tv_sub">تتضمّن صوراً مخصّصة للتلفزيون</string>
     <string name="row_new">جديد في Secreto TV Store</string>
     <string name="row_new_sub">أُضيفت خلال آخر شهرين</string>
     <string name="news_one">تطبيق جديد: %1$s.</string>
@@ -93,7 +91,7 @@
     <string name="news_title">تطبيقات جديدة</string>
     <string name="news_body">أُضيفت منذ آخر تحديث للقائمة.</string>
     <string name="row_recent">محدّثة مؤخراً</string>
-    <string name="row_recent_sub">أحدث الإصدارات على GitHub</string>
+    <string name="row_recent_sub">أحدث الإصدارات الرسمية</string>
     <string name="row_starred">تطبيقات موصى بها</string>
     <string name="version_date">%1$s، %2$s</string>
     <string name="row_categories">الأقسام</string>
@@ -187,7 +185,7 @@
     <string name="set_accent_help">يغيّر لون إطار التحديد بالريموت، والأزرار، وعلامة التطبيقات المثبّتة. اضغط OK لتجربة اللون التالي.</string>
     <string name="set_appearance">المظهر</string>
     <string name="set_language">اللغة</string>
-    <string name="set_language_help">خيار «تلقائي حسب لغة الشاشة» يختار لغة شاشتك إن كانت مدعومة، وإلا يعرض الإنجليزية. وصف التطبيقات يبقى بالإنجليزية. اضغط OK للتبديل.</string>
+    <string name="set_language_help">خيار «تلقائي حسب لغة الشاشة» يختار لغة شاشتك إن كانت مدعومة، وإلا يعرض الإنجليزية. بعض أوصاف التطبيقات متوفرة بالإنجليزية فقط. اضغط OK للتبديل.</string>
     <string name="set_appearance_help">«فاتح» يعطيك واجهة بيضاء مشرقة، و«داكن» مريح للعين ليلاً. «تلقائي» يتبع إعداد شاشتك. اضغط OK للتبديل.</string>
     <string name="set_install">السماح لـ Secreto TV Store بتثبيت التطبيقات</string>
     <string name="allowed">مسموح</string>
@@ -318,12 +316,10 @@
     <string name="err_cert">ملف %1$s غير موقّع من مطوّره المعروف. حُذف ولم يُثبَّت شيء.</string>
     <string name="catalog_untrusted">تعذّر التحقق من قائمة التطبيقات، لذا لا يُعرض شيء. تحقّق من الاتصال وحاول لاحقًا.</string>
     <string name="row_official">تطبيقات SecretoTools الرسمية</string>
-    <string name="row_official_sub">من صنع SecretoTools لتلفازك</string>
-    <string name="official_soon">قريبًا</string>
-    <string name="official_soon_sub">ستظهر تطبيقات SecretoTools الرسمية هنا بعد نشرها ومراجعتها.</string>
-    <string name="row_recommended">موصى بها</string>
+    <string name="row_official_sub">من تطوير SecretoTools لأجهزة Android TV وGoogle TV</string>
+    <string name="row_recommended">تطبيقات موصى بها</string>
     <string name="row_recommended_sub">تطبيقات مُراجَعة تعمل جيدًا على التلفاز</string>
-    <string name="row_opensource">مفتوحة المصدر</string>
+    <string name="row_opensource">تطبيقات مفتوحة المصدر</string>
     <string name="row_opensource_sub">تطبيقات مجانية مفتوحة المصدر من إصداراتها الرسمية</string>
     <string name="official_badge">رسمي</string>
     <string name="prov_integrity">السلامة</string>
@@ -337,4 +333,21 @@
     <string name="privacy_value">بلا إعلانات أو تتبّع</string>
     <string name="privacy_help">ما يفعله Secreto TV Store وما لا يفعله ببياناتك.</string>
     <string name="privacy_text">لا يحتوي Secreto TV Store على إعلانات أو تحليلات أو تتبّع، ولا يحتاج إلى حساب. يتصل فقط لتنزيل قائمة التطبيقات الموقّعة وصور التطبيقات والتطبيقات التي تختار تثبيتها من مصادرها الرسمية. تبقى إعداداتك على هذا التلفاز.</string>
+    <string name="fact_source">المصدر</string>
+    <string name="google_play">Google Play</string>
+    <string name="github_release">إصدار رسمي</string>
+    <string name="get_on_play">احصل عليه من Google Play</string>
+    <string name="play_managed">يتولى Google Play تثبيت هذا التطبيق وتحديثه. لا يقوم Secreto TV Store بتنزيله أو تثبيته أبدًا.</string>
+    <string name="play_compat">يتحقق Google Play من توافقه مع هذا التلفاز</string>
+    <string name="play_package">اسم الحزمة</string>
+    <string name="play_missing_title">Google Play غير متاح</string>
+    <string name="play_missing_body">تعذّر فتح Google Play على هذا التلفاز. امسح الرمز بهاتفك لفتح %1$s على Google Play.</string>
+    <string name="shelf_media">الوسائط والفيديو</string>
+    <string name="shelf_tools">الأدوات والمرافق</string>
+    <string name="shelf_files">إدارة الملفات</string>
+    <string name="shelf_launchers">واجهات التشغيل (لانشر)</string>
+    <string name="shelf_browsers">المتصفحات</string>
+    <string name="shelf_screensavers">شاشات التوقف</string>
+    <string name="shelf_games">الألعاب والبث</string>
+    <string name="shelf_network">الشبكة والاتصال</string>
 </resources>

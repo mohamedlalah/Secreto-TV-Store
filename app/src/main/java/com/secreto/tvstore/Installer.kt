@@ -70,7 +70,10 @@ object Installer {
             .onFailure { runCatching { ctx.startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
     }
 
-    fun start(ctx: Context, app: App) = Lock.guard { begin(ctx, app) }
+    fun start(ctx: Context, app: App) {
+        if (app.play) return // Google Play entries are opened in Google Play, never downloaded here.
+        Lock.guard { begin(ctx, app) }
+    }
 
     private fun allowed(ctx: Context, id: String): Boolean {
         if (canInstall(ctx)) return true
@@ -117,7 +120,7 @@ object Installer {
     private fun begin(ctx: Context, requested: App) {
         val appCtx = ctx.applicationContext
         if (busy(requested.id)) return
-        val app = CatalogRules.trusted(Catalog.apps, requested)
+        val app = CatalogRules.trusted(Catalog.apps, requested)?.takeIf { CatalogRules.installable(it) }
         if (app == null) {
             jobs[requested.id] = Job.Failed(str(R.string.err_untrusted))
             return

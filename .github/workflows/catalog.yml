@@ -1,12 +1,15 @@
-# PREPARED, NOT DEPLOYED. Publishes the reviewed production catalog to GitHub Pages.
-# Runs only when a maintainer starts it by hand. Nothing is crawled or added automatically:
-# every app comes from catalog/production/source.json, which changes only by reviewed pull request.
-# Needs: secret CATALOG_SIGNING_KEY (EC P-256 PKCS#8 PEM) and variable CATALOG_KEY_ID,
-# both set in the protected "catalog" environment (required reviewers). See docs/CATALOG.md.
+# PREPARED, NOT DEPLOYED. Publishes the owner-signed production catalog to GitHub Pages.
+# The catalog is built, reviewed and SIGNED LOCALLY by the owner (docs/CATALOG.md); the private
+# catalog key never leaves the owner's machine and is never stored in GitHub. This workflow only
+# re-validates the committed catalog/production/site/ files, checks the signature against the
+# public keys in catalog/production/trusted-keys.txt, and deploys them unchanged.
 name: Catalog
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [catalog/production/site/**]
 
 permissions:
   contents: read
@@ -16,41 +19,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
-    environment: catalog
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Download APKs from their official releases
-        run: python3 -I tools/catalog.py fetch catalog/production/source.json "$RUNNER_TEMP/apks"
-
-      - name: Build and validate
+      - name: Validate and verify the signed catalog
         run: |
-          python3 -I tools/catalog.py build catalog/production/source.json "$RUNNER_TEMP/apks" "$RUNNER_TEMP/catalog.json" --days 30
-          python3 -I tools/catalog.py validate "$RUNNER_TEMP/catalog.json"
-
-      - name: Sign
-        env:
-          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
-          CATALOG_KEY_ID: ${{ vars.CATALOG_KEY_ID }}
-        run: |
-          umask 077
-          printf '%s\n' "$CATALOG_SIGNING_KEY" > "$RUNNER_TEMP/key.pem"
-          python3 -I tools/catalog.py sign "$RUNNER_TEMP/catalog.json" "$RUNNER_TEMP/key.pem" "$CATALOG_KEY_ID"
-          rm -f "$RUNNER_TEMP/key.pem"
-          python3 -I tools/catalog.py verify "$RUNNER_TEMP/catalog.json" catalog/production/trusted-keys.txt
-          python3 -I tools/catalog.py site "$RUNNER_TEMP/catalog.json" "$RUNNER_TEMP/site"
+          python3 -I tools/test_catalog.py
+          python3 -I tools/catalog.py validate catalog/production/site/catalog.json
+          python3 -I tools/catalog.py verify catalog/production/site/catalog.json catalog/production/trusted-keys.txt
+          python3 -I - <<'EOF'
+          import json, datetime as dt
+          c = json.load(open("catalog/production/site/catalog.json"))
+          v = json.load(open("catalog/production/site/version.json"))
+          assert v["generated"] == c["generated"], "version.json does not match catalog.json"
+          exp = dt.datetime.fromisoformat(c["expires"].replace("Z", "+00:00"))
+          assert exp > dt.datetime.now(dt.timezone.utc), "catalog has expired; rebuild and re-sign it"
+          EOF
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: ${{ runner.temp }}/site
+          path: catalog/production/site
 
   deploy:
-    needs: build
+    needs: check
     runs-on: ubuntu-latest
     permissions:
       pages: write
