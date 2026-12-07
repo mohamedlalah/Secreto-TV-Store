@@ -60,7 +60,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.items
@@ -126,6 +126,13 @@ import androidx.compose.ui.window.DialogProperties
 
 enum class Tab(val label: Int) { Discover(R.string.tab_discover), Categories(R.string.tab_categories), Search(R.string.tab_search), Mine(R.string.tab_mine), Settings(R.string.tab_settings) }
 
+/** Discover scroll positions and the card that opened an app page, so Back returns focus to that card. */
+class DiscoverMemory {
+    val rows = LazyListState()
+    val shelves = mutableMapOf<Int, LazyListState>()
+    var spot by mutableStateOf<Pair<Int, String>?>(null)
+}
+
 class FocusHandoff {
     val target = FocusRequester()
     var pending by mutableStateOf(true)
@@ -146,6 +153,7 @@ fun SecretoTvStore() {
     var tabsFocused by remember { mutableStateOf(false) }
     val tabRequesters = remember { Tab.entries.associateWith { FocusRequester() } }
     val handoff = remember { FocusHandoff() }
+    val discover = remember { DiscoverMemory() }
     var newsList by remember { mutableStateOf<List<App>?>(null) }
     var limitShown by remember { mutableStateOf(0L) }
     val ctx = LocalContext.current
@@ -206,7 +214,7 @@ fun SecretoTvStore() {
             } else if (r != null) {
                 RoomPage(r, roomGrid, roomSort, { roomSort = it }, lastInRoom, { lastInRoom = it }, openApp, handoff)
             } else when (tab) {
-                Tab.Discover -> Discover(wallId, { wallId = it }, openApp, openRoom, handoff)
+                Tab.Discover -> Discover(wallId, { wallId = it }, openApp, openRoom, handoff, discover)
                 Tab.Categories -> Categories(lastRoom, openRoom, handoff)
                 Tab.Search -> SearchScreen(query, { query = it }, openApp, handoff)
                 Tab.Mine -> MyApps(openApp, { tab = Tab.Discover; handoff.pending = true }, handoff)
@@ -219,7 +227,7 @@ fun SecretoTvStore() {
             backLabel = if (page != null) room?.let(::roomName) ?: str(tab.label) else str(tab.label),
             onBack = closePage,
             requesters = tabRequesters,
-            onTab = { page = null; room = null; tab = it },
+            onTab = { if (it != tab) discover.spot = null; page = null; room = null; tab = it },
             onTabsFocus = { tabsFocused = it },
             updates = updates,
         )
@@ -411,7 +419,7 @@ private fun Clock(modifier: Modifier) {
 }
 
 @Composable
-private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String) -> Unit, openRoom: (String) -> Unit, handoff: FocusHandoff) {
+private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String) -> Unit, openRoom: (String) -> Unit, handoff: FocusHandoff, memory: DiscoverMemory) {
     val ctx = LocalContext.current
     val tick = Device.tick
     val first = remember(Prefs.hideStreams) { Catalog.visible.firstOrNull { it.art.banner != null && it.art.wall != null && it.runsHere } ?: Catalog.apps.first() }
@@ -436,7 +444,7 @@ private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String)
                                 T(a.note, 15.5.sp, Modifier.padding(top = 11.dp).width(330.dp), color = C.Ink2, maxLines = 2)
                                 Box(Modifier.padding(top = 15.dp).fillMaxWidth().height(1.dp).background(C.Hair))
                                 Column(Modifier.padding(top = 11.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                    Fact(str(R.string.fact_version), "${L.wrap(a.version)}, ${L.wrap(Fmt.date(a.date))}")
+                                    Fact(str(R.string.fact_version), str(R.string.version_date, a.version, Fmt.date(a.date)))
                                     Fact(str(R.string.fact_licence), a.licence ?: str(R.string.licence_unknown))
                                     if (a.stars > 0) Fact(str(R.string.fact_stars), Fmt.count(a.stars))
                                 }
@@ -445,7 +453,7 @@ private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String)
                     }
                 }
                 Row(Modifier.padding(top = 13.dp).offset(x = (-4).dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Pill(str(R.string.view_app), { openApp(wall.id) }, solid = true, requester = handoff.target)
+                    Pill(str(R.string.view_app), { memory.spot = null; openApp(wall.id) }, solid = true, requester = if (memory.spot == null) handoff.target else null)
                     InstallButton(wall, solid = false)
                 }
             }
@@ -459,26 +467,31 @@ private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String)
         val rooms = remember(Prefs.hideStreams) { roomsOf() }
         fun meta(a: App) = status(ctx, a)
         @Suppress("UNUSED_VARIABLE") val watch = tick
-        val rowsState = rememberLazyListState()
+        val rowsState = memory.rows
         val spec = LocalBringIntoViewSpec.current
-        fun tiles(list: List<App>, label: (App) -> String): androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
-            items(list, key = { it.id }) { a -> Tile(a, meta(a).ifEmpty { label(a) }, meta(a).isNotEmpty(), { onWall(a.id) }) { openApp(a.id) } }
+        // shelf: the index this row will have in the shelves list, so a card is identified by (shelf, app id).
+        fun tiles(shelf: Int, list: List<App>, label: (App) -> String): androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
+            items(list, key = { it.id }) { a ->
+                val spot = shelf to a.id
+                Tile(a, meta(a).ifEmpty { label(a) }, meta(a).isNotEmpty(), { onWall(a.id) },
+                    requester = if (memory.spot == spot) handoff.target else null) { memory.spot = spot; openApp(a.id) }
+            }
         }
         val official = remember(Prefs.hideStreams, Catalog.apps) { Catalog.collection("official") }
         val recommended = remember(Prefs.hideStreams, Catalog.apps) { Catalog.collection("recommended") }
         val openSource = remember(Prefs.hideStreams, Catalog.apps) { Catalog.collection("opensource") }
         val shelves = buildList {
             add(Shelf(str(R.string.row_official), str(R.string.row_official_sub),
-                if (official.isNotEmpty()) tiles(official) { it.maker } else { { item { SoonCard() } } }))
-            if (recommended.isNotEmpty()) add(Shelf(str(R.string.row_recommended), str(R.string.row_recommended_sub), tiles(recommended) { it.maker }))
-            if (openSource.isNotEmpty()) add(Shelf(str(R.string.row_opensource), str(R.string.row_opensource_sub), tiles(openSource) { it.licence ?: it.maker }))
-            if (tv.isNotEmpty()) add(Shelf(str(R.string.row_tv), str(R.string.row_tv_sub), tiles(tv) { if (it.stars > 0) "★ ${Fmt.stars(it.stars)}" else it.maker }))
+                if (official.isNotEmpty()) tiles(size, official) { it.maker } else { { item { SoonCard() } } }))
+            if (recommended.isNotEmpty()) add(Shelf(str(R.string.row_recommended), str(R.string.row_recommended_sub), tiles(size, recommended) { it.maker }))
+            if (openSource.isNotEmpty()) add(Shelf(str(R.string.row_opensource), str(R.string.row_opensource_sub), tiles(size, openSource) { it.licence ?: it.maker }))
+            if (tv.isNotEmpty()) add(Shelf(str(R.string.row_tv), str(R.string.row_tv_sub), tiles(size, tv) { if (it.stars > 0) "★ ${Fmt.stars(it.stars)}" else it.maker }))
             if (packs.isNotEmpty()) add(Shelf(str(R.string.row_packs), str(R.string.row_packs_sub)) {
                 items(packs, key = { it.id }) { p -> PackCard(p) { pack = p } }
             })
-            if (fresh.isNotEmpty()) add(Shelf(str(R.string.row_new), str(R.string.row_new_sub), tiles(fresh) { if (it.stars > 0) "★ ${Fmt.stars(it.stars)}" else it.maker }))
-            if (trending.isNotEmpty()) add(Shelf(str(R.string.row_trending), Catalog.trendSince?.let { str(R.string.row_trending_sub, Fmt.shortDate(it)) }, tiles(trending) { "★ +${Fmt.count(it.trend)}" }))
-            add(Shelf(str(R.string.row_recent), str(R.string.row_recent_sub), tiles(recent) { Fmt.shortDate(it.date) }))
+            if (fresh.isNotEmpty()) add(Shelf(str(R.string.row_new), str(R.string.row_new_sub), tiles(size, fresh) { if (it.stars > 0) "★ ${Fmt.stars(it.stars)}" else it.maker }))
+            if (trending.isNotEmpty()) add(Shelf(str(R.string.row_trending), Catalog.trendSince?.let { str(R.string.row_trending_sub, Fmt.shortDate(it)) }, tiles(size, trending) { "★ +${Fmt.count(it.trend)}" }))
+            add(Shelf(str(R.string.row_recent), str(R.string.row_recent_sub), tiles(size, recent) { Fmt.shortDate(it.date) }))
             add(Shelf(str(R.string.row_categories), str(R.string.row_categories_sub)) {
                 items(rooms, key = { it.first }) { (room, apps) -> RoomCard(room, apps.size) { openRoom(room) } }
             })
@@ -489,7 +502,7 @@ private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String)
             state = rowsState,
         ) {
             shelves.forEachIndexed { i, shelf ->
-                item { ShelfRow(i, rowsState, spec, shelf.title, shelf.sub, shelves.getOrNull(i + 1)?.title, shelf.content) }
+                item { ShelfRow(i, rowsState, memory.shelves.getOrPut(i) { LazyListState() }, spec, shelf.title, shelf.sub, shelves.getOrNull(i + 1)?.title, shelf.content) }
             }
         }
         }
@@ -697,6 +710,7 @@ fun AppIcon(app: App, size: Dp, modifier: Modifier = Modifier) {
 private fun ShelfRow(
     index: Int,
     rows: androidx.compose.foundation.lazy.LazyListState,
+    row: androidx.compose.foundation.lazy.LazyListState,
     spec: BringIntoViewSpec,
     title: String,
     sub: String?,
@@ -717,6 +731,7 @@ private fun ShelfRow(
         CompositionLocalProvider(LocalBringIntoViewSpec provides spec) {
             LazyRow(
                 Modifier.fillMaxWidth(),
+                state = row,
                 contentPadding = PaddingValues(start = 48.dp, end = 48.dp, top = 12.dp, bottom = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(22.dp),
                 content = content,
@@ -981,7 +996,7 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
             Box(Modifier.padding(top = 12.dp).fillMaxWidth().height(1.dp).background(C.Hair))
             Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
                 Row {
-                    Prov(Icons.Calendar, str(R.string.prov_released), "${L.wrap(app.version)}, ${L.wrap(Fmt.date(app.date))}", Modifier.weight(1f))
+                    Prov(Icons.Calendar, str(R.string.prov_released), str(R.string.version_date, app.version, Fmt.date(app.date)), Modifier.weight(1f))
                     if (app.stars > 0) Prov(Icons.Star, str(R.string.fact_stars), Fmt.count(app.stars), Modifier.weight(1f))
                     else Spacer(Modifier.weight(1f))
                 }
@@ -999,8 +1014,8 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
                     ks == KeyStatus.IGNORED -> str(R.string.sig_ignored)
                     else -> str(R.string.sig_matches)
                 }
-                Prov(if (mismatch || other != null) Icons.ShieldAlert else Icons.Shield, str(R.string.prov_signing), sig)
-                Prov(Icons.Shield, str(R.string.prov_integrity), str(R.string.integrity_value))
+                Prov(if (mismatch || other != null) Icons.ShieldAlert else Icons.Shield, str(R.string.prov_signing), sig, lines = 3)
+                Prov(Icons.Shield, str(R.string.prov_integrity), str(R.string.integrity_value), lines = 3)
                 val incompatible = unsupported(app)
                 Prov(if (incompatible == null) Icons.Check else Icons.ShieldAlert, str(R.string.prov_compat), incompatible ?: str(R.string.compat_ok, abiLabel(Build.SUPPORTED_ABIS.first())))
                 val picked = if (apk.abi in listOf("any", "universal")) str(R.string.file_picked_any) else str(R.string.file_picked_abi, abiLabel(apk.abi))
@@ -1117,13 +1132,13 @@ private fun ForkLine(fork: App, onClick: () -> Unit) {
 }
 
 @Composable
-private fun Prov(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, value: String, modifier: Modifier = Modifier) {
+private fun Prov(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, value: String, modifier: Modifier = Modifier, lines: Int = 1) {
     Row(modifier, verticalAlignment = Alignment.Top) {
         Ico(icon, 14.dp, C.Stone, Modifier.padding(top = 1.dp))
         Spacer(Modifier.width(7.dp))
         Column {
             T(label, 10.5.sp, color = C.Stone, maxLines = 1)
-            T(value, 12.sp, weight = FontWeight.Medium, maxLines = 1)
+            T(value, 12.sp, weight = FontWeight.Medium, maxLines = lines)
         }
     }
 }
@@ -1607,6 +1622,7 @@ private fun SettingsScreen(openApp: (String) -> Unit, handoff: FocusHandoff) {
     var showLicences by remember { mutableStateOf(false) }
     var showPrivacy by remember { mutableStateOf(false) }
     val reportUrl = remember { Device.reportUrl(ctx) }
+    val remote = CatalogRules.httpsUrl(Config.CATALOG_URL)
     val rows = listOfNotNull(
         Setting(str(R.string.set_accent), str(Prefs.accents[Prefs.accent].first),
             str(R.string.set_accent_help)) { Prefs.nextAccent() },
@@ -1624,8 +1640,9 @@ private fun SettingsScreen(openApp: (String) -> Unit, handoff: FocusHandoff) {
             str(R.string.set_key_help)),
         Setting(str(R.string.set_pin), str(if (Lock.on) R.string.on else R.string.off),
             str(R.string.set_pin_help)) { showPin = true },
-        Setting(str(R.string.set_self_update), str(if (Prefs.autoCheckSelf) R.string.on else R.string.off),
-            str(R.string.set_self_update_help)) { Prefs.toggleAutoCheck() },
+        // Self-updates come from the remote catalog; without one the toggle would do nothing.
+        if (remote) Setting(str(R.string.set_self_update), str(if (Prefs.autoCheckSelf) R.string.on else R.string.off),
+            str(R.string.set_self_update_help)) { Prefs.toggleAutoCheck() } else null,
         Setting(str(R.string.set_catalog), str(R.string.catalog_value, Fmt.count(Catalog.apps.size), Fmt.shortDate(Catalog.generated)),
             str(R.string.catalog_help, Fmt.date(Catalog.generated))),
         Setting(str(R.string.set_streams), if (Prefs.hideStreams) str(R.string.streams_on, Fmt.count(Catalog.apps.count { it.streams })) else str(R.string.streams_off),
@@ -1673,7 +1690,7 @@ private fun SettingsScreen(openApp: (String) -> Unit, handoff: FocusHandoff) {
                         if (s.action != null) Ico(Icons.ChevRight, 13.dp, if (f) C.accent else C.Stone, Modifier.padding(start = 6.dp))
                     }
                 }
-                if (i == 7 || i == 9) Box(Modifier.padding(horizontal = 15.dp, vertical = 4.dp).fillMaxWidth().height(1.dp).background(C.Hair))
+                if (i == (if (remote) 7 else 6) || i == (if (remote) 9 else 8)) Box(Modifier.padding(horizontal = 15.dp, vertical = 4.dp).fillMaxWidth().height(1.dp).background(C.Hair))
             }
         }
     }

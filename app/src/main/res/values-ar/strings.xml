@@ -94,7 +94,8 @@
     <string name="news_body">أُضيفت منذ آخر تحديث للقائمة.</string>
     <string name="row_recent">محدّثة مؤخراً</string>
     <string name="row_recent_sub">أحدث الإصدارات على GitHub</string>
-    <string name="row_starred">الأكثر حصولاً على النجوم</string>
+    <string name="row_starred">تطبيقات موصى بها</string>
+    <string name="version_date">%1$s، %2$s</string>
     <string name="row_categories">الأقسام</string>
     <string name="row_categories_sub">تصفّح التطبيقات حسب نوعها</string>
     <plurals name="apps">
