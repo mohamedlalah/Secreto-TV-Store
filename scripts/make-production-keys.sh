@@ -9,6 +9,12 @@
 # catalog/production/trusted-keys.txt (public) for the release build.
 set -eu
 umask 077
+# macOS without a system JDK: use the one bundled with Android Studio.
+jbr="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+if ! keytool -help >/dev/null 2>&1; then
+    [ -x "$jbr/bin/keytool" ] || { echo "no Java keytool found (install a JDK or Android Studio)" >&2; exit 1; }
+    PATH="$jbr/bin:$PATH"
+fi
 dir=${SECRETO_KEYS_DIR:-$HOME/SecretoKeys}
 repo=$(cd "$(dirname "$0")/.." && pwd)
 jks=$dir/secreto-tv-store-release.jks

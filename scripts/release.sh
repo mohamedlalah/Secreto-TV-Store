@@ -14,7 +14,12 @@ props=$1
 cert=$(printf '%s' "$2" | tr 'A-F' 'a-f' | tr -d ':')
 cd "$(dirname "$0")/.."
 
-sdk=${ANDROID_HOME:-$(sed -n 's/^sdk.dir=//p' local.properties)}
+# macOS without a system JDK: use the one bundled with Android Studio.
+jbr="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+if [ -z "${JAVA_HOME:-}" ] && ! /usr/libexec/java_home >/dev/null 2>&1; then export JAVA_HOME="$jbr"; fi
+sdk=${ANDROID_HOME:-$(sed -n 's/^sdk.dir=//p' local.properties 2>/dev/null || true)}
+sdk=${sdk:-$HOME/Library/Android/sdk}
+export ANDROID_HOME="$sdk"
 apksigner=$(ls "$sdk"/build-tools/*/apksigner | sort -V | tail -1)
 aapt2=$(ls "$sdk"/build-tools/*/aapt2 | sort -V | tail -1)
 
