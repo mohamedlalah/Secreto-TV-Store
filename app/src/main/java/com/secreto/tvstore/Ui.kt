@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -199,6 +200,9 @@ fun Modifier.lift(
     val e by animateDpAsState(if (focused) 16.dp else rest, tween(260), label = "shadow")
     val a by animateFloatAsState(if (focused) 1f else 0f, tween(200), label = "ring")
     val color = C.accent
+    val ambient = C.ShadowAmbient
+    val spot = C.ShadowSpot
+    // Scale and elevation are applied in the layer (draw phase only): the animation never recomposes the card.
     return this
         .graphicsLayer { scaleX = s; scaleY = s }
         .then(
@@ -216,7 +220,11 @@ fun Modifier.lift(
                 }
             },
         )
-        .shadow(e, shape, ambientColor = C.ShadowAmbient, spotColor = C.ShadowSpot)
+        // Same as Modifier.shadow(e, shape, …) (clips while elevated), but e is read in the layer, not in composition.
+        .graphicsLayer {
+            shadowElevation = e.toPx(); this.shape = shape; clip = shadowElevation > 0f
+            ambientShadowColor = ambient; spotShadowColor = spot
+        }
 }
 
 @Composable
@@ -389,28 +397,39 @@ fun JobNote(app: App, modifier: Modifier = Modifier, helpButton: Boolean = true)
 
 /**
  * Static Moroccan Zellige-inspired wall behind the screens (branding/Generate.java draws the tile).
- * One 160 px tile, decoded once and repeated by a GPU shader in its own layer, so scrolling never re-records it.
- * Tinted per theme (dark: mint 7%, light: sage-green #8CA89B 16%); cards and text above it stay on their own opaque surfaces.
+ * The 160 px tile is tinted per theme (dark: mint 7%, light: sage-green #8CA89B 16%) and composited ONCE onto the wall
+ * colour, so the GPU draws one opaque repeated tile per frame instead of a fill plus a filtered, blended shader pass
+ * (that pass alone cost ~11 ms per frame on Chromecast with Google TV). The wall is also the screen background.
  */
 @Composable
 fun BoxScope.ZelligeWall(forceDark: Boolean = false) {
     val ctx = LocalContext.current
     val density = androidx.compose.ui.platform.LocalDensity.current.density
-    val pattern = remember(density) {
-        val bmp = android.graphics.BitmapFactory.decodeResource(ctx.resources, R.drawable.zellige_tile)
-        val shader = android.graphics.BitmapShader(bmp, android.graphics.Shader.TileMode.REPEAT, android.graphics.Shader.TileMode.REPEAT)
+    val dark = forceDark || C.dark
+    val base = if (forceDark) Color(0xFF0B2B28) else C.Wall
+    val pattern = remember(density, dark, base) {
+        val src = android.graphics.BitmapFactory.decodeResource(ctx.resources, R.drawable.zellige_tile)
+        val tile = android.graphics.Bitmap.createBitmap(src.width, src.height, android.graphics.Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(tile).apply {
+            drawColor(base.toArgb())
+            drawBitmap(src, 0f, 0f, android.graphics.Paint().apply {
+                colorFilter = android.graphics.PorterDuffColorFilter((if (dark) 0xFF5EEAD4 else 0xFF8CA89B).toInt(), android.graphics.PorterDuff.Mode.SRC_IN)
+                alpha = if (dark) 18 else 41 // 7% / 16%
+            })
+        }
+        src.recycle()
+        val shader = android.graphics.BitmapShader(tile, android.graphics.Shader.TileMode.REPEAT, android.graphics.Shader.TileMode.REPEAT)
         shader.setLocalMatrix(android.graphics.Matrix().apply { setScale(density / 2f, density / 2f) })
         androidx.compose.ui.graphics.ShaderBrush(shader)
     }
-    val dark = forceDark || C.dark
-    val tint = remember(dark) { ColorFilter.tint(Color(if (dark) 0xFF5EEAD4 else 0xFF8CA89B)) }
     val glow = remember(dark) {
         androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color(0xFF0B2B28).copy(alpha = if (dark) 0.6f else 0f), Color.Transparent))
     }
     Box(
-        Modifier.matchParentSize().graphicsLayer().drawBehind {
+        // Offscreen: HWUI renders the static wall once into a cached layer and only composites that texture per frame.
+        Modifier.matchParentSize().graphicsLayer(compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen).drawBehind {
+            drawRect(pattern)
             if (dark) drawRect(glow)
-            drawRect(pattern, alpha = if (dark) 0.07f else 0.16f, colorFilter = tint)
         }
     )
 }

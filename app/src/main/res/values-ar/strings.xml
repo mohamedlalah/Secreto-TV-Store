@@ -212,6 +212,14 @@
     <string name="self_update_title">يتوفّر تحديث جديد</string>
     <string name="self_update_body">يتوفّر الإصدار %2$s من Secreto TV Store. إصدارك الحالي %1$s.</string>
     <string name="self_update_later">لاحقاً</string>
+    <string name="self_update_size">حجم التنزيل: %1$s</string>
+    <string name="self_update_notes">ما الجديد</string>
+    <string name="set_check_now">التحقّق من التحديثات الآن</string>
+    <string name="set_check_now_help">يفحص فورًا الكتالوج الموقّع لـ Secreto TV Store بحثًا عن إصدار جديد من المتجر ومن تطبيقاتك.</string>
+    <string name="check_idle">تحقّق</string>
+    <string name="check_running">جارٍ التحقّق…</string>
+    <string name="check_current">محدَّث</string>
+    <string name="check_failed">لا يوجد اتصال، حاول لاحقًا</string>
     <string name="set_self_update">التحقّق من تحديثات Secreto TV Store</string>
     <string name="set_self_update_help">يفحص GitHub عند فتح التطبيق إن نزل إصدار جديد، ويستأذنك قبل تنزيل أي شيء.</string>
     <string name="on">مفعّل</string>

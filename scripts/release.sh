@@ -14,9 +14,9 @@ props=$1
 cert=$(printf '%s' "$2" | tr 'A-F' 'a-f' | tr -d ':')
 cd "$(dirname "$0")/.."
 
-version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
 sdk=${ANDROID_HOME:-$(sed -n 's/^sdk.dir=//p' local.properties)}
 apksigner=$(ls "$sdk"/build-tools/*/apksigner | sort -V | tail -1)
+aapt2=$(ls "$sdk"/build-tools/*/aapt2 | sort -V | tail -1)
 
 [ -z "$(git status --porcelain)" ] || { echo "working tree has changes" >&2; exit 1; }
 
@@ -33,6 +33,11 @@ apk=app/build/outputs/apk/release/app-release.apk
 
 "$apksigner" verify --print-certs "$apk" | grep -qi "SHA-256 digest: $cert" || { echo "APK is not signed with the expected release key" >&2; exit 1; }
 
+# Name the file after the version actually built (GRADLE_ARGS may override it for the self-update test).
+version=$("$aapt2" dump badging "$apk" | sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p")
+code=$("$aapt2" dump badging "$apk" | sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p")
+[ -n "$version" ] && [ -n "$code" ] || { echo "cannot read the built APK's version" >&2; exit 1; }
+echo "Built com.secreto.tvstore $version (versionCode $code)"
 mkdir -p dist
 cp "$apk" "dist/SecretoTVStore-$version.apk"
 shasum -a 256 "dist/SecretoTVStore-$version.apk"

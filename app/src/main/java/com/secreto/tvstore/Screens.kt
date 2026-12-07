@@ -147,7 +147,8 @@ fun SecretoTvStore() {
     val activity = androidx.activity.compose.LocalActivity.current
     var tab by remember { mutableStateOf(Tab.Discover) }
     var page by remember { mutableStateOf<String?>(null) }
-    var wallId by remember { mutableStateOf("") }
+    // Focus moves write this on every D-pad step: only the Discover hero reads it, so shelves never recompose for it.
+    val wallId = remember { mutableStateOf("") }
     var query by remember { mutableStateOf("") }
     var room by remember { mutableStateOf<String?>(null) }
     var lastRoom by remember { mutableStateOf<String?>(null) }
@@ -167,8 +168,8 @@ fun SecretoTvStore() {
     }
     if (Catalog.apps.isEmpty() || Splash.preview) {
         // Branded start screen: same dark emerald as the window background, one centred column in LTR and RTL.
-        Box(Modifier.fillMaxSize().background(Color(0xFF0B2B28)), contentAlignment = Alignment.Center) {
-            ZelligeWall(forceDark = true)
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            ZelligeWall(forceDark = true) // opaque: it is the background
             Column(Modifier.width(640.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Image(painterResource(R.drawable.splash_icon), null, Modifier.size(112.dp))
                 T(str(R.string.app_name), 40.sp, Modifier.padding(top = 28.dp), color = Color(0xFFF5F5F0), weight = FontWeight.SemiBold, tight = true, align = TextAlign.Center)
@@ -209,8 +210,8 @@ fun SecretoTvStore() {
         }
     }
 
-    Box(Modifier.fillMaxSize().background(C.Wall)) {
-        ZelligeWall()
+    Box(Modifier.fillMaxSize()) {
+        ZelligeWall() // opaque: it is the background
         Box(Modifier.fillMaxSize().padding(top = 70.dp)) {
             val app = page?.let { Catalog.byId(it) }
             val r = room
@@ -219,7 +220,7 @@ fun SecretoTvStore() {
             } else if (r != null) {
                 RoomPage(r, roomGrid, roomSort, { roomSort = it }, lastInRoom, { lastInRoom = it }, openApp, handoff)
             } else when (tab) {
-                Tab.Discover -> Discover(wallId, { wallId = it }, openApp, openRoom, handoff, discover)
+                Tab.Discover -> Discover({ wallId.value }, { wallId.value = it }, openApp, openRoom, handoff, discover)
                 Tab.Categories -> Categories(lastRoom, openRoom, handoff)
                 Tab.Search -> SearchScreen(query, { query = it }, openApp, handoff)
                 Tab.Mine -> MyApps(openApp, { tab = Tab.Discover; handoff.pending = true }, handoff)
@@ -254,12 +255,12 @@ fun SecretoTvStore() {
 
     val selfApp = SelfUpdate.app
     var selfDismissed by remember(selfApp?.version) { mutableStateOf(false) }
-    if (selfApp != null && !selfDismissed && SelfUpdate.shouldPrompt(ctx)) {
+    if (selfApp != null && SelfUpdate.ready(ctx) && (SelfUpdate.requested || (!selfDismissed && SelfUpdate.shouldPrompt(ctx)))) {
         SelfUpdateDialog(
             app = selfApp,
             currentVersion = ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName.orEmpty(),
-            onUpdate = { selfDismissed = true; Installer.start(ctx, selfApp) },
-            onLater = { selfDismissed = true; SelfUpdate.ignore(ctx, selfApp.version) },
+            onUpdate = { selfDismissed = true; SelfUpdate.requested = false; Installer.start(ctx, selfApp) },
+            onLater = { selfDismissed = true; SelfUpdate.requested = false; SelfUpdate.ignore(ctx, selfApp.version) },
         )
     }
 
@@ -315,9 +316,13 @@ private fun Notice(text: String, modifier: Modifier, action: String?, onAction: 
 @Composable
 private fun SelfUpdateDialog(app: App, currentVersion: String, onUpdate: () -> Unit, onLater: () -> Unit) {
     val updateRequester = remember { FocusRequester() }
+    // Same APK choice and size the installer will verify; release notes come from the release's GitHub page.
+    val size = remember(app) { runCatching { pickApk(app).size }.getOrDefault(0L) }
+    var notes by remember(app.repo, app.version) { mutableStateOf<String?>(null) }
+    LaunchedEffect(app.repo, app.version) { notes = GitHub.release(app.repo, app.version)?.notes?.trim()?.takeIf { it.isNotEmpty() } }
     Dialog(onDismissRequest = onLater) {
         Column(
-            Modifier.width(440.dp).shadow(16.dp, RoundedCornerShape(18.dp))
+            Modifier.width(520.dp).shadow(16.dp, RoundedCornerShape(18.dp))
                 .background(C.Mat, RoundedCornerShape(18.dp)).padding(28.dp),
         ) {
             Image(painterResource(C.mark), null, Modifier.size(40.dp))
@@ -325,6 +330,11 @@ private fun SelfUpdateDialog(app: App, currentVersion: String, onUpdate: () -> U
                 weight = FontWeight.SemiBold, tight = true)
             T(str(R.string.self_update_body, currentVersion, app.versionName ?: app.version),
                 14.5.sp, Modifier.padding(top = 8.dp), color = C.Ink2)
+            if (size > 0) T(str(R.string.self_update_size, Fmt.size(size)), 13.5.sp, Modifier.padding(top = 6.dp), color = C.Stone)
+            notes?.let {
+                T(str(R.string.self_update_notes), 14.5.sp, Modifier.padding(top = 18.dp), weight = FontWeight.SemiBold)
+                T(it, 13.5.sp, Modifier.padding(top = 4.dp), color = C.Ink2, maxLines = 8)
+            }
             Row(
                 Modifier.padding(top = 22.dp).fillMaxWidth(),
                 horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically,
@@ -423,50 +433,56 @@ private fun Clock(modifier: Modifier) {
     T(SimpleDateFormat("HH:mm", Locale.ROOT).format(now), 13.5.sp, modifier, color = C.Stone, weight = FontWeight.Medium)
 }
 
+/** The Discover hero: the only part that follows the focused tile, so a D-pad step recomposes just this. */
 @Composable
-private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String) -> Unit, openRoom: (String) -> Unit, handoff: FocusHandoff, memory: DiscoverMemory) {
+private fun DiscoverHero(wallOf: () -> App, browsing: Boolean, openApp: (String) -> Unit, handoff: FocusHandoff, memory: DiscoverMemory) {
+    val wall = wallOf()
+    val heroH by animateDpAsState(if (browsing) 150.dp else 268.dp, tween(320), label = "hero")
+    Row(Modifier.padding(horizontal = 48.dp).height(heroH)) {
+        AnimatedContent(wall, transitionSpec = { fadeIn(tween(320)) togetherWith fadeOut(tween(200)) }, label = "wall") { a ->
+            Box(Modifier.size(heroH * 16f / 9f, heroH).shadow(8.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp))) {
+                ArtImage(a.art.wall, a, 960)
+            }
+        }
+        Spacer(Modifier.width(36.dp))
+        Column(Modifier.fillMaxHeight(), verticalArrangement = Arrangement.Bottom) {
+            AnimatedContent(wall, transitionSpec = { fadeIn(tween(320)) togetherWith fadeOut(tween(160)) }, label = "label") { a ->
+                Column {
+                    T(a.name, 32.sp, weight = FontWeight.SemiBold, tight = true, maxLines = 1)
+                    T(str(R.string.by_maker, a.maker), 13.5.sp, Modifier.padding(top = 4.dp), color = C.Stone)
+                    AnimatedVisibility(!browsing, enter = expandVertically(tween(320)) + fadeIn(tween(320)), exit = shrinkVertically(tween(320)) + fadeOut(tween(160))) {
+                        Column {
+                            T(a.line, 15.5.sp, Modifier.padding(top = 11.dp).width(330.dp), color = C.Ink2, maxLines = 2)
+                            Box(Modifier.padding(top = 15.dp).fillMaxWidth().height(1.dp).background(C.Hair))
+                            Column(Modifier.padding(top = 11.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                if (a.play) Fact(str(R.string.fact_source), str(R.string.google_play))
+                                else Fact(str(R.string.fact_version), str(R.string.version_date, a.version, Fmt.date(a.date)))
+                                if (!a.play || a.licence != null) Fact(str(R.string.fact_licence), a.licence ?: str(R.string.licence_unknown))
+                                if (a.stars > 0) Fact(str(R.string.fact_stars), Fmt.count(a.stars))
+                            }
+                        }
+                    }
+                }
+            }
+            Row(Modifier.padding(top = 13.dp).offset(x = (-4).dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Pill(str(R.string.view_app), { memory.spot = null; openApp(wall.id) }, solid = true, requester = if (memory.spot == null) handoff.target else null)
+                InstallButton(wall, solid = false)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Discover(wallId: () -> String, onWall: (String) -> Unit, openApp: (String) -> Unit, openRoom: (String) -> Unit, handoff: FocusHandoff, memory: DiscoverMemory) {
     val ctx = LocalContext.current
     val tick = Device.tick
     val first = remember(Catalog.apps) {
         Catalog.visible.firstOrNull { it.collection == "official" && it.art.wall != null && it.runsHere }
             ?: Catalog.visible.firstOrNull { it.art.banner != null && it.art.wall != null && it.runsHere } ?: Catalog.apps.first()
     }
-    val wall = Catalog.byId(wallId) ?: first
     var browsing by remember { mutableStateOf(false) }
-    val heroH by animateDpAsState(if (browsing) 150.dp else 268.dp, tween(320), label = "hero")
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.padding(horizontal = 48.dp).height(heroH)) {
-            AnimatedContent(wall, transitionSpec = { fadeIn(tween(320)) togetherWith fadeOut(tween(200)) }, label = "wall") { a ->
-                Box(Modifier.size(heroH * 16f / 9f, heroH).shadow(8.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp))) {
-                    ArtImage(a.art.wall, a, 960)
-                }
-            }
-            Spacer(Modifier.width(36.dp))
-            Column(Modifier.fillMaxHeight(), verticalArrangement = Arrangement.Bottom) {
-                AnimatedContent(wall, transitionSpec = { fadeIn(tween(320)) togetherWith fadeOut(tween(160)) }, label = "label") { a ->
-                    Column {
-                        T(a.name, 32.sp, weight = FontWeight.SemiBold, tight = true, maxLines = 1)
-                        T(str(R.string.by_maker, a.maker), 13.5.sp, Modifier.padding(top = 4.dp), color = C.Stone)
-                        AnimatedVisibility(!browsing, enter = expandVertically(tween(320)) + fadeIn(tween(320)), exit = shrinkVertically(tween(320)) + fadeOut(tween(160))) {
-                            Column {
-                                T(a.line, 15.5.sp, Modifier.padding(top = 11.dp).width(330.dp), color = C.Ink2, maxLines = 2)
-                                Box(Modifier.padding(top = 15.dp).fillMaxWidth().height(1.dp).background(C.Hair))
-                                Column(Modifier.padding(top = 11.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                    if (a.play) Fact(str(R.string.fact_source), str(R.string.google_play))
-                                    else Fact(str(R.string.fact_version), str(R.string.version_date, a.version, Fmt.date(a.date)))
-                                    if (!a.play || a.licence != null) Fact(str(R.string.fact_licence), a.licence ?: str(R.string.licence_unknown))
-                                    if (a.stars > 0) Fact(str(R.string.fact_stars), Fmt.count(a.stars))
-                                }
-                            }
-                        }
-                    }
-                }
-                Row(Modifier.padding(top = 13.dp).offset(x = (-4).dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Pill(str(R.string.view_app), { memory.spot = null; openApp(wall.id) }, solid = true, requester = if (memory.spot == null) handoff.target else null)
-                    InstallButton(wall, solid = false)
-                }
-            }
-        }
+        DiscoverHero({ Catalog.byId(wallId()) ?: first }, browsing, openApp, handoff, memory)
         val recent = remember(Catalog.apps) { Catalog.recent().take(40) }
         val groups = remember(Catalog.apps) { Catalog.groups.map { (k, rooms) -> k to Catalog.group(rooms) }.filter { it.second.isNotEmpty() } }
         val fresh = remember(Catalog.apps) { Catalog.added().take(40) }
@@ -1412,7 +1428,7 @@ private fun search(q: String): List<Pair<App, Boolean>> {
     if (q.isEmpty()) return emptyList()
     if (q.matches(Regex("(\\d{5}[\\s,.]*)+"))) return Regex("\\d{5}").findAll(q).mapNotNull { Catalog.byCode(it.value) }.distinct().map { it to true }.toList()
     val words = q.split(Regex("\\s+")).filter { it.isNotEmpty() }
-    return Catalog.apps.mapNotNull { a ->
+    return Catalog.visible.mapNotNull { a ->
         val hay = "${a.name} ${a.note} ${a.desc} ${a.noteAr.orEmpty()} ${a.descAr.orEmpty()} ${a.noteFr.orEmpty()} ${a.descFr.orEmpty()} ${a.room} ${a.repo}".lowercase()
         val byName = a.name.lowercase().contains(q)
         val all = words.all { w -> hay.contains(w) || (w.endsWith("s") && hay.contains(w.dropLast(1))) }
@@ -1496,7 +1512,7 @@ internal fun sortApps(mine: List<Pair<App, Installed>>, sort: AppSort): List<Pai
 
 private fun shelfApps(ctx: Context): List<Pair<App, Installed>> {
     val own = SelfUpdate.app?.takeIf { SelfUpdate.ready(ctx) }?.let { listOf(it to Device.installed(ctx, it.pkg)!!) }.orEmpty()
-    return own + Catalog.apps.groupBy { it.pkg }.mapNotNull { (pkg, list) ->
+    return own + Catalog.visible.groupBy { it.pkg }.mapNotNull { (pkg, list) ->
         Device.installed(ctx, pkg)?.let { i -> (list.firstOrNull { it.certSha256 != null && it.certSha256 in i.certs } ?: list.firstOrNull { it.forkOf == null } ?: list.first()) to i }
             ?.takeIf { (a, i) -> !(i.system && a.certSha256 != null && a.certSha256 !in i.certs) }
     }
@@ -1743,6 +1759,8 @@ private fun SettingsScreen(openApp: (String) -> Unit, handoff: FocusHandoff) {
     var showPrivacy by remember { mutableStateOf(false) }
     val reportUrl = remember { Device.reportUrl(ctx) }
     val remote = CatalogRules.httpsUrl(Config.CATALOG_URL)
+    val scope = rememberCoroutineScope()
+    var check by remember { mutableStateOf<Int?>(null) } // string id of the last manual check result
     val rows = listOfNotNull(
         Setting(str(R.string.set_accent), str(Prefs.accents[Prefs.accent].first),
             str(R.string.set_accent_help)) { Prefs.nextAccent() },
@@ -1763,7 +1781,21 @@ private fun SettingsScreen(openApp: (String) -> Unit, handoff: FocusHandoff) {
         // Self-updates come from the remote catalog; without one the toggle would do nothing.
         if (remote) Setting(str(R.string.set_self_update), str(if (Prefs.autoCheckSelf) R.string.on else R.string.off),
             str(R.string.set_self_update_help)) { Prefs.toggleAutoCheck() } else null,
-        Setting(str(R.string.set_catalog), str(R.string.catalog_value, Fmt.count(Catalog.apps.size), Fmt.shortDate(Catalog.generated)),
+        if (remote) Setting(str(R.string.set_check_now), str(check ?: R.string.check_idle), str(R.string.set_check_now_help)) {
+            if (check != R.string.check_running) {
+                check = R.string.check_running
+                scope.launch {
+                    val result = CatalogUpdate.check(ctx, force = true)
+                    Device.tick++
+                    check = when {
+                        SelfUpdate.ready(ctx) -> { SelfUpdate.requested = true; R.string.status_update_ready }
+                        result == CatalogUpdate.Result.FAILED -> R.string.check_failed
+                        else -> R.string.check_current
+                    }
+                }
+            }
+        } else null,
+        Setting(str(R.string.set_catalog), str(R.string.catalog_value, Fmt.count(Catalog.visible.size), Fmt.shortDate(Catalog.generated)),
             str(R.string.catalog_help, Fmt.date(Catalog.generated))),
         Setting(str(R.string.set_cache), str(R.string.cache_value, Fmt.mb(cache)),
             str(R.string.set_cache_help)) {
@@ -1791,7 +1823,7 @@ private fun SettingsScreen(openApp: (String) -> Unit, handoff: FocusHandoff) {
                     T(s.help, 14.5.sp, Modifier.padding(top = 10.dp), color = C.Ink2)
                 }
             }
-            T(str(R.string.settings_footer, version ?: "", Fmt.count(Catalog.apps.size)), 12.5.sp, Modifier.padding(top = 14.dp), color = C.Stone)
+            T(str(R.string.settings_footer, version ?: "", Fmt.count(Catalog.visible.size)), 12.5.sp, Modifier.padding(top = 14.dp), color = C.Stone)
         }
         Spacer(Modifier.width(52.dp))
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -1808,7 +1840,7 @@ private fun SettingsScreen(openApp: (String) -> Unit, handoff: FocusHandoff) {
                         if (s.action != null) Ico(Icons.ChevRight, 13.dp, if (f) C.accent else C.Stone, Modifier.padding(start = 6.dp))
                     }
                 }
-                if (i == (if (remote) 7 else 6) || i == (if (remote) 9 else 8)) Box(Modifier.padding(horizontal = 15.dp, vertical = 4.dp).fillMaxWidth().height(1.dp).background(C.Hair))
+                if (i == (if (remote) 8 else 6) || i == (if (remote) 10 else 8)) Box(Modifier.padding(horizontal = 15.dp, vertical = 4.dp).fillMaxWidth().height(1.dp).background(C.Hair))
             }
         }
     }

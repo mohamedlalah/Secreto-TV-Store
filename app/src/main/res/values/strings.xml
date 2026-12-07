@@ -211,6 +211,14 @@
     <string name="self_update_title">Update available</string>
     <string name="self_update_body">Secreto TV Store %2$s is available. You are on %1$s.</string>
     <string name="self_update_later">Later</string>
+    <string name="self_update_size">Download size: %1$s</string>
+    <string name="self_update_notes">What’s new</string>
+    <string name="set_check_now">Check for updates now</string>
+    <string name="set_check_now_help">Checks the signed Secreto TV Store catalog right away for a new version of the store and of your apps.</string>
+    <string name="check_idle">Check</string>
+    <string name="check_running">Checking…</string>
+    <string name="check_current">Up to date</string>
+    <string name="check_failed">No connection, try again later</string>
     <string name="set_self_update">Check for Secreto TV Store updates</string>
     <string name="set_self_update_help">Checks GitHub for a new Secreto TV Store release when the app opens. A prompt asks before anything is downloaded.</string>
     <string name="on">On</string>

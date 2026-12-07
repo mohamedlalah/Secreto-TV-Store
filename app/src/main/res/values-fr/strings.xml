@@ -216,6 +216,14 @@
     <string name="self_update_title">Mise à jour disponible</string>
     <string name="self_update_body">Secreto TV Store %2$s est disponible. Vous utilisez la version %1$s.</string>
     <string name="self_update_later">Plus tard</string>
+    <string name="self_update_size">Taille du téléchargement : %1$s</string>
+    <string name="self_update_notes">Nouveautés</string>
+    <string name="set_check_now">Rechercher les mises à jour maintenant</string>
+    <string name="set_check_now_help">Consulte tout de suite le catalogue signé de Secreto TV Store pour trouver une nouvelle version de la boutique et de vos applis.</string>
+    <string name="check_idle">Vérifier</string>
+    <string name="check_running">Vérification…</string>
+    <string name="check_current">À jour</string>
+    <string name="check_failed">Pas de connexion, réessayez plus tard</string>
     <string name="set_self_update">Rechercher les mises à jour de Secreto TV Store</string>
     <string name="set_self_update_help">Recherche une nouvelle version de Secreto TV Store sur GitHub à l’ouverture de l’appli. Rien n’est téléchargé sans votre accord.</string>
     <string name="on">Activé</string>

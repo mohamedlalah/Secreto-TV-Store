@@ -72,14 +72,29 @@ environment), builds `assembleRelease` with dependency verification, the product
 `CATALOG_URL=https://<owner>.github.io/Secreto-TV-Store/`, checks the certificate and writes
 `dist/SecretoTVStore-<version>.apk` with its SHA-256. Uploading it to GitHub Releases is a separate, manual owner step.
 
-## 6. Self-update test (before the public release)
-1. Build 1.0.0 (versionCode 100) with `release.sh` and install it on the test TV (uninstall the debug build first,
-   with the owner's approval: the signatures differ).
-2. Build a test update with `GRADLE_ARGS="-Psecreto.versionCode=101 -Psecreto.versionName=1.0.1-test"`, upload it to
-   a GitHub **pre-release**, add the store's own entry (package `com.secreto.tvstore`, the release certificate) to the
-   production catalog, sign it and publish the site.
-3. In the installed 1.0.0: refresh the catalog, accept the update at Android's confirmation, confirm 1.0.1-test runs
-   with the user's settings kept. Then remove the test entry and pre-release.
+## 6. Self-update test (before the public release, controlled staging)
+Test builds use the **production APK key** and versionCodes **below 100**, so the real 1.0.0 (100) later updates over them.
+They read a short-lived staging catalog at `…/Secreto-TV-Store/staging/`, which production apps never fetch.
+```sh
+STAGING=https://mohamedlalah.github.io/Secreto-TV-Store/staging/
+GRADLE_ARGS="-Psecreto.versionCode=90 -Psecreto.versionName=0.9.0-test -Psecreto.catalogUrl=$STAGING" scripts/release.sh …
+GRADLE_ARGS="-Psecreto.versionCode=91 -Psecreto.versionName=0.9.1-test -Psecreto.catalogUrl=$STAGING" scripts/release.sh …
+```
+1. Install 0.9.0-test on the test TV (uninstall the debug build first, with the owner's approval: the signatures differ).
+2. Upload 0.9.1-test to a GitHub **pre-release**; add the store's own entry (package `com.secreto.tvstore`, the release
+   certificate, that asset's URL/size/SHA-256) to a copy of the production catalog, sign it with `prod-1` and
+   `--days 1`, and publish it under `catalog/production/site/staging/`.
+3. In 0.9.0-test: Settings → *Check for updates now* → the localized dialog shows both versions, size and notes →
+   *Update* → Android's own confirmation → 0.9.1-test runs with the user's settings kept. *Later* must not prompt again
+   for the same version. Then also check rejection of a tampered, expired and replayed staging catalog.
+4. Delete the staging folder and the pre-release. Uninstall the test build before installing the final 1.0.0 only if
+   needed (it is not: 100 > 91, same key).
+
+## 7. Self-update entry after each public release
+The store's own entry cannot be in the catalog bundled inside the same APK (its SHA-256 is not known yet). After the
+GitHub release `vX.Y.Z` is published: `python3 -I tools/catalog.py propose mohamedlalah/Secreto-TV-Store vX.Y.Z`, add
+the reviewed entry to `catalog/production/source.json`, run `scripts/production-catalog.sh`, commit and push. The app
+never lists this entry; it only drives the update prompt.
 
 ## Rules
 - `.gitignore` blocks `*.jks`, `*.keystore`, `*.p12`, `*.pk8`, `*.pem` (except the TEST-ONLY dev key) and

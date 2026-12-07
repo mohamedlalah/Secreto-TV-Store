@@ -110,7 +110,7 @@ data class Pack(val id: String, val title: String, val repos: List<String>) {
 
 object Catalog {
     var apps by mutableStateOf<List<App>>(emptyList())
-        private set
+        internal set // set only by load/reload (and unit tests)
     var packs by mutableStateOf<List<Pack>>(emptyList())
         private set
     var generated: String = ""
@@ -207,7 +207,8 @@ object Catalog {
         return visible.filter { (it.added ?: "") >= since }.sortedWith(compareByDescending<App> { it.added }.thenByDescending { it.stars })
     }
 
-    val visible: List<App> get() = apps
+    /** What the store lists. Its own entry (self-update only, see SelfUpdate) is never shown as an app. */
+    val visible: List<App> get() = apps.filter { it.pkg != BuildConfig.APPLICATION_ID }
 
     fun collection(name: String): List<App> = visible.filter { it.collection == name }
 
@@ -231,7 +232,7 @@ object Catalog {
 
     fun trending(): List<App> = visible.filter { it.trend > 0 }.sortedByDescending { it.trend }
 
-    fun byCode(code: String): App? = apps.firstOrNull { it.code?.toString() == code }
+    fun byCode(code: String): App? = visible.firstOrNull { it.code?.toString() == code }
 
     fun forksOf(a: App): List<App> = apps.filter { it.forkOf == a.repo }
 
@@ -263,13 +264,19 @@ object CatalogUpdate {
     fun file(ctx: Context) = File(ctx.filesDir, "catalog.json")
     fun sigFile(ctx: Context) = File(ctx.filesDir, "catalog.sig")
 
-    /** Fetches a newer catalog from Config.CATALOG_URL; it is stored only if signed by a trusted key, fresh and newer. */
-    suspend fun check(ctx: Context) {
+    enum class Result { NEWER, CURRENT, FAILED, SKIPPED }
+
+    /**
+     * Fetches a newer catalog from Config.CATALOG_URL; it is stored only if signed by a trusted key, fresh and newer.
+     * Automatic checks (app start/resume) run at most every 12 hours; [force] is the manual "Check now" in Settings.
+     * A failed fetch is retried at the next start; an invalid, expired or replayed catalog is never stored.
+     */
+    suspend fun check(ctx: Context, force: Boolean = false): Result {
         val base = Config.CATALOG_URL
-        if (!CatalogRules.httpsUrl(base)) return
+        if (!CatalogRules.httpsUrl(base)) return Result.SKIPPED
         val prefs = ctx.getSharedPreferences("catalog", Context.MODE_PRIVATE)
         val now = System.currentTimeMillis()
-        if (now - prefs.getLong("at", 0) < EVERY) return
+        if (!force && now - prefs.getLong("at", 0) < EVERY) return Result.SKIPPED
         val fresh = withContext(Dispatchers.IO) {
             runCatching {
                 val latest = JSONObject(fetchText(base + "version.json")).getString("generated")
@@ -285,12 +292,13 @@ object CatalogUpdate {
                 File(sigFile(ctx).path + ".part").apply { writeText(sig) }.renameTo(sigFile(ctx))
                 File(file(ctx).path + ".part").apply { writeBytes(bytes) }.renameTo(file(ctx))
             }.getOrNull()
-        } ?: return
+        } ?: return Result.FAILED
         prefs.edit().putLong("at", now).apply()
-        if (!fresh) return
-        val known = Catalog.apps.mapTo(HashSet()) { it.repo.lowercase() }
+        if (!fresh) return Result.CURRENT
+        val known = Catalog.visible.mapTo(HashSet()) { it.repo.lowercase() }
         Catalog.reload(ctx)
         if (known.isNotEmpty()) news = added(known, Catalog.visible)
+        return Result.NEWER
     }
 
     internal fun added(known: Set<String>, apps: List<App>) =
@@ -312,8 +320,12 @@ object SelfUpdate {
 
     fun ready(ctx: Context): Boolean = app?.let { a -> Device.installed(ctx, a.pkg)?.let { it.versionCode < a.versionCode } } == true
 
+    /** Automatic prompt: on, newer, and not already answered "Later" for this version (no repeated prompts). */
     fun shouldPrompt(ctx: Context): Boolean =
         Prefs.autoCheckSelf && ready(ctx) && app?.let { ignoredTag(ctx) != it.version } == true
+
+    /** Set by the manual "Check now": shows the dialog even for a version the user postponed. */
+    var requested by mutableStateOf(false)
 
     fun ignore(ctx: Context, tag: String) {
         selfPrefs(ctx).edit().putString("ignored", tag).apply()

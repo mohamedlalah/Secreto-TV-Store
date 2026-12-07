@@ -98,7 +98,18 @@ android {
             buildConfigField("String", "CATALOG_URL", "\"$releaseCatalogUrl\"")
             buildConfigField("String", "CATALOG_KEYS", "\"$releaseCatalogKeys\"")
         }
+        // Performance measurement only: release optimisation (R8, shrinking, not debuggable) with the development
+        // key and TEST-ONLY catalog trust. Never distributed; checkReleaseConfig still guards the real release.
+        create("benchmark") {
+            initWith(getByName("release"))
+            isDebuggable = false
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+            buildConfigField("String", "CATALOG_URL", "\"\"")
+            buildConfigField("String", "CATALOG_KEYS", "\"$devCatalogKeys\"")
+        }
     }
+    sourceSets.getByName("benchmark").assets.srcDir("src/debug/assets")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

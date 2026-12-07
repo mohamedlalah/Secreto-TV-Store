@@ -6,6 +6,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 
@@ -23,6 +25,13 @@ class MainActivity : ComponentActivity() {
         Splash.preview = BuildConfig.DEBUG && intent?.getBooleanExtra("preview_splash", false) == true
         setContent {
             CompositionLocalProvider(LocalLayoutDirection provides if (L.rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) { SecretoTvStore() }
+            // Every screen (splash included) is painted on the opaque Zellige wall; once it is on screen the window
+            // background would only be a hidden full-screen fill on every frame.
+            LaunchedEffect(Unit) {
+                withFrameNanos {}
+                withFrameNanos {}
+                window.setBackgroundDrawable(null)
+            }
         }
     }
 
