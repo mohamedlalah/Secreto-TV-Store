@@ -1,14 +1,15 @@
 # Secreto TV Store
 
+![Secreto TV Store](branding/png/social-preview-1280x640.png)
+
 **Discover. Install. Update.**
 
 An app store for Android TV and Google TV by SecretoTools. It offers a short, reviewed list of TV apps, installs them
 from their developers' official releases, checks every file before installing it, and keeps the apps up to date.
 
-> Status: **0.1.0-alpha, pre-release.** The 1.0.0 release waits on production keys and the production catalog
-> (see [RELEASE_NOTES.md](RELEASE_NOTES.md)). Debug builds use a TEST-ONLY catalog.
+> Status: **1.0.0 in preparation.** The release waits on production keys, the signed production catalog and device
+> tests (see [RELEASE_NOTES.md](RELEASE_NOTES.md)). Debug builds use a TEST-ONLY catalog.
 
-![Discover](docs/screenshots/en-01-discover.png)
 
 ## What it does
 - **Official SecretoTools Apps** first: the owner's TV apps. Apps published on Google Play open their Play listing
@@ -23,12 +24,13 @@ from their developers' official releases, checks every file before installing it
 
 | | |
 |---|---|
-| ![Google Play app](docs/screenshots/en-03-play-page.png) | ![App details](docs/screenshots/en-05-app-details.png) |
-| ![Search](docs/screenshots/en-06-search.png) | ![Arabic](docs/screenshots/ar-02-official-row.png) |
+| ![Discover](docs/screenshots/en-discover.png) | ![App details](docs/screenshots/en-app-details.png) |
+| ![Google Play app](docs/screenshots/en-play-page.png) | ![Search](docs/screenshots/en-search.png) |
+| ![Arabic](docs/screenshots/ar-discover.png) | ![Arabic settings](docs/screenshots/ar-settings.png) |
 
 ## Install
-1. Download `secreto-tv-store-<version>.apk` from the GitHub release and check it against `SHA256SUMS`.
-2. Install it on the TV, for example with `adb install secreto-tv-store-<version>.apk`, or copy it with a file
+1. Download `SecretoTVStore-<version>.apk` from the GitHub release and check it against `SHA256SUMS`.
+2. Install it on the TV, for example with `adb install SecretoTVStore-<version>.apk`, or copy it with a file
    manager and open it.
 3. Open Secreto TV Store. The first time you install an app, Android asks you to allow Secreto TV Store to install
    apps; allow it once.

@@ -163,6 +163,7 @@ fun SecretoTvStore() {
     }
     if (Catalog.apps.isEmpty()) {
         Box(Modifier.fillMaxSize().background(C.Wall), contentAlignment = Alignment.Center) {
+            ZelligeWall()
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Image(painterResource(C.mark), null, Modifier.size(34.dp))
@@ -206,6 +207,7 @@ fun SecretoTvStore() {
     }
 
     Box(Modifier.fillMaxSize().background(C.Wall)) {
+        ZelligeWall()
         Box(Modifier.fillMaxSize().padding(top = 70.dp)) {
             val app = page?.let { Catalog.byId(it) }
             val r = room

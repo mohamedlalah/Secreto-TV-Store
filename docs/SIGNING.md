@@ -33,39 +33,25 @@ cd ~/SecretoKeys
 Use the macOS Terminal directly (not a recorded session). Passwords are typed at prompts only — never put them in a
 command line, a file in the repo, or shell history.
 
-## 2. APK release key
+## 2–3. Generate both keys (one script, owner only)
 ```sh
-keytool -genkeypair -keystore ~/SecretoKeys/secreto-tv-store-release.jks -storetype PKCS12 \
-  -alias secreto-tv-store -keyalg RSA -keysize 4096 -validity 36500 \
-  -dname "CN=SecretoTools, O=SecretoTools"
-# prompts for the keystore password (use a long random passphrase from your password manager)
-keytool -list -v -keystore ~/SecretoKeys/secreto-tv-store-release.jks | grep "SHA256:"
+scripts/make-production-keys.sh
 ```
-Record the **SHA-256 certificate fingerprint** (public) — it goes into `docs/RELEASE_KEYS.md`, the store's own catalog
-entry and `scripts/release.sh`.
+It refuses to run inside the repository or to overwrite an existing key, then:
+- creates the **APK key** `~/SecretoKeys/secreto-tv-store-release.jks` (PKCS12, RSA 4096, alias `secreto-tv-store`);
+  `keytool` asks for the new password at a hidden prompt;
+- creates the **catalog key** `~/SecretoKeys/catalog-prod-1.pem` (ECDSA P-256, PKCS#8 encrypted with AES-256);
+  `openssl` asks for the new passphrase at a hidden prompt;
+- writes `~/SecretoKeys/release-signing.properties` with the keystore path and alias only (no passwords);
+- prints the public **APK certificate SHA-256** and the **catalog public key** fingerprint, and writes
+  `catalog/production/trusted-keys.txt` (`prod-1=<hex DER public key>`, public, committed).
 
-`~/SecretoKeys/release-signing.properties` (chmod 600):
-```properties
-storeFile=/Users/<you>/SecretoKeys/secreto-tv-store-release.jks
-storePassword=<from password manager>
-keyAlias=secreto-tv-store
-keyPassword=<same as storePassword for PKCS12>
-```
-
-## 3. Catalog key `prod-1`
-```sh
-openssl ecparam -name prime256v1 -genkey -noout | \
-  openssl pkcs8 -topk8 -v2 aes-256-cbc -out ~/SecretoKeys/catalog-prod-1.pem   # prompts for a passphrase
-chmod 600 ~/SecretoKeys/catalog-prod-1.pem
-openssl ec -in ~/SecretoKeys/catalog-prod-1.pem -pubout -outform DER | xxd -p | tr -d '\n'   # public key (hex)
-```
-Put `prod-1=<hex>` in `catalog/production/trusted-keys.txt` (public, committed). `tools/catalog.py sign` asks for the
-passphrase each time; the decrypted key is never written to disk.
+Use two different passwords and keep both in your password manager.
 
 ## 4. Encrypted backups and recovery
 ```sh
 hdiutil create -size 20m -fs APFS -encryption AES-256 -volname SecretoKeysBackup ~/SecretoKeysBackup.dmg
-# copy secreto-tv-store-release.jks, catalog-prod-1.pem, release-signing.properties into the mounted volume
+# copy secreto-tv-store-release.jks, catalog-prod-1.pem, release-signing.properties, apk-cert-sha256.txt into it
 ```
 - Copy the `.dmg` to **two** offline media kept in different places (e.g. two USB drives). Store the disk-image password
   and the key passphrases in your password manager, plus a sealed paper copy.
@@ -75,14 +61,25 @@ hdiutil create -size 20m -fs APFS -encryption AES-256 -volname SecretoKeysBackup
   catalogs out. Compromise of the APK key: publish a security notice immediately; Android cannot rotate it for
   already-installed copies without a v3 rotation — plan it with a new key and `apksigner rotate` before it is needed.
 
-## 5. Build a signed release (local, never published by the script)
+## 5. Production catalog and signed release (local, never published by the scripts)
 ```sh
-GRADLE_ARGS="-Psecreto.catalogKeys=prod-1=<hex> -Psecreto.catalogUrl=https://<owner>.github.io/Secreto-TV-Store/ \
-  -Psecreto.projectUrl=https://github.com/<owner>/Secreto-TV-Store" \
-  scripts/release.sh ~/SecretoKeys/release-signing.properties <APK cert SHA-256>
+scripts/production-catalog.sh                     # fetch APKs, rebuild, sign (passphrase prompt), verify, lay out site/
+git commit -am "Production catalog" && \
+scripts/release.sh ~/SecretoKeys/release-signing.properties "$(cat ~/SecretoKeys/apk-cert-sha256.txt)"
 ```
-The script refuses a dirty tree, builds `assembleRelease` with dependency verification, checks the certificate and writes
+`release.sh` refuses a dirty tree, asks for the keystore password at a hidden prompt (passed to Gradle only through its
+environment), builds `assembleRelease` with dependency verification, the production catalog key and
+`CATALOG_URL=https://<owner>.github.io/Secreto-TV-Store/`, checks the certificate and writes
 `dist/SecretoTVStore-<version>.apk` with its SHA-256. Uploading it to GitHub Releases is a separate, manual owner step.
+
+## 6. Self-update test (before the public release)
+1. Build 1.0.0 (versionCode 100) with `release.sh` and install it on the test TV (uninstall the debug build first,
+   with the owner's approval: the signatures differ).
+2. Build a test update with `GRADLE_ARGS="-Psecreto.versionCode=101 -Psecreto.versionName=1.0.1-test"`, upload it to
+   a GitHub **pre-release**, add the store's own entry (package `com.secreto.tvstore`, the release certificate) to the
+   production catalog, sign it and publish the site.
+3. In the installed 1.0.0: refresh the catalog, accept the update at Android's confirmation, confirm 1.0.1-test runs
+   with the user's settings kept. Then remove the test entry and pre-release.
 
 ## Rules
 - `.gitignore` blocks `*.jks`, `*.keystore`, `*.p12`, `*.pk8`, `*.pem` (except the TEST-ONLY dev key) and

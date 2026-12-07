@@ -35,9 +35,6 @@
    "repo": "kamgurgul/cpu-info"
   },
   {
-   "repo": "leanbitlab-org/LtvLauncher"
-  },
-  {
    "repo": "libretro/RetroArch",
    "hosts": [
     "https://buildbot.libretro.com/stable/"
@@ -66,9 +63,6 @@
   },
   {
    "repo": "mullvad/mullvadvpn-app"
-  },
-  {
-   "repo": "MuntashirAkon/AppManager"
   },
   {
    "repo": "nova-video-player/aos-AVP"

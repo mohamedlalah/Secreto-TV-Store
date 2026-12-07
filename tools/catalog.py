@@ -485,6 +485,9 @@ def site(catalog, out_dir):
     with open(os.path.join(out_dir, "version.json"), "w") as f:
         json.dump({"generated": c["generated"]}, f)
     open(os.path.join(out_dir, ".nojekyll"), "w").close()
+    art = os.path.join(os.path.dirname(os.path.abspath(catalog)), "art")
+    if os.path.isdir(art):  # catalog artwork we host ourselves (e.g. official apps without public art)
+        shutil.copytree(art, os.path.join(out_dir, "art"), dirs_exist_ok=True)
     print(f"site in {out_dir}")
 
 

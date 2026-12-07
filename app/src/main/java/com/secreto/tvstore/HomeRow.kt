@@ -32,7 +32,7 @@ object HomeRow {
                 val channel = PreviewChannel.Builder()
                     .setDisplayName(str(R.string.app_name))
                     .setAppLinkIntentUri(Links.mine)
-                    .setLogo(androidx.core.content.ContextCompat.getDrawable(ctx, R.drawable.ic_launcher)!!.let { d -> android.graphics.Bitmap.createBitmap(192, 192, android.graphics.Bitmap.Config.ARGB_8888).also { b -> d.setBounds(0, 0, 192, 192); d.draw(android.graphics.Canvas(b)) } })
+                    .setLogo(androidx.core.content.ContextCompat.getDrawable(ctx, R.mipmap.ic_launcher)!!.let { d -> android.graphics.Bitmap.createBitmap(192, 192, android.graphics.Bitmap.Config.ARGB_8888).also { b -> d.setBounds(0, 0, 192, 192); d.draw(android.graphics.Canvas(b)) } })
                     .build()
                 id = helper.publishDefaultChannel(channel)
                 prefs.edit().putLong("id", id).apply()

@@ -31,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
@@ -382,4 +383,32 @@ fun JobNote(app: App, modifier: Modifier = Modifier, helpButton: Boolean = true)
         else -> {}
     }
     if (help) HelpDialog { help = false }
+}
+
+/**
+ * Static Moroccan Zellige-inspired wall behind the screens (branding/Generate.java draws the tile).
+ * One 160 px tile, decoded once and repeated by a GPU shader in its own layer, so scrolling never re-records it.
+ * Tinted per theme at low opacity; cards and text above it stay on their own opaque surfaces.
+ */
+@Composable
+fun BoxScope.ZelligeWall() {
+    val ctx = LocalContext.current
+    val density = androidx.compose.ui.platform.LocalDensity.current.density
+    val pattern = remember(density) {
+        val bmp = android.graphics.BitmapFactory.decodeResource(ctx.resources, R.drawable.zellige_tile)
+        val shader = android.graphics.BitmapShader(bmp, android.graphics.Shader.TileMode.REPEAT, android.graphics.Shader.TileMode.REPEAT)
+        shader.setLocalMatrix(android.graphics.Matrix().apply { setScale(density / 2f, density / 2f) })
+        androidx.compose.ui.graphics.ShaderBrush(shader)
+    }
+    val dark = C.dark
+    val tint = remember(dark) { ColorFilter.tint(Color(if (dark) 0xFF5EEAD4 else 0xFF0F766E)) }
+    val glow = remember(dark) {
+        androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color(0xFF0B2B28).copy(alpha = if (dark) 0.6f else 0f), Color.Transparent))
+    }
+    Box(
+        Modifier.matchParentSize().graphicsLayer().drawBehind {
+            if (dark) drawRect(glow)
+            drawRect(pattern, alpha = if (dark) 0.07f else 0.05f, colorFilter = tint)
+        }
+    )
 }

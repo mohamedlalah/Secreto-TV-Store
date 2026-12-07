@@ -1,32 +1,52 @@
-# Branding assets
+# Branding
 
-The app currently ships vector placeholders that follow the existing design. Final assets replace them at the paths
-below; the design itself does not change.
+Original identity for Secreto TV Store by SecretoTools: a TV with a grid of app tiles, one tile an eight-pointed star,
+over a subtle Moroccan Zellige-inspired lattice (eight-pointed stars joined by straight bands). All geometry is drawn in
+code; no external images or fonts beyond the bundled Geist (OFL 1.1).
 
-| Asset | Path | Size / format | Now |
-|---|---|---|---|
-| Launcher icon (legacy + Play-style) | `app/src/main/res/mipmap-xxxhdpi/ic_launcher.png` (and `-xxhdpi` 144, `-xhdpi` 96, `-hdpi` 72, `-mdpi` 48) | 192×192 PNG at xxxhdpi, sRGB | vector `drawable/ic_launcher.xml` |
-| Adaptive icon foreground | `app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png` (or a vector in `drawable/`) | 108×108 dp = 432×432 px PNG, transparent, artwork inside the central 72 dp (288 px) safe zone | in `ic_launcher.xml` |
-| Adaptive icon background | `app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png` or a colour | 432×432 px PNG, opaque, or a single colour | `#0B2B28` |
-| Adaptive icon XML | `app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml` | `<adaptive-icon>` with the two layers (+ `<monochrome>` optional) | not present |
-| TV banner | `app/src/main/res/drawable-xhdpi/banner.png` | 320×180 px PNG (xhdpi), opaque, app name legible at 1 m | vector `drawable/banner.xml` (320×180 dp) |
-| Store/release icon | `docs/brand/icon-512.png` | 512×512 PNG, 32-bit | not present |
-| In-app mark | `app/src/main/res/drawable/mark.xml`, `mark_dark.xml` | vector, 1:1 | present |
-| GitHub social preview | `docs/brand/social-preview.png` (uploaded in repo Settings → Social preview) | 1280×640 PNG/JPG, < 1 MB, key content inside the central 1200×600 | not present |
-| README hero (optional) | `docs/brand/readme-hero.png` | 1920×1080 or 1600×900 PNG | screenshots used |
+## Source and regeneration
+- Master generator: `branding/Generate.java` (JDK only, no extra libraries)
+- Editable vector masters: `branding/svg/*.svg` (written by the generator)
 
-When the PNG launcher icons are added, point `android:icon` in `AndroidManifest.xml` to `@mipmap/ic_launcher`, and
-`android:banner` stays `@drawable/banner` (the PNG in `drawable-xhdpi` takes priority only if the XML is removed).
+```sh
+java branding/Generate.java      # from the repository root; rewrites every asset below
+```
+
+## Assets
+| Asset | Path | Size / format |
+|---|---|---|
+| App icon (release, legacy) | `branding/png/icon-512.png` | 512×512 PNG |
+| Adaptive foreground | `branding/png/adaptive-foreground-432.png` | 432×432 PNG, transparent, symbol inside the 66 dp safe zone |
+| Adaptive background | `branding/png/adaptive-background-432.png` | 432×432 PNG, opaque |
+| Launcher icons | `app/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png`, `ic_launcher_round.png` | 48/72/96/144/192 px |
+| Adaptive layers | `app/src/main/res/mipmap-*/ic_launcher_foreground.png`, `ic_launcher_background.png` | 108/162/216/324/432 px |
+| Adaptive icon | `app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml`, `ic_launcher_round.xml` | API 26+ |
+| Android TV banner | `app/src/main/res/drawable-xhdpi/banner.png` (+ `drawable-xxxhdpi/banner.png` 640×360) | 320×180 PNG, 16:9 |
+| Banner master | `branding/png/tv-banner-320x180.png` | 320×180 PNG |
+| In-app mark | `app/src/main/res/drawable/mark.xml`, `mark_dark.xml` | VectorDrawable |
+| In-app Zellige wall | `app/src/main/res/drawable-nodpi/zellige_tile.png` | 160×160 PNG tile, white on transparent, tinted in code |
+| GitHub social preview | `branding/png/social-preview-1280x640.png` | 1280×640 PNG (upload in repo Settings → Social preview) |
+| Review sheet | `branding/preview-sheet.png` | all assets together |
+
+The manifest uses `@mipmap/ic_launcher`, `@mipmap/ic_launcher_round` and `@drawable/banner`.
+
+## In-app background
+`ZelligeWall()` (Ui.kt) draws the tile once through a repeating bitmap shader in its own graphics layer, behind all
+screens. Dark theme: mint `#5EEAD4` lines at 7% over a soft `#0B2B28` top glow; light theme: teal `#0F766E` lines at
+5%. Cards, text and focus rings sit on their own opaque surfaces above it. No animation, blur or per-frame allocation.
+The user's accent colour and light/dark choice are unchanged.
 
 ## Colours
-| Use | Light | Dark |
-|---|---|---|
-| Brand teal (mark) | `#0F766E` | `#5EEAD4` |
-| Brand deep (icon background) | `#0B2B28` | `#0B2B28` |
-| Default accent, Sage | `#3F6F55` | `#7DB592` |
-| Wall (background) | `#FAFAF8` | `#121211` |
-| Ink (text) | `#1D1D1F` | `#F2F2EE` |
+| Role | Value |
+|---|---|
+| Dark emerald (backgrounds) | `#0B2B28` |
+| Primary teal | `#0F766E` |
+| Mint accent | `#5EEAD4` |
+| Sage (default UI accent) | `#3F6F55` / dark `#7DB592` |
+| Off-white text | `#F5F5F0` |
 
-Other accents (user choice): Red `#C23B2E`/`#E8735F`, Ochre `#9A6412`/`#E0A84A`, Plum `#5B4B8A`/`#A597E0`.
+Other user accents: Red `#C23B2E`/`#E8735F`, Ochre `#9A6412`/`#E0A84A`, Plum `#5B4B8A`/`#A597E0`.
 
-Font: Geist (OFL 1.1), already bundled.
+## Catalog artwork hosted here
+`catalog/production/art/remouse-multilingual.png`: the Remouse Multilingual icon, rendered from the app's own vector
+(`ic_launcher.xml` in mohamedlalah/remouse) on a dark tile, because the release has no published artwork.

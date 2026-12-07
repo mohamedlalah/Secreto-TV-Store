@@ -2,6 +2,10 @@
  "_comment": "Reviewed allowlist. tools/catalog.py refuses any entry whose repository, APK URL or Google Play package is not listed here. Add to it only by reviewed change.",
  "repos": [
   {
+   "repo": "mohamedlalah/Secreto-TV-Store",
+   "package": "com.secreto.tvstore"
+  },
+  {
    "repo": "avdept/JellyBoxPlayer"
   },
   {
@@ -35,9 +39,6 @@
    "repo": "kamgurgul/cpu-info"
   },
   {
-   "repo": "leanbitlab-org/LtvLauncher"
-  },
-  {
    "repo": "libretro/RetroArch",
    "hosts": [
     "https://buildbot.libretro.com/stable/"
@@ -66,9 +67,6 @@
   },
   {
    "repo": "mullvad/mullvadvpn-app"
-  },
-  {
-   "repo": "MuntashirAkon/AppManager"
   },
   {
    "repo": "nova-video-player/aos-AVP"

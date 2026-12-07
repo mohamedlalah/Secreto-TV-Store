@@ -1,7 +1,7 @@
 {
  "format": "secreto-tv-store-catalog/1",
- "generated": "2026-12-07T18:54:48Z",
- "expires": "2027-03-07T18:54:48Z",
+ "generated": "2026-12-07T19:12:35Z",
+ "expires": "2027-03-07T19:12:35Z",
  "apps": [
   {
    "id": "secreto-tv-launcher",
@@ -211,7 +211,9 @@
    "licence": "MIT",
    "version": "v3.0",
    "date": "2026-09-21",
-   "art": {},
+   "art": {
+    "icon": "https://mohamedlalah.github.io/Secreto-TV-Store/art/remouse-multilingual.png"
+   },
    "package": "com.remouse.tv",
    "versionCode": 30,
    "certSha256": "8e69cb50dce063c2ded7ed4007d82d7092ed14d84cb1fa91027fdc08aefc5b38",
@@ -691,49 +693,6 @@
    ]
   },
   {
-   "id": "app-manager",
-   "repo": "MuntashirAkon/AppManager",
-   "distribution": "GITHUB_APK",
-   "name": "App Manager",
-   "room": "Tools",
-   "collection": "opensource",
-   "note": "Inspect, back up and uninstall apps on your TV.",
-   "desc": "Advanced app manager: view app details, permissions and components, export APKs, clear data and uninstall apps. Extra features work through ADB or root.",
-   "ar": {
-    "note": "افحص التطبيقات وانسخها احتياطيًا وأزل تثبيتها على تلفازك.",
-    "desc": "مدير تطبيقات متقدم: يعرض تفاصيل التطبيقات وأذوناتها ومكوناتها، ويصدّر ملفات APK، ويمسح البيانات ويزيل التطبيقات. تعمل الميزات الإضافية عبر ADB أو صلاحيات الجذر."
-   },
-   "maker": "Muntashir Al-Islam",
-   "licence": "GPL-3.0",
-   "version": "v4.1.1",
-   "date": "2026-09-04",
-   "art": {
-    "icon": "https://raw.githubusercontent.com/MuntashirAkon/AppManager/master/fastlane/metadata/android/en-US/images/icon.png",
-    "banner": "https://raw.githubusercontent.com/MuntashirAkon/AppManager/master/app/src/main/res/mipmap-xhdpi/ic_banner.png"
-   },
-   "package": "io.github.muntashirakon.AppManager",
-   "versionCode": 451,
-   "certSha256": "320c0c0fe8cef873f2b554cb88c837f1512589dcced50c5b25c43c04596760ab",
-   "versionName": "4.1.1",
-   "minSdk": 21,
-   "apks": [
-    {
-     "name": "AppManager_v4.1.1.apk",
-     "abi": "universal",
-     "url": "https://github.com/MuntashirAkon/AppManager/releases/download/v4.1.1/AppManager_v4.1.1.apk",
-     "size": 28270163,
-     "sha256": "2540d6d9352acd8b04d6210140630a380abb1bc46ad4745c89ad97603dee3c40"
-    }
-   ],
-   "stars": 0,
-   "releases": [
-    {
-     "tag": "v4.1.1",
-     "date": "2026-09-04"
-    }
-   ]
-  },
-  {
    "id": "artemis",
    "repo": "ClassicOldSong/moonlight-android",
    "distribution": "GITHUB_APK",
@@ -872,10 +831,10 @@
    "name": "Home Assistant",
    "room": "Smart home",
    "collection": "opensource",
-   "note": "Control your Home Assistant smart home from the TV.",
+   "note": "Control your smart home from the TV; needs your own Home Assistant server.",
    "desc": "Official Home Assistant companion app. Shows your dashboards and lets you control lights, media and other devices on your Home Assistant server.",
    "ar": {
-    "note": "تحكم في منزلك الذكي عبر Home Assistant من التلفاز.",
+    "note": "تحكم في منزلك الذكي من التلفاز؛ يتطلب خادم Home Assistant خاصًا بك.",
     "desc": "تطبيق Home Assistant المرافق الرسمي. يعرض لوحات التحكم ويتيح لك التحكم في الإضاءة والوسائط والأجهزة الأخرى المرتبطة بخادم Home Assistant."
    },
    "maker": "Home Assistant (Open Home Foundation)",
@@ -1165,55 +1124,6 @@
     {
      "tag": "1.17.0",
      "date": "2026-04-21"
-    }
-   ]
-  },
-  {
-   "id": "ltvlauncher",
-   "repo": "leanbitlab-org/LtvLauncher",
-   "distribution": "GITHUB_APK",
-   "name": "LTvLauncher",
-   "room": "Launchers",
-   "collection": "opensource",
-   "note": "An ad-free TV home screen with themes and Continue Watching.",
-   "desc": "Open-source Android TV launcher based on FLauncher, with themes, a Continue Watching row, input switching and a clock screensaver. It has no internet permission.",
-   "ar": {
-    "note": "شاشة رئيسية للتلفاز بلا إعلانات مع سمات وقسم متابعة المشاهدة.",
-    "desc": "واجهة رئيسية مفتوحة المصدر لأجهزة Android TV مبنية على FLauncher، مع سمات وصف لمتابعة المشاهدة وتبديل مصادر الإدخال وشاشة توقف بساعة. لا يملك إذن الوصول إلى الإنترنت."
-   },
-   "maker": "LeanBitLab",
-   "licence": "GPL-3.0-only",
-   "version": "v2026.12.06",
-   "date": "2026-12-05",
-   "art": {
-    "icon": "https://raw.githubusercontent.com/leanbitlab-org/LtvLauncher/master/fastlane/metadata/android/en-US/images/icon.png"
-   },
-   "package": "com.leanbitlab.ltvL",
-   "versionCode": 8119,
-   "certSha256": "df819e5940a514f3d2d5d19d852c18e4cbe2d1d636cb92011b8c101dac72aa9a",
-   "versionName": "2026.12.06",
-   "minSdk": 21,
-   "apks": [
-    {
-     "name": "LTvLauncher-armeabi-v7a-release.apk",
-     "abi": "armeabi-v7a",
-     "url": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.06/LTvLauncher-armeabi-v7a-release.apk",
-     "size": 10020964,
-     "sha256": "d3ead8b6b3bfc1171381f4fbb6648f6caaf9437ffb25a4458786f99850a2fc78"
-    },
-    {
-     "name": "LTvLauncher-arm64-v8a-release.apk",
-     "abi": "arm64-v8a",
-     "url": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.06/LTvLauncher-arm64-v8a-release.apk",
-     "size": 10372829,
-     "sha256": "6502692cc2bd475454ce903a5aa25e5294d943c233e711f8b207385755342894"
-    }
-   ],
-   "stars": 0,
-   "releases": [
-    {
-     "tag": "v2026.12.06",
-     "date": "2026-12-05"
     }
    ]
   },
@@ -1622,10 +1532,10 @@
    "name": "Tailscale",
    "room": "VPN & network",
    "collection": "opensource",
-   "note": "Reach your devices securely from anywhere with Tailscale.",
+   "note": "Reach your devices securely from anywhere; needs a Tailscale account.",
    "desc": "Official Tailscale client. Joins the TV to your private Tailscale network (WireGuard-based) so you can reach home servers and devices.",
    "ar": {
-    "note": "صِل إلى أجهزتك بأمان من أي مكان باستخدام Tailscale.",
+    "note": "صِل إلى أجهزتك بأمان من أي مكان؛ يتطلب حساب Tailscale.",
     "desc": "تطبيق Tailscale الرسمي. يضم التلفاز إلى شبكة Tailscale الخاصة بك (المبنية على WireGuard) لتتمكن من الوصول إلى خوادمك وأجهزتك المنزلية."
    },
    "maker": "Tailscale Inc.",

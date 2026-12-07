@@ -20,7 +20,15 @@ apksigner=$(ls "$sdk"/build-tools/*/apksigner | sort -V | tail -1)
 
 [ -z "$(git status --porcelain)" ] || { echo "working tree has changes" >&2; exit 1; }
 
-./gradlew --no-daemon -q -Psecreto.signing="$props" ${GRADLE_ARGS:-} assembleRelease
+keys=$(cat catalog/production/trusted-keys.txt)
+owner=${SECRETO_OWNER:-mohamedlalah}
+defaults="-Psecreto.catalogKeys=$keys -Psecreto.catalogUrl=https://$owner.github.io/Secreto-TV-Store/ -Psecreto.projectUrl=https://github.com/$owner/Secreto-TV-Store"
+
+# The keystore password is read at a hidden prompt and handed to Gradle only through its environment.
+printf 'Keystore password: ' >&2; stty -echo; read -r SECRETO_STORE_PASSWORD; stty echo; echo >&2
+export SECRETO_STORE_PASSWORD
+./gradlew --no-daemon -q -Psecreto.signing="$props" $defaults ${GRADLE_ARGS:-} assembleRelease
+unset SECRETO_STORE_PASSWORD
 apk=app/build/outputs/apk/release/app-release.apk
 
 "$apksigner" verify --print-certs "$apk" | grep -qi "SHA-256 digest: $cert" || { echo "APK is not signed with the expected release key" >&2; exit 1; }

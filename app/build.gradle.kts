@@ -10,16 +10,21 @@ plugins {
 // Production signing (S-02). Release builds NEVER fall back to the debug key.
 // Provide a properties file OUTSIDE the repository:
 //   ./gradlew assembleRelease -Psecreto.signing=/secure/path/release-signing.properties
-// with storeFile, storePassword, keyAlias, keyPassword. See docs/SIGNING.md.
+// with storeFile and keyAlias. Passwords come from SECRETO_STORE_PASSWORD / SECRETO_KEY_PASSWORD, which
+// scripts/release.sh reads at a hidden prompt (they may also be in the file, but that is discouraged).
+// See docs/SIGNING.md.
 // ---------------------------------------------------------------------------
 val signingFile: File? = (findProperty("secreto.signing") as String?)?.let { file(it) }
 val signingProps: Properties? = signingFile?.takeIf { it.isFile }?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
-val signingKeys = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+val signingKeys = listOf("storeFile", "keyAlias")
+fun signingSecret(name: String, env: String): String? =
+    signingProps?.getProperty(name)?.takeIf { it.isNotBlank() } ?: System.getenv(env)?.takeIf { it.isNotBlank() }
 
 fun releaseSigningProblem(): String? {
     if (signingFile == null) return "no -Psecreto.signing=<path to release-signing.properties> was given"
     val p = signingProps ?: return "signing properties file not found: $signingFile"
     signingKeys.firstOrNull { p.getProperty(it).isNullOrBlank() }?.let { return "signing property '$it' is missing or empty" }
+    if (signingSecret("storePassword", "SECRETO_STORE_PASSWORD") == null) return "no keystore password (run scripts/release.sh, which asks for it)"
     val store = File(p.getProperty("storeFile")).let { if (it.isAbsolute) it else File(signingFile.parentFile, it.path) }
     if (!store.isFile) return "keystore not found: $store"
     if (store.canonicalPath.startsWith(rootDir.canonicalPath + File.separator)) return "keystore must be stored outside the repository: $store"
@@ -60,8 +65,9 @@ android {
         applicationId = "com.secreto.tvstore"
         minSdk = 23
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0-alpha"
+        // -Psecreto.versionCode / versionName exist only for the self-update test build (docs/SIGNING.md §6).
+        versionCode = (findProperty("secreto.versionCode") as String?)?.toInt() ?: 100
+        versionName = (findProperty("secreto.versionName") as String?) ?: "1.0.0"
         buildConfigField("String", "PROJECT_URL", "\"$projectUrl\"")
     }
 
@@ -70,9 +76,9 @@ android {
             create("release") {
                 val p = signingProps!!
                 storeFile = File(p.getProperty("storeFile")).let { if (it.isAbsolute) it else File(signingFile!!.parentFile, it.path) }
-                storePassword = p.getProperty("storePassword")
+                storePassword = signingSecret("storePassword", "SECRETO_STORE_PASSWORD")
                 keyAlias = p.getProperty("keyAlias")
-                keyPassword = p.getProperty("keyPassword")
+                keyPassword = signingSecret("keyPassword", "SECRETO_KEY_PASSWORD") ?: storePassword
             }
         }
     }
