@@ -29,6 +29,14 @@ Pending production keys, the production signed catalog, production device tests 
 - **Splash:** dark emerald from the first frame (no white flash), Android 12+ system splash, then one centred icon,
   name and localized tagline. No artificial delay.
 
+- **Smoother remote-control navigation** on Chromecast with Google TV: the Zellige wall is rendered once into a
+  cached layer and focus moves no longer redraw or recompose the whole screen (janky frames 43% → 9%, GPU time per
+  frame ~26 → ~13 ms in the optimized build; same look).
+- **Self-update:** checked in the background at start (at most every 12 hours) and on demand in Settings → *Check for
+  updates now*. The dialog shows the current and new version, download size and release notes; *Later* is
+  remembered per version. Updates are verified like every app (SHA-256, size, package, versionCode, signing
+  certificate) and installed through Android's own confirmation; settings are kept.
+
 ### Security
 - The catalog rejects IPTV and stream-aggregator apps (app and `tools/catalog.py`). Media players and game streaming
   (Kodi, VLC, Jellyfin, Moonlight) are unaffected.
@@ -39,3 +47,10 @@ Pending production keys, the production signed catalog, production device tests 
 ### Removed
 - "Coming soon" card and the separate TV row.
 - The "Hide IPTV and stream apps" setting; such apps are no longer accepted in the catalog at all.
+
+### Known limitations
+- Tested on Chromecast with Google TV (Android 14, 32-bit `armeabi-v7a`). 64-bit Android TV devices
+  (`arm64-v8a`) were not tested on hardware. The APK ships the AndroidX graphics native library for all four ABIs
+  (arm64-v8a, armeabi-v7a, x86, x86_64) and picks per-ABI APKs from the catalog for the device.
+- Until Android compiles the app in the background (usually within a day of installing), the first sessions can be
+  less smooth.
