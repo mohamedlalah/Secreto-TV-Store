@@ -20,6 +20,7 @@ class MainActivity : ComponentActivity() {
         Images.init(this)
         Prefs.systemDark = isNight(resources.configuration)
         Links.pending = intent?.data
+        Splash.preview = BuildConfig.DEBUG && intent?.getBooleanExtra("preview_splash", false) == true
         setContent {
             CompositionLocalProvider(LocalLayoutDirection provides if (L.rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) { SecretoTvStore() }
         }

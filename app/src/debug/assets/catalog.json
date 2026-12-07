@@ -1,7 +1,7 @@
 {
  "format": "secreto-tv-store-catalog/1",
- "generated": "2026-12-07T19:12:35Z",
- "expires": "2027-03-07T19:12:35Z",
+ "generated": "2026-12-07T19:40:02Z",
+ "expires": "2027-03-07T19:40:02Z",
  "apps": [
   {
    "id": "secreto-tv-launcher",
@@ -15,6 +15,10 @@
    "ar": {
     "note": "شاشة رئيسية خفيفة وقابلة للتخصيص لأجهزة Android TV وGoogle TV.",
     "desc": "واجهة تشغيل خفيفة لأجهزة Android TV وGoogle TV مع اختصارات التطبيقات والمفضلة والبحث وإخفاء التطبيقات ودعم عدة لغات."
+   },
+   "fr": {
+    "note": "Un écran d’accueil léger et personnalisable pour Android TV et Google TV.",
+    "desc": "Lanceur léger pour Android TV et Google TV : raccourcis d’applis, favoris, recherche, applis masquées et prise en charge de plusieurs langues."
    },
    "maker": "SecretoTools",
    "version": "v1.3.3",
@@ -58,6 +62,10 @@
     "note": "أدوات معلومات الجهاز والتخزين والشبكة والترميزات لتلفازك.",
     "desc": "مجموعة أدوات لأجهزة Android TV وGoogle TV: معلومات الجهاز والعتاد، والتطبيقات المثبتة، والتخزين، وتشخيص الشبكة، وترميزات الوسائط، وفحص توافق البث."
    },
+   "fr": {
+    "note": "Outils d’informations sur l’appareil, le stockage, le réseau et les codecs.",
+    "desc": "Boîte à outils pour Android TV et Google TV : informations sur l’appareil et le matériel, applis installées, stockage, diagnostic réseau, codecs multimédias et tests de compatibilité de streaming."
+   },
    "maker": "SecretoTools",
    "art": {
     "icon": "https://secretotools.com/assets/img/app-icon.png",
@@ -83,6 +91,10 @@
    "ar": {
     "note": "وصول سريع إلى الواي فاي والتطبيقات والتخزين وإعدادات التلفاز الأخرى.",
     "desc": "يفتح 15 إعدادًا مفيدًا في Android TV وGoogle TV مباشرة: متجر Play والإعدادات والواي فاي والبلوتوث والتطبيقات والتطبيقات غير المعروفة والتخزين والعرض والصوت وتسهيل الاستخدام وخيارات المطوّر وغيرها."
+   },
+   "fr": {
+    "note": "Accès rapide au Wi-Fi, aux applis, au stockage et aux autres réglages.",
+    "desc": "Ouvre directement 15 réglages système utiles d’Android TV et Google TV : Play Store, Paramètres, Wi-Fi, Bluetooth, applis, sources inconnues, stockage, affichage, son, accessibilité, options pour les développeurs et plus encore."
    },
    "maker": "SecretoTools",
    "art": {
@@ -110,6 +122,10 @@
     "note": "أرسل الملفات إلى تلفازك من أي متصفح على شبكتك المحلية.",
     "desc": "استقبل الملفات على Android TV وGoogle TV من متصفح الهاتف أو الجهاز اللوحي أو الحاسوب عبر شبكتك المحلية، مع رمز QR واقتران الجلسة ونقل عدة ملفات. لا حاجة لتطبيق مرافق."
    },
+   "fr": {
+    "note": "Envoyez des fichiers au téléviseur depuis n’importe quel navigateur du réseau local.",
+    "desc": "Recevez des fichiers sur Android TV et Google TV depuis le navigateur d’un téléphone, d’une tablette ou d’un ordinateur sur votre réseau local, avec code QR, appairage de session et envoi de plusieurs fichiers. Aucune appli compagnon nécessaire."
+   },
    "maker": "SecretoTools",
    "art": {
     "icon": "https://secretotools.com/assets/img/secreto-hub-icon.webp",
@@ -134,6 +150,10 @@
    "ar": {
     "note": "اعرض التطبيقات العاملة وأوقف غير الضروري منها بأمان.",
     "desc": "مدير تطبيقات لأجهزة Android TV وGoogle TV يعمل عبر ADB: يفحص التطبيقات العاملة ويوقف المؤهَّل منها بأمان. لا يتطلب صلاحيات الروت."
+   },
+   "fr": {
+    "note": "Repérez les applis en cours d’exécution et arrêtez celles dont vous n’avez pas besoin.",
+    "desc": "Gestionnaire d’applis pour Android TV et Google TV basé sur ADB : analyse les applis en cours d’exécution et force l’arrêt de celles qui peuvent l’être sans risque. Aucun accès root requis."
    },
    "maker": "SecretoTools",
    "version": "v1.0.0",
@@ -176,6 +196,10 @@
     "note": "اختبر شاشة تلفازك: البكسلات الميتة والألوان والتدرجات وحواف الصورة.",
     "desc": "اختبارات الشاشة وتشخيص العرض لأجهزة Android TV وGoogle TV، مع أنماط مرئية سهلة الاستخدام بجهاز التحكم ومعلومات عن الشاشة."
    },
+   "fr": {
+    "note": "Testez l’écran : pixels morts, couleurs, dégradés et surbalayage.",
+    "desc": "Tests d’écran et diagnostics d’affichage pour Android TV et Google TV, avec des mires faciles à utiliser à la télécommande et des informations sur l’affichage."
+   },
    "maker": "SecretoTools",
    "art": {
     "banner": "https://raw.githubusercontent.com/mohamedlalah/SecretoTVScreenTest/main/app/src/main/res/drawable-xhdpi/tv_banner.png",
@@ -206,6 +230,10 @@
    "ar": {
     "note": "مؤشر فأرة تحرّكه بأزرار الأسهم في جهاز التحكم.",
     "desc": "إصدار SecretoTools من Remouse: مؤشر فأرة على الشاشة يُتحكم به بأزرار الاتجاهات في جهاز التحكم، مترجم إلى العربية والفرنسية والإنجليزية وغيرها."
+   },
+   "fr": {
+    "note": "Un curseur de souris que vous déplacez avec les flèches de la télécommande.",
+    "desc": "Édition SecretoTools de Remouse : un curseur de souris à l’écran piloté avec la croix directionnelle de la télécommande, traduit en arabe, français, anglais et d’autres langues."
    },
    "maker": "SecretoTools",
    "licence": "MIT",
@@ -249,6 +277,10 @@
     "note": "شاشة توقف تعرض مقاطع جوية هادئة على تلفازك.",
     "desc": "شاشة توقف لأجهزة Android TV وGoogle TV تعرض مقاطع جوية وطبيعية، ويمكنها أيضًا عرض مقاطعك وصورك من التخزين المحلي أو الشبكي."
    },
+   "fr": {
+    "note": "Un économiseur d’écran de lentes vidéos aériennes.",
+    "desc": "Économiseur d’écran pour Android TV et Google TV qui diffuse des vidéos aériennes et de nature, et peut aussi afficher vos propres vidéos et photos depuis un stockage local ou réseau."
+   },
    "maker": "Neil Turner",
    "licence": "GPL-3.0-only",
    "version": "1.9.0",
@@ -291,6 +323,10 @@
    "ar": {
     "note": "شاشة رئيسية بسيطة وخالية من الإعلانات لتلفازك.",
     "desc": "واجهة رئيسية مفتوحة المصدر لأجهزة Android TV مع فئات تطبيقات قابلة للتخصيص وخلفيات وساعة. هذا هو الفرع المُحدَّث من FLauncher الأصلي."
+   },
+   "fr": {
+    "note": "Un écran d’accueil simple et sans publicité.",
+    "desc": "Lanceur Android TV open source avec catégories d’applis personnalisables, fonds d’écran et horloge. Il s’agit de la version dérivée maintenue du FLauncher d’origine."
    },
    "maker": "Oscar Rojas (osrosal), fork of FLauncher by Étienne Fesser",
    "licence": "GPL-3.0-only",
@@ -342,6 +378,10 @@
     "note": "شاهد مكتبة خادم Jellyfin الخاص بك على التلفاز.",
     "desc": "العميل الرسمي لخادم الوسائط Jellyfin على Android TV. تصفّح وشغّل الأفلام والمسلسلات والموسيقى من خادمك الخاص."
    },
+   "fr": {
+    "note": "Regardez la bibliothèque de votre propre serveur Jellyfin sur le téléviseur.",
+    "desc": "Client Android TV officiel du serveur multimédia Jellyfin. Parcourez et lisez les films, séries et musiques de votre propre serveur."
+   },
    "maker": "Jellyfin project",
    "licence": "GPL-2.0-only",
    "version": "v0.20.2",
@@ -385,6 +425,10 @@
    "ar": {
     "note": "مركز وسائط متكامل لملفاتك المحلية وعلى الشبكة.",
     "desc": "مركز وسائط مفتوح المصدر لتشغيل وتنظيم مقاطع الفيديو والموسيقى والصور الخاصة بك من المصادر المحلية والشبكية، بواجهة مصمّمة للشاشة الكبيرة."
+   },
+   "fr": {
+    "note": "Un centre multimédia complet pour vos médias locaux et réseau.",
+    "desc": "Centre multimédia open source pour lire et organiser vos propres vidéos, musiques et photos depuis des sources locales et réseau, avec une interface pensée pour le téléviseur."
    },
    "maker": "Team Kodi (XBMC Foundation)",
    "licence": "GPL-2.0-or-later",
@@ -436,6 +480,10 @@
     "note": "تصفح الملفات على التلفاز ووحدات USB ومجلدات الشبكة.",
     "desc": "مدير ملفات مفتوح المصدر يتيح نسخ الملفات ونقلها وفتحها على التخزين الداخلي ووحدات USB. ويتصل أيضًا بمجلدات الشبكة عبر SMB وSFTP وFTP وWebDAV."
    },
+   "fr": {
+    "note": "Parcourez les fichiers du téléviseur, des clés USB et des partages réseau.",
+    "desc": "Gestionnaire de fichiers open source pour copier, déplacer et ouvrir des fichiers sur le stockage interne et USB. Il se connecte aussi aux partages réseau en SMB, SFTP, FTP et WebDAV."
+   },
    "maker": "Hai Zhang",
    "licence": "GPL-3.0-only",
    "version": "v1.7.5",
@@ -480,6 +528,10 @@
     "note": "بثّ ألعاب الحاسوب إلى تلفازك والعب بيد التحكم.",
     "desc": "عميل مفتوح المصدر لـ NVIDIA GameStream وSunshine. يبثّ الألعاب من حاسوبك الخاص إلى التلفاز عبر الشبكة المحلية."
    },
+   "fr": {
+    "note": "Diffusez les jeux de votre PC sur le téléviseur et jouez à la manette.",
+    "desc": "Client open source pour NVIDIA GameStream et Sunshine. Diffuse les jeux de votre propre PC vers le téléviseur sur le réseau local."
+   },
    "maker": "Moonlight Game Streaming Project",
    "licence": "GPL-3.0-only",
    "version": "v12.2",
@@ -523,6 +575,10 @@
    "ar": {
     "note": "شغّل الفيديو من USB أو مشاركات الشبكة أو التلفاز نفسه.",
     "desc": "مشغّل فيديو مفتوح المصدر بواجهة مخصّصة للتلفاز. يفهرس المصادر المحلية وUSB وSMB وUPnP وFTP ويجلب معلومات الأفلام والمسلسلات."
+   },
+   "fr": {
+    "note": "Lisez des vidéos depuis une clé USB, vos partages réseau ou le téléviseur.",
+    "desc": "Lecteur vidéo open source avec interface pour téléviseur. Indexe les sources locales, USB, SMB, UPnP et FTP et récupère les informations des films et séries."
    },
    "maker": "Nova Video Player team (Courville)",
    "licence": "Apache-2.0",
@@ -575,6 +631,10 @@
     "note": "متصفح ويب مصمم للتحكم بجهاز التحكم عن بعد.",
     "desc": "متصفح ويب لأجهزة Android TV يُتحكم به بأزرار الاتجاهات. يستخدم هذا الإصدار محرك WebView الخاص بالنظام."
    },
+   "fr": {
+    "note": "Un navigateur web conçu pour la télécommande.",
+    "desc": "Navigateur web pour Android TV, piloté avec la croix directionnelle. Cette version utilise le moteur WebView du système."
+   },
    "maker": "Fedir Tsapana (truefedex)",
    "licence": "LicenseRef-TV-Bro",
    "version": "v3.1.1",
@@ -619,6 +679,10 @@
     "note": "يشغّل تقريبًا أي ملف فيديو أو صوت وبثًّا عبر الشبكة.",
     "desc": "مشغّل الوسائط مفتوح المصدر من VideoLAN بواجهة لـ Android TV، يدعم معظم الصيغ ومشاركات الشبكة والبث."
    },
+   "fr": {
+    "note": "Lit presque tous les fichiers vidéo et audio, ainsi que les flux réseau.",
+    "desc": "Le lecteur multimédia open source de VideoLAN, avec une interface Android TV, compatible avec la plupart des formats, des partages réseau et des flux."
+   },
    "maker": "VideoLAN",
    "licence": "GPL-2.0-or-later",
    "version": "3.7.1",
@@ -662,6 +726,10 @@
     "note": "اتصل بخادم WireGuard VPN الخاص بك.",
     "desc": "تطبيق WireGuard الرسمي لشبكات VPN. يمكنك استيراد الأنفاق من ملف إعدادات أو إنشاؤها يدويًا، ويتضمن واجهة مخصصة للتلفاز."
    },
+   "fr": {
+    "note": "Connectez-vous à votre propre serveur VPN WireGuard.",
+    "desc": "Client VPN WireGuard officiel. Importez des tunnels depuis un fichier de configuration ou créez-les à la main ; inclut une interface pour téléviseur."
+   },
    "maker": "WireGuard (Jason A. Donenfeld)",
    "licence": "Apache-2.0",
    "version": "1.0.20260315",
@@ -704,6 +772,10 @@
    "ar": {
     "note": "بثّ ألعاب مبني على Moonlight مع ميزات إضافية.",
     "desc": "نسخة متفرّعة من Moonlight لبثّ الألعاب من حاسوب يشغّل Apollo أو Sunshine، مع ميزات إضافية مثل الشاشة الافتراضية ومزامنة الحافظة."
+   },
+   "fr": {
+    "note": "Streaming de jeux basé sur Moonlight, avec des fonctions supplémentaires.",
+    "desc": "Version dérivée de Moonlight pour diffuser des jeux depuis un PC équipé d’Apollo ou Sunshine, avec des fonctions comme l’écran virtuel et la synchronisation du presse-papiers."
    },
    "maker": "ClassicOldSong (Yukino Song)",
    "licence": "GPL-3.0-only",
@@ -749,6 +821,10 @@
     "note": "اعرض معلومات المعالج والذاكرة والتخزين وإصدار أندرويد في تلفازك.",
     "desc": "يعرض معلومات العتاد والنظام: المعالج ومعالج الرسوميات والذاكرة والتخزين والشاشة والمستشعرات وإصدار أندرويد والتطبيقات المثبتة."
    },
+   "fr": {
+    "note": "Processeur, mémoire, stockage et version d’Android de votre téléviseur.",
+    "desc": "Affiche les informations matérielles et système : processeur, GPU, RAM, stockage, écran, capteurs, version d’Android et applis installées."
+   },
    "maker": "Kamil Gurgul",
    "licence": "Apache-2.0",
    "version": "android-6.7.0",
@@ -792,6 +868,10 @@
    "ar": {
     "note": "شاشة توقف بساعة كبيرة مع التاريخ ومواعيد التقويم.",
     "desc": "ساعة تناظرية أو رقمية بملء الشاشة يمكن استخدامها كشاشة توقف للتلفاز. ويمكنها أيضًا عرض التاريخ ومستوى البطارية ومواعيد التقويم القادمة."
+   },
+   "fr": {
+    "note": "Une grande horloge en économiseur d’écran, avec date et agenda.",
+    "desc": "Horloge analogique ou numérique en plein écran, utilisable comme économiseur d’écran. Elle peut aussi afficher la date, le niveau de batterie et les prochains événements de l’agenda."
    },
    "maker": "Georg Sieber (schorschii)",
    "licence": "GPL-3.0-only",
@@ -837,6 +917,10 @@
     "note": "تحكم في منزلك الذكي من التلفاز؛ يتطلب خادم Home Assistant خاصًا بك.",
     "desc": "تطبيق Home Assistant المرافق الرسمي. يعرض لوحات التحكم ويتيح لك التحكم في الإضاءة والوسائط والأجهزة الأخرى المرتبطة بخادم Home Assistant."
    },
+   "fr": {
+    "note": "Pilotez votre maison connectée depuis le téléviseur ; nécessite votre propre serveur Home Assistant.",
+    "desc": "Appli compagnon officielle de Home Assistant. Affiche vos tableaux de bord et permet de contrôler lumières, médias et autres appareils de votre serveur Home Assistant."
+   },
    "maker": "Home Assistant (Open Home Foundation)",
    "licence": "Apache-2.0",
    "version": "2026.11.1",
@@ -881,6 +965,10 @@
     "note": "اعرض الصور من خادم Immich الخاص بك أو استخدمها كشاشة توقف.",
     "desc": "تطبيق غير رسمي لأجهزة Android TV لخادم Immich المستضاف ذاتيًا لنسخ الصور والفيديو احتياطيًا. يتيح تصفح الألبومات وتشغيل عروض الشرائح والعمل كشاشة توقف للصور."
    },
+   "fr": {
+    "note": "Affichez les photos de votre serveur Immich, ou utilisez-les comme économiseur d’écran.",
+    "desc": "Client Android TV non officiel pour Immich, le serveur auto-hébergé de sauvegarde de photos et vidéos. Il parcourt les albums, lance des diaporamas et peut servir d’économiseur d’écran photo."
+   },
    "maker": "giejay",
    "licence": "GPL-3.0-only",
    "version": "v7.0.0",
@@ -923,6 +1011,10 @@
    "ar": {
     "note": "DNS مشفر وتوجيه عبر Tor للتطبيقات على تلفازك.",
     "desc": "يجمع بين DNSCrypt وTor وI2P لتشفير DNS وحظر أدوات التتبع وتوجيه تطبيقات مختارة عبر Tor، دون صلاحيات الجذر باستخدام VPN محلي."
+   },
+   "fr": {
+    "note": "DNS chiffré et routage Tor pour les applis du téléviseur.",
+    "desc": "Combine DNSCrypt, Tor et I2P pour chiffrer le DNS, bloquer les traqueurs et faire passer certaines applis par Tor, sans root, grâce à un VPN local."
    },
    "maker": "Garmatin Oleksandr (Gedsh)",
    "licence": "GPL-3.0",
@@ -968,6 +1060,10 @@
     "note": "مشغّل موسيقى لخوادم Jellyfin وNavidrome وEmby.",
     "desc": "مشغّل موسيقى مفتوح المصدر لمكتبات Jellyfin وNavidrome وEmby المستضافة ذاتيًا، بواجهة للتلفاز مصمّمة لجهاز التحكم."
    },
+   "fr": {
+    "note": "Lecteur de musique pour serveurs Jellyfin, Navidrome et Emby.",
+    "desc": "Lecteur de musique open source pour bibliothèques auto-hébergées Jellyfin, Navidrome et Emby, avec une interface pensée pour la télécommande."
+   },
    "maker": "ProdigyTech (avdept)",
    "licence": "AGPL-3.0-only",
    "version": "v2.13.0",
@@ -1009,6 +1105,10 @@
    "ar": {
     "note": "مشغّل فيديو بسيط وسريع للملفات المحلية وملفات الشبكة.",
     "desc": "مشغّل فيديو خفيف مبني على Media3/ExoPlayer يدعم صيغًا كثيرة، مع مطابقة معدل الإطارات والتشغيل النفقي على Android TV."
+   },
+   "fr": {
+    "note": "Lecteur vidéo simple et rapide pour fichiers locaux et réseau.",
+    "desc": "Lecteur vidéo léger basé sur Media3/ExoPlayer, compatible avec de nombreux formats, avec adaptation de la fréquence d’images et lecture tunnelisée sur Android TV."
    },
    "maker": "Marcel Dopita (moneytoo)",
    "licence": "Unlicense",
@@ -1053,6 +1153,10 @@
     "note": "لوحة مفاتيح على الشاشة مصممة لجهاز التحكم عن بعد.",
     "desc": "لوحة مفاتيح لأجهزة Android TV سهلة الاستخدام بأزرار الأسهم في جهاز التحكم. تدعم لغات عديدة منها العربية، إضافة إلى الإدخال الصوتي."
    },
+   "fr": {
+    "note": "Un clavier à l’écran conçu pour la télécommande.",
+    "desc": "Clavier pour Android TV facile à utiliser avec les flèches de la télécommande. Prend en charge de nombreuses langues, dont l’arabe, et la saisie vocale."
+   },
    "maker": "Yuriy Liskov",
    "licence": "MIT",
    "version": "6.1.31",
@@ -1095,6 +1199,10 @@
    "ar": {
     "note": "العب ألعاب الأجهزة القديمة التي تملكها بيد التحكم.",
     "desc": "محاكي ألعاب قديمة مبني على Libretro بواجهة للتلفاز ودعم ليد التحكم. تضيف ملفات ألعابك بنفسك."
+   },
+   "fr": {
+    "note": "Jouez à la manette aux jeux rétro que vous possédez.",
+    "desc": "Émulateur de consoles rétro basé sur Libretro, avec interface pour téléviseur et prise en charge des manettes. Vous fournissez vos propres fichiers de jeu."
    },
    "maker": "Filippo Scognamiglio (Swordfish90)",
    "licence": "GPL-3.0-only",
@@ -1140,6 +1248,10 @@
     "note": "عميل لخوادم Jellyfin وEmby وPlex.",
     "desc": "عميل وسائط مفتوح المصدر مبني بـ Flutter لخوادم Jellyfin وEmby وPlex وSilo، بواجهة للتلفاز وتنقّل بأزرار الاتجاه."
    },
+   "fr": {
+    "note": "Client pour serveurs Jellyfin, Emby et Plex.",
+    "desc": "Client multimédia open source en Flutter pour serveurs Jellyfin, Emby, Plex et Silo, avec interface pour téléviseur et navigation à la croix directionnelle."
+   },
    "maker": "Moonfin-Client",
    "licence": "GPL-3.0-or-later",
    "version": "3.1.1",
@@ -1182,6 +1294,10 @@
    "ar": {
     "note": "مشغّل فيديو قوي مبني على mpv.",
     "desc": "نسخة Android من مشغّل الوسائط mpv مع فك ترميز بالعتاد ودعم واسع للترميزات والترجمات."
+   },
+   "fr": {
+    "note": "Lecteur vidéo puissant basé sur mpv.",
+    "desc": "Portage Android du lecteur multimédia mpv, avec décodage matériel et large prise en charge des codecs et sous-titres."
    },
    "maker": "mpv-android project",
    "licence": "MIT",
@@ -1226,6 +1342,10 @@
     "note": "شبكة VPN تركز على الخصوصية؛ تتطلب حساب Mullvad مدفوعًا.",
     "desc": "تطبيق Mullvad VPN الرسمي القائم على WireGuard. الحسابات أرقام مجهولة الهوية دون الحاجة إلى بريد إلكتروني، والخدمة مدفوعة."
    },
+   "fr": {
+    "note": "VPN axé sur la confidentialité ; nécessite un compte Mullvad payant.",
+    "desc": "Appli officielle Mullvad VPN basée sur WireGuard. Les comptes sont des numéros anonymes, sans adresse e-mail ; le service est payant."
+   },
    "maker": "Mullvad VPN AB",
    "licence": "GPL-3.0",
    "version": "android/2026.13",
@@ -1268,6 +1388,10 @@
    "ar": {
     "note": "اعرف أي التطبيقات على تلفازك تتصل بالإنترنت.",
     "desc": "يراقب اتصالات الشبكة التي تجريها التطبيقات ويسجلها دون الحاجة إلى صلاحيات الجذر، باستخدام VPN محلي. يمكن تصدير الالتقاطات كملفات PCAP."
+   },
+   "fr": {
+    "note": "Voyez quelles applis du téléviseur se connectent à internet.",
+    "desc": "Surveille et enregistre les connexions réseau des applis, sans root, grâce à un VPN local. Les captures peuvent être exportées au format PCAP."
    },
    "maker": "Emanuele Faranda",
    "licence": "GPL-3.0",
@@ -1313,6 +1437,10 @@
     "note": "محاكي PSP للألعاب التي تملكها، مع دعم يد التحكم.",
     "desc": "محاكي مفتوح المصدر لجهاز PlayStation Portable مع تحسين الدقة ودعم يد التحكم. تضيف ملفات ألعابك بنفسك."
    },
+   "fr": {
+    "note": "Émulateur PSP pour les jeux que vous possédez, compatible manette.",
+    "desc": "Émulateur PlayStation Portable open source avec mise à l’échelle et prise en charge des manettes. Vous fournissez vos propres fichiers de jeu."
+   },
    "maker": "Henrik Rydgard (PPSSPP project)",
    "licence": "GPL-2.0-or-later",
    "version": "v1.20.4",
@@ -1355,6 +1483,10 @@
    "ar": {
     "note": "شبكة VPN مع خطة مجانية؛ تتطلب حساب Proton.",
     "desc": "تطبيق Proton VPN الرسمي مع واجهة للتلفاز. يتضمن خطة مجانية بلا حد للبيانات، وتضيف الخطط المدفوعة مزيدًا من الخوادم."
+   },
+   "fr": {
+    "note": "VPN avec une offre gratuite ; nécessite un compte Proton.",
+    "desc": "Appli officielle Proton VPN avec interface pour téléviseur. Comprend une offre gratuite sans limite de données ; les offres payantes ajoutent des serveurs."
    },
    "maker": "Proton AG",
    "licence": "GPL-3.0",
@@ -1400,6 +1532,10 @@
     "note": "واجهة محاكاة لعدة أنظمة لتشغيل الألعاب التي تملكها.",
     "desc": "واجهة Libretro تشغّل المحاكيات ومحركات الألعاب ومشغّلات الوسائط كأنوية، بواجهة مناسبة ليد التحكم."
    },
+   "fr": {
+    "note": "Interface d’émulation multi-systèmes pour les jeux que vous possédez.",
+    "desc": "Interface Libretro qui exécute émulateurs, moteurs de jeu et lecteurs multimédias sous forme de cœurs, avec une interface adaptée à la manette."
+   },
    "maker": "Libretro",
    "licence": "GPL-3.0-only",
    "version": "v1.22.2",
@@ -1444,6 +1580,10 @@
     "note": "العب ألعاب المغامرات الكلاسيكية بأسلوب التأشير والنقر.",
     "desc": "يشغّل ألعاب المغامرات ولعب الأدوار الكلاسيكية عبر استبدال محركاتها الأصلية. تتوفر عدة ألعاب مجانية من موقع scummvm.org."
    },
+   "fr": {
+    "note": "Jouez aux jeux d’aventure classiques en pointer-cliquer.",
+    "desc": "Fait tourner des jeux d’aventure et de rôle classiques en remplaçant leur moteur d’origine. Plusieurs jeux gratuits sont disponibles sur scummvm.org."
+   },
    "maker": "ScummVM team",
    "licence": "GPL-3.0-or-later",
    "version": "2026.4.1",
@@ -1486,6 +1626,10 @@
    "ar": {
     "note": "زامن المجلدات بين التلفاز وأجهزتك الأخرى.",
     "desc": "تطبيق أندرويد لبرنامج Syncthing، يُبقي المجلدات متزامنة بين الأجهزة مباشرة عبر شبكتك دون خدمة سحابية."
+   },
+   "fr": {
+    "note": "Synchronisez des dossiers entre le téléviseur et vos autres appareils.",
+    "desc": "Version Android de Syncthing, qui synchronise des dossiers directement entre appareils sur votre réseau, sans service cloud."
    },
    "maker": "Syncthing-Fork contributors (Catfriend1, researchxxl)",
    "licence": "MPL-2.0",
@@ -1538,6 +1682,10 @@
     "note": "صِل إلى أجهزتك بأمان من أي مكان؛ يتطلب حساب Tailscale.",
     "desc": "تطبيق Tailscale الرسمي. يضم التلفاز إلى شبكة Tailscale الخاصة بك (المبنية على WireGuard) لتتمكن من الوصول إلى خوادمك وأجهزتك المنزلية."
    },
+   "fr": {
+    "note": "Accédez à vos appareils en toute sécurité depuis partout ; nécessite un compte Tailscale.",
+    "desc": "Client Tailscale officiel. Ajoute le téléviseur à votre réseau privé Tailscale (basé sur WireGuard) pour accéder à vos serveurs et appareils domestiques."
+   },
    "maker": "Tailscale Inc.",
    "licence": "BSD-3-Clause",
    "version": "1.106.4-t88274021a-g546ee14c9",
@@ -1581,6 +1729,10 @@
    "ar": {
     "note": "تطبيق بديل لـ Jellyfin مصمّم للتحكم بجهاز التحكم عن بُعد.",
     "desc": "عميل مفتوح المصدر لـ Jellyfin على Android TV بواجهة حديثة ومشغّل مدمج. يتطلّب خادم Jellyfin خاصًا بك."
+   },
+   "fr": {
+    "note": "Appli Jellyfin alternative conçue pour la télécommande.",
+    "desc": "Client Android TV open source pour Jellyfin, avec une interface moderne et un lecteur intégré. Nécessite votre propre serveur Jellyfin."
    },
    "maker": "damontecres",
    "licence": "GPL-2.0-only",

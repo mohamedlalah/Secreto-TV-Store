@@ -66,21 +66,22 @@ import androidx.compose.ui.unit.sp
 object C {
     val dark: Boolean get() = Prefs.dark
     private fun pick(light: Long, dark: Long) = Color(if (this.dark) dark else light)
-    val Wall get() = pick(0xFFFAFAF8, 0xFF121211)
-    val WallDeep get() = pick(0xFFF2F2EE, 0xFF1A1A18)
-    val Mat get() = pick(0xFFFFFFFF, 0xFF222220)
-    val Ink get() = pick(0xFF1D1D1F, 0xFFF2F2EE)
-    val Ink2 get() = pick(0xFF3A3A3C, 0xFFCFCFC9)
-    val Stone get() = pick(0xFF6E6E73, 0xFF9C9C96)
-    val Stone2 get() = pick(0xFF8E8E93, 0xFF7E7E78)
-    val Hair get() = pick(0xFFE3E3DE, 0xFF2E2E2B)
-    val Hair2 get() = pick(0xFFD6D6D0, 0xFF3D3D39)
-    val Bar get() = pick(0xB8FFFFFF, 0xCC1E1E1C)
-    val Selected get() = pick(0xFFF2F2EE, 0xFF34342F)
+    // Light: warm ivory inspired by Moroccan plaster; Dark: unchanged.
+    val Wall get() = pick(0xFFF2EFE6, 0xFF121211)
+    val WallDeep get() = pick(0xFFE7E2D4, 0xFF1A1A18)
+    val Mat get() = pick(0xFFFAF8F2, 0xFF222220)
+    val Ink get() = pick(0xFF173B32, 0xFFF2F2EE)
+    val Ink2 get() = pick(0xFF2C4A41, 0xFFCFCFC9)
+    val Stone get() = pick(0xFF52635B, 0xFF9C9C96)
+    val Stone2 get() = pick(0xFF6E7D75, 0xFF7E7E78)
+    val Hair get() = pick(0xFFDDD7C7, 0xFF2E2E2B)
+    val Hair2 get() = pick(0xFFCEC7B4, 0xFF3D3D39)
+    val Bar get() = pick(0xC7FAF8F2, 0xCC1E1E1C)
+    val Selected get() = pick(0xFFE7E2D4, 0xFF34342F)
     val OnAccent get() = pick(0xFFFFFFFF, 0xFF121211)
-    val OnInk get() = pick(0xFFFFFFFF, 0xFF121211)
-    val ShadowAmbient get() = pick(0x331D1D1F, 0x66000000)
-    val ShadowSpot get() = pick(0x551D1D1F, 0x99000000)
+    val OnInk get() = pick(0xFFFAF8F2, 0xFF121211)
+    val ShadowAmbient get() = pick(0x33173B32, 0x66000000)
+    val ShadowSpot get() = pick(0x55173B32, 0x99000000)
     val accent: Color get() = Prefs.accents[Prefs.accent].let { pick(it.second, it.third) }
     val mark: Int get() = if (dark) R.drawable.mark_dark else R.drawable.mark
 }
@@ -102,11 +103,12 @@ fun T(
     weight: FontWeight = FontWeight.Normal,
     maxLines: Int = Int.MAX_VALUE,
     tight: Boolean = false,
+    align: androidx.compose.ui.text.style.TextAlign = androidx.compose.ui.text.style.TextAlign.Unspecified,
 ) {
     BasicText(
         text, modifier,
         style = TextStyle(
-            fontFamily = Geist, fontSize = size, color = color, fontWeight = weight,
+            fontFamily = Geist, fontSize = size, color = color, fontWeight = weight, textAlign = align,
             letterSpacing = if (tight) (-0.025).em else 0.em, lineHeight = size * 1.3f, textDirection = textDirection(),
         ),
         maxLines = maxLines, overflow = TextOverflow.Ellipsis,
@@ -388,10 +390,10 @@ fun JobNote(app: App, modifier: Modifier = Modifier, helpButton: Boolean = true)
 /**
  * Static Moroccan Zellige-inspired wall behind the screens (branding/Generate.java draws the tile).
  * One 160 px tile, decoded once and repeated by a GPU shader in its own layer, so scrolling never re-records it.
- * Tinted per theme at low opacity; cards and text above it stay on their own opaque surfaces.
+ * Tinted per theme (dark: mint 7%, light: sage-green #8CA89B 16%); cards and text above it stay on their own opaque surfaces.
  */
 @Composable
-fun BoxScope.ZelligeWall() {
+fun BoxScope.ZelligeWall(forceDark: Boolean = false) {
     val ctx = LocalContext.current
     val density = androidx.compose.ui.platform.LocalDensity.current.density
     val pattern = remember(density) {
@@ -400,15 +402,15 @@ fun BoxScope.ZelligeWall() {
         shader.setLocalMatrix(android.graphics.Matrix().apply { setScale(density / 2f, density / 2f) })
         androidx.compose.ui.graphics.ShaderBrush(shader)
     }
-    val dark = C.dark
-    val tint = remember(dark) { ColorFilter.tint(Color(if (dark) 0xFF5EEAD4 else 0xFF0F766E)) }
+    val dark = forceDark || C.dark
+    val tint = remember(dark) { ColorFilter.tint(Color(if (dark) 0xFF5EEAD4 else 0xFF8CA89B)) }
     val glow = remember(dark) {
         androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color(0xFF0B2B28).copy(alpha = if (dark) 0.6f else 0f), Color.Transparent))
     }
     Box(
         Modifier.matchParentSize().graphicsLayer().drawBehind {
             if (dark) drawRect(glow)
-            drawRect(pattern, alpha = if (dark) 0.07f else 0.05f, colorFilter = tint)
+            drawRect(pattern, alpha = if (dark) 0.07f else 0.16f, colorFilter = tint)
         }
     )
 }

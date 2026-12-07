@@ -85,9 +85,17 @@ object CatalogRules {
 
     fun validPackage(pkg: String?): Boolean = pkg != null && pkg.length <= 255 && PACKAGE.matches(pkg)
 
+    /**
+     * IPTV players, live-TV channel apps and stream aggregators (debrid, torrent, Stremio-style clients) are never
+     * listed. General media players and media centres (Kodi, VLC, Jellyfin) and game streaming (Moonlight) are fine.
+     * The same rule runs in tools/catalog.py when the owner builds the catalog.
+     */
+    val IPTV = Regex("iptv|\\bm3u8?\\b|xtream|debrid|torbox|torrserv|stremio|cloudstream|live ?tv\\b|电视直播|直播源|tvbox", RegexOption.IGNORE_CASE)
+
     fun problem(a: App): String? = when {
         !ID.matches(a.id) -> "bad id"
         !validPackage(a.pkg) -> "bad package"
+        a.iptv -> "IPTV and stream-aggregator apps are not allowed"
         a.distribution !in Distribution.ALL -> "unknown distribution"
         a.play -> playProblem(a)
         a.versionCode <= 0 -> "bad versionCode"

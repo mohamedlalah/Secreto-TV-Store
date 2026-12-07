@@ -20,6 +20,7 @@
     <string name="accent_ochre">أصفر ترابي</string>
     <string name="accent_plum">أرجواني داكن</string>
     <string name="accent_none">بدون</string>
+    <string name="accent_emerald">زمردي</string>
 
     <string name="theme_match">تلقائي حسب الشاشة</string>
     <string name="theme_light">فاتح</string>
@@ -185,8 +186,8 @@
     <string name="set_accent_help">يغيّر لون إطار التحديد بالريموت، والأزرار، وعلامة التطبيقات المثبّتة. اضغط OK لتجربة اللون التالي.</string>
     <string name="set_appearance">المظهر</string>
     <string name="set_language">اللغة</string>
-    <string name="set_language_help">خيار «تلقائي حسب لغة الشاشة» يختار لغة شاشتك إن كانت مدعومة، وإلا يعرض الإنجليزية. بعض أوصاف التطبيقات متوفرة بالإنجليزية فقط. اضغط OK للتبديل.</string>
-    <string name="set_appearance_help">«فاتح» يعطيك واجهة بيضاء مشرقة، و«داكن» مريح للعين ليلاً. «تلقائي» يتبع إعداد شاشتك. اضغط OK للتبديل.</string>
+    <string name="set_language_help">خيار «تلقائي حسب لغة الشاشة» يستخدم لغة التلفاز إن كانت مدعومة (الإنجليزية أو الفرنسية أو العربية)، وإلا يعرض الإنجليزية. بعض أوصاف التطبيقات متوفرة بالإنجليزية فقط. اضغط OK للتبديل.</string>
+    <string name="set_appearance_help">اختر مظهرًا عاجيًا دافئًا، أو مظهرًا زمرديًا داكنًا، أو اتبع سمة نظام التلفاز تلقائيًا. اضغط OK للتبديل.</string>
     <string name="set_install">السماح لـ Secreto TV Store بتثبيت التطبيقات</string>
     <string name="allowed">مسموح</string>
     <string name="not_allowed">غير مسموح بعد</string>
@@ -200,10 +201,6 @@
     <string name="set_catalog">فهرس التطبيقات</string>
     <string name="catalog_value">عدد التطبيقات: %1$s · %2$s</string>
     <string name="catalog_help">قائمة قصيرة ومُراجَعة من تطبيقات Android TV، موقّعة من Secreto TV Store. فُحصت في %1$s. يرفض المتجر أي قائمة لا يمكن التحقق من توقيعها أو حداثتها أو محتواها.</string>
-    <string name="set_streams">إخفاء تطبيقات البث والقنوات (IPTV)</string>
-    <string name="streams_on">مفعّل · تم إخفاء %1$s</string>
-    <string name="streams_off">معطّل</string>
-    <string name="set_streams_help">يخفي مشغّلات IPTV وتطبيقات قنوات التلفزيون المباشر، وعملاء البث عبر debrid أو التورنت أو Stremio. هذه التطبيقات مفتوحة المصدر، لكنها تشغّل روابط تضيفها بنفسك. اضغط OK للتبديل.</string>
     <string name="set_cache">ملفات التثبيت المؤقتة</string>
     <string name="cache_value">%1$s · مسح</string>
     <string name="set_cache_help">ملفات APK التي نزّلتها تُحفظ هنا لتعيد تثبيتها دون تنزيلها مجدداً. اضغط OK لمسحها.</string>

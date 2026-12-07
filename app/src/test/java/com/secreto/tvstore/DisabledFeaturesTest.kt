@@ -29,7 +29,7 @@ class DisabledFeaturesTest {
         val notListed = App(
             id = "direct-owner-repo", repo = "owner/repo", name = "X", pkg = "com.x", versionCode = 1, versionName = null,
             minSdk = null, room = "", note = "", desc = "", maker = "", stars = 0, licence = null, archived = false,
-            streams = false, version = "1", date = "", certSha256 = "a".repeat(64), art = AppArt(null, null, null, emptyList()),
+            iptv = false, version = "1", date = "", certSha256 = "a".repeat(64), art = AppArt(null, null, null, emptyList()),
             apks = listOf(Apk("x.apk", "universal", "https://github.com/owner/repo/x.apk", 1, "b".repeat(64))),
             releases = emptyList(), forkOf = null, parentStars = 0, collection = "recommended",
         )

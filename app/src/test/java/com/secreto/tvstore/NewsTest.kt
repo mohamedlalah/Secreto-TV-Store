@@ -6,7 +6,7 @@ import org.junit.Test
 class NewsTest {
     private fun app(id: String, stars: Int, forkOf: String? = null) = App(
         id = id, repo = "o/$id", name = id, pkg = "p.$id", versionCode = 1, versionName = null, minSdk = null,
-        room = "", note = "", desc = "", maker = "", stars = stars, licence = null, archived = false, streams = false,
+        room = "", note = "", desc = "", maker = "", stars = stars, licence = null, archived = false, iptv = false,
         version = "1", date = "2026-11-26", certSha256 = null, art = AppArt(null, null, null, emptyList()),
         apks = emptyList(), releases = emptyList(), forkOf = forkOf, parentStars = 0,
     )

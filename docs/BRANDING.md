@@ -26,15 +26,34 @@ java branding/Generate.java      # from the repository root; rewrites every asse
 | In-app mark | `app/src/main/res/drawable/mark.xml`, `mark_dark.xml` | VectorDrawable |
 | In-app Zellige wall | `app/src/main/res/drawable-nodpi/zellige_tile.png` | 160×160 PNG tile, white on transparent, tinted in code |
 | GitHub social preview | `branding/png/social-preview-1280x640.png` | 1280×640 PNG (upload in repo Settings → Social preview) |
+| Splash icon | `app/src/main/res/drawable-xhdpi/splash_icon.png` (224 px), `drawable-xxxhdpi/splash_icon.png` (448 px) | 112 dp, used by `drawable/splash_window.xml` |
 | Review sheet | `branding/preview-sheet.png` | all assets together |
 
 The manifest uses `@mipmap/ic_launcher`, `@mipmap/ic_launcher_round` and `@drawable/banner`.
 
 ## In-app background
 `ZelligeWall()` (Ui.kt) draws the tile once through a repeating bitmap shader in its own graphics layer, behind all
-screens. Dark theme: mint `#5EEAD4` lines at 7% over a soft `#0B2B28` top glow; light theme: teal `#0F766E` lines at
-5%. Cards, text and focus rings sit on their own opaque surfaces above it. No animation, blur or per-frame allocation.
-The user's accent colour and light/dark choice are unchanged.
+screens. Dark theme: mint `#5EEAD4` lines at 7% over a soft `#0B2B28` top glow; light theme: sage `#8CA89B` lines at
+16% on warm ivory. Cards, text and focus rings sit on their own opaque surfaces above it. No animation, blur or per-frame allocation.
+New installs start in the Dark appearance with the Emerald accent; existing installs keep their saved choices.
+
+## Splash
+The window theme (`Theme.SecretoTvStore`, `values/themes.xml` and `values-v31/themes.xml`) paints dark emerald
+`#0B2B28` from the first frame, so there is no white flash. On Android 12+ the system splash uses the same colour and
+the launcher icon. While the catalog loads, the app shows one centred composition on the Zellige wall: icon, name and
+the localized tagline (EN "Discover. Install. Update.", FR "Découvrez. Installez. Mettez à jour.", AR "اكتشف. ثبّت.
+حدّث."). There is no artificial delay. Debug builds can show it for screenshots with
+`adb shell am start -n com.secreto.tvstore/.MainActivity --ez preview_splash true` (after a force-stop).
+
+## Light theme (warm ivory)
+| Role | Value |
+|---|---|
+| Background | `#F2EFE6` |
+| Cards / surfaces | `#FAF8F2` |
+| Primary text | `#173B32` |
+| Secondary text | `#52635B` |
+| Pattern | `#8CA89B` at 16% |
+| Accent (Emerald) | `#0F766E` |
 
 ## Colours
 | Role | Value |
@@ -45,7 +64,7 @@ The user's accent colour and light/dark choice are unchanged.
 | Sage (default UI accent) | `#3F6F55` / dark `#7DB592` |
 | Off-white text | `#F5F5F0` |
 
-Other user accents: Red `#C23B2E`/`#E8735F`, Ochre `#9A6412`/`#E0A84A`, Plum `#5B4B8A`/`#A597E0`.
+Emerald accent (default for new installs): `#0F766E` / dark `#5EEAD4`. Other user accents: Red `#C23B2E`/`#E8735F`, Ochre `#9A6412`/`#E0A84A`, Plum `#5B4B8A`/`#A597E0`.
 
 ## Catalog artwork hosted here
 `catalog/production/art/remouse-multilingual.png`: the Remouse Multilingual icon, rendered from the app's own vector

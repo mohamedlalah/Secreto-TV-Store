@@ -6,7 +6,7 @@ import org.junit.Test
 class SortTest {
     private fun app(id: String, name: String, date: String) = App(
         id = id, repo = "o/$id", name = name, pkg = "p.$id", versionCode = 1, versionName = null, minSdk = null,
-        room = "", note = "", desc = "", maker = "", stars = 0, licence = null, archived = false, streams = false,
+        room = "", note = "", desc = "", maker = "", stars = 0, licence = null, archived = false, iptv = false,
         version = "1", date = date, certSha256 = null, art = AppArt(null, null, null, emptyList()),
         apks = emptyList(), releases = emptyList(), forkOf = null, parentStars = 0,
     )

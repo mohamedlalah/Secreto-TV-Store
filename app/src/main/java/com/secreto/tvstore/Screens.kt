@@ -101,6 +101,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
@@ -138,6 +139,9 @@ class FocusHandoff {
     var pending by mutableStateOf(true)
 }
 
+/** Debug builds only: `am start ... --ez preview_splash true` keeps the start screen up so it can be reviewed. */
+object Splash { var preview by mutableStateOf(false) }
+
 @Composable
 fun SecretoTvStore() {
     val activity = androidx.activity.compose.LocalActivity.current
@@ -161,16 +165,15 @@ fun SecretoTvStore() {
         Catalog.load(ctx)
         CatalogUpdate.check(ctx)
     }
-    if (Catalog.apps.isEmpty()) {
-        Box(Modifier.fillMaxSize().background(C.Wall), contentAlignment = Alignment.Center) {
-            ZelligeWall()
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Image(painterResource(C.mark), null, Modifier.size(34.dp))
-                    Spacer(Modifier.width(10.dp))
-                    T(str(R.string.app_name), 24.sp, weight = FontWeight.SemiBold, tight = true)
-                }
-                T(if (Catalog.untrusted) str(R.string.catalog_untrusted) else str(R.string.tagline), 15.sp, Modifier.padding(top = 12.dp).width(520.dp), color = C.Stone)
+    if (Catalog.apps.isEmpty() || Splash.preview) {
+        // Branded start screen: same dark emerald as the window background, one centred column in LTR and RTL.
+        Box(Modifier.fillMaxSize().background(Color(0xFF0B2B28)), contentAlignment = Alignment.Center) {
+            ZelligeWall(forceDark = true)
+            Column(Modifier.width(640.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Image(painterResource(R.drawable.splash_icon), null, Modifier.size(112.dp))
+                T(str(R.string.app_name), 40.sp, Modifier.padding(top = 28.dp), color = Color(0xFFF5F5F0), weight = FontWeight.SemiBold, tight = true, align = TextAlign.Center)
+                T(if (Catalog.untrusted) str(R.string.catalog_untrusted) else str(R.string.tagline), 20.sp, Modifier.padding(top = 12.dp).fillMaxWidth(),
+                    color = Color(0xFF5EEAD4), align = TextAlign.Center)
             }
         }
         return
@@ -424,7 +427,7 @@ private fun Clock(modifier: Modifier) {
 private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String) -> Unit, openRoom: (String) -> Unit, handoff: FocusHandoff, memory: DiscoverMemory) {
     val ctx = LocalContext.current
     val tick = Device.tick
-    val first = remember(Prefs.hideStreams) {
+    val first = remember(Catalog.apps) {
         Catalog.visible.firstOrNull { it.collection == "official" && it.art.wall != null && it.runsHere }
             ?: Catalog.visible.firstOrNull { it.art.banner != null && it.art.wall != null && it.runsHere } ?: Catalog.apps.first()
     }
@@ -464,13 +467,13 @@ private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String)
                 }
             }
         }
-        val recent = remember(Prefs.hideStreams, Catalog.apps) { Catalog.recent().take(40) }
-        val groups = remember(Prefs.hideStreams, Catalog.apps) { Catalog.groups.map { (k, rooms) -> k to Catalog.group(rooms) }.filter { it.second.isNotEmpty() } }
-        val fresh = remember(Prefs.hideStreams) { Catalog.added().take(40) }
-        val trending = remember(Prefs.hideStreams) { Catalog.trending().take(40) }
+        val recent = remember(Catalog.apps) { Catalog.recent().take(40) }
+        val groups = remember(Catalog.apps) { Catalog.groups.map { (k, rooms) -> k to Catalog.group(rooms) }.filter { it.second.isNotEmpty() } }
+        val fresh = remember(Catalog.apps) { Catalog.added().take(40) }
+        val trending = remember(Catalog.apps) { Catalog.trending().take(40) }
         val packs = Catalog.packs
         var pack by remember { mutableStateOf<Pack?>(null) }
-        val rooms = remember(Prefs.hideStreams) { roomsOf() }
+        val rooms = remember(Catalog.apps) { roomsOf() }
         fun meta(a: App) = status(ctx, a)
         @Suppress("UNUSED_VARIABLE") val watch = tick
         val rowsState = memory.rows
@@ -483,9 +486,9 @@ private fun Discover(wallId: String, onWall: (String) -> Unit, openApp: (String)
                     requester = if (memory.spot == spot) handoff.target else null, big = big) { memory.spot = spot; openApp(a.id) }
             }
         }
-        val official = remember(Prefs.hideStreams, Catalog.apps) { Catalog.collection("official") }
-        val recommended = remember(Prefs.hideStreams, Catalog.apps) { Catalog.collection("recommended") }
-        val openSource = remember(Prefs.hideStreams, Catalog.apps) { Catalog.collection("opensource") }
+        val official = remember(Catalog.apps) { Catalog.collection("official") }
+        val recommended = remember(Catalog.apps) { Catalog.collection("recommended") }
+        val openSource = remember(Catalog.apps) { Catalog.collection("opensource") }
         val shelves = buildList {
             // Official SecretoTools apps always come first.
             if (official.isNotEmpty()) add(Shelf(str(R.string.row_official), str(R.string.row_official_sub), tiles(size, official, big = true) { if (it.play) str(R.string.google_play) else str(R.string.github_release) }, tall = true))
@@ -793,7 +796,7 @@ private fun roomsOf(): List<Pair<String, List<App>>> =
 
 @Composable
 private fun Categories(last: String?, openRoom: (String) -> Unit, handoff: FocusHandoff) {
-    val rooms = remember(Prefs.hideStreams) { roomsOf() }
+    val rooms = remember(Catalog.apps) { roomsOf() }
     val target = last?.takeIf { l -> rooms.any { it.first == l } } ?: rooms.first().first
     LazyVerticalGrid(
         columns = GridCells.Fixed(4),
@@ -854,7 +857,7 @@ private fun RoomPage(
 ) {
     val ctx = LocalContext.current
     val tick = Device.tick
-    val apps = remember(room, sort, Prefs.hideStreams) {
+    val apps = remember(room, sort, Catalog.apps) {
         Catalog.visible.filter { it.room == room }.let { list ->
             when (sort) {
                 1 -> list.sortedByDescending { it.date }
@@ -1100,7 +1103,7 @@ private fun PlayPage(app: App, handoff: FocusHandoff) {
                 }
             }
             T(app.line, 15.5.sp, Modifier.padding(top = 12.dp), color = C.Ink2, maxLines = 2)
-            val about = if (L.arabic) app.descAr ?: app.desc else app.desc
+            val about = app.about
             if (about.isNotBlank()) T(about, 13.5.sp, Modifier.padding(top = 8.dp), color = C.Stone, maxLines = 6)
             Row(Modifier.padding(top = 12.dp).offset(x = (-4).dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (installed != null) {
@@ -1370,7 +1373,7 @@ private fun SearchScreen(query: String, onQuery: (String) -> Unit, openApp: (Str
             if (query.isNotEmpty()) Chip(str(R.string.search_clear), false) { onQuery("") }
         }
         val q = query.trim().lowercase()
-        val results = remember(q, Catalog.apps, Prefs.hideStreams) { search(q) }
+        val results = remember(q, Catalog.apps) { search(q) }
         val shown = if (q.isEmpty()) Catalog.visible.take(20).map { it to true } else results
         T(
             when {
@@ -1409,8 +1412,8 @@ private fun search(q: String): List<Pair<App, Boolean>> {
     if (q.isEmpty()) return emptyList()
     if (q.matches(Regex("(\\d{5}[\\s,.]*)+"))) return Regex("\\d{5}").findAll(q).mapNotNull { Catalog.byCode(it.value) }.distinct().map { it to true }.toList()
     val words = q.split(Regex("\\s+")).filter { it.isNotEmpty() }
-    return Catalog.apps.filter { Catalog.shown(it) }.mapNotNull { a ->
-        val hay = "${a.name} ${a.note} ${a.desc} ${a.noteAr.orEmpty()} ${a.descAr.orEmpty()} ${a.room} ${a.repo}".lowercase()
+    return Catalog.apps.mapNotNull { a ->
+        val hay = "${a.name} ${a.note} ${a.desc} ${a.noteAr.orEmpty()} ${a.descAr.orEmpty()} ${a.noteFr.orEmpty()} ${a.descFr.orEmpty()} ${a.room} ${a.repo}".lowercase()
         val byName = a.name.lowercase().contains(q)
         val all = words.all { w -> hay.contains(w) || (w.endsWith("s") && hay.contains(w.dropLast(1))) }
         when {
@@ -1435,7 +1438,7 @@ private fun ResultCard(a: App, q: String, byName: Boolean, onClick: () -> Unit) 
                 T(a.name, 15.5.sp, weight = FontWeight.SemiBold, tight = true, maxLines = 1)
                 if (installed) { Spacer(Modifier.width(6.dp)); Dot() }
             }
-            val about = if (L.arabic) a.descAr ?: a.desc else a.desc
+            val about = a.about
             val field = listOf(a.line, about, a.note, a.desc).firstOrNull { q.isNotEmpty() && it.lowercase().contains(q) }
             val why = if (byName || field == null) buildAnnotatedString { append(a.line) } else buildAnnotatedString {
                 val i = field.lowercase().indexOf(q)
@@ -1762,8 +1765,6 @@ private fun SettingsScreen(openApp: (String) -> Unit, handoff: FocusHandoff) {
             str(R.string.set_self_update_help)) { Prefs.toggleAutoCheck() } else null,
         Setting(str(R.string.set_catalog), str(R.string.catalog_value, Fmt.count(Catalog.apps.size), Fmt.shortDate(Catalog.generated)),
             str(R.string.catalog_help, Fmt.date(Catalog.generated))),
-        Setting(str(R.string.set_streams), if (Prefs.hideStreams) str(R.string.streams_on, Fmt.count(Catalog.apps.count { it.streams })) else str(R.string.streams_off),
-            str(R.string.set_streams_help)) { Prefs.toggleStreams() },
         Setting(str(R.string.set_cache), str(R.string.cache_value, Fmt.mb(cache)),
             str(R.string.set_cache_help)) {
             Device.clearCache(ctx); cacheTick++

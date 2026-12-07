@@ -415,6 +415,8 @@ public class Generate {
         write("app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml", adaptive);
         png(banner(), 320, 180, "app/src/main/res/drawable-xhdpi/banner.png");
         png(banner(), 640, 360, "app/src/main/res/drawable-xxxhdpi/banner.png");
+        png(legacy(108, false), 224, 224, "app/src/main/res/drawable-xhdpi/splash_icon.png");
+        png(legacy(108, false), 448, 448, "app/src/main/res/drawable-xxxhdpi/splash_icon.png");
         png(appTile(), 160, 160, "app/src/main/res/drawable-nodpi/zellige_tile.png");
         write("app/src/main/res/drawable/mark.xml", vector(mark(false), 108));
         write("app/src/main/res/drawable/mark_dark.xml", vector(mark(true), 108));

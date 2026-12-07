@@ -135,11 +135,21 @@ def allowlist_problems(entry, repos, play):
 
 # ---------------------------------------------------------------- rules (mirror app CatalogRules)
 
+# Same rule as CatalogRules.IPTV in the app: IPTV players, live-TV channel apps and stream aggregators are never listed.
+IPTV = re.compile(r"iptv|\bm3u8?\b|xtream|debrid|torbox|torrserv|stremio|cloudstream|live ?tv\b|电视直播|直播源|tvbox", re.I)
+
+
+def iptv_text(app):
+    loc = [v for k in ("ar", "fr") for v in (app.get(k) or {}).values() if isinstance(v, str)]
+    return " ".join([str(app.get(k) or "") for k in ("name", "note", "desc", "repo", "package")] + loc + [json.dumps(app.get("topics") or [])])
+
+
 def problems(app):
     out = []
     def need(ok, msg):
         if not ok:
             out.append(f"{app.get('id', '?')}: {msg}")
+    need(not IPTV.search(iptv_text(app)), "IPTV and stream-aggregator apps are not allowed")
     dist = app.get("distribution", "GITHUB_APK")
     need(dist in DISTRIBUTIONS, f"unknown distribution {dist}")
     need(ID.match(str(app.get("id", ""))), "bad id")
@@ -154,8 +164,9 @@ def problems(app):
         need(https(s), "art shot is not https")
     for k in ("id", "repo", "name", "room", "note", "maker"):
         need(isinstance(app.get(k), str) and app[k], f"missing {k}")
-    ar = app.get("ar")
-    need(ar is None or (isinstance(ar, dict) and all(isinstance(v, str) for v in ar.values())), "bad ar texts")
+    for lang in ("ar", "fr"):  # optional localized note/desc
+        t = app.get(lang)
+        need(t is None or (isinstance(t, dict) and set(t) <= {"note", "desc"} and all(isinstance(v, str) for v in t.values())), f"bad {lang} texts")
     if dist == "GOOGLE_PLAY":
         need(not app.get("apks"), "google play entry must not list apks")
         need("certSha256" not in app, "google play entry must not carry a certificate")

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_emerald">#FF0B2B28</color>
+    <!-- Dark emerald window from the first frame: no white flash before the first Compose frame. -->
+    <style name="Theme.SecretoTvStore" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash_window</item>
+        <item name="android:colorBackground">@color/brand_emerald</item>
+        <item name="android:statusBarColor">@color/brand_emerald</item>
+        <item name="android:navigationBarColor">@color/brand_emerald</item>
+    </style>
+</resources>

@@ -9,7 +9,7 @@ class AbiTest {
 
     private fun app(vararg apks: Apk) = App(
         id = "a", repo = "o/r", name = "A", pkg = "p", versionCode = 1, versionName = null, minSdk = null,
-        room = "", note = "", desc = "", maker = "", stars = 0, licence = null, archived = false, streams = false,
+        room = "", note = "", desc = "", maker = "", stars = 0, licence = null, archived = false, iptv = false,
         version = "1", date = "", certSha256 = null, art = AppArt(null, null, null, emptyList()),
         apks = apks.toList(), releases = emptyList(), forkOf = null, parentStars = 0,
     )

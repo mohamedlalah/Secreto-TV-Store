@@ -101,8 +101,21 @@ class CatalogParseTest {
         assertEquals(AppArt(null, null, null, emptyList()), sparse.art)
     }
 
-    @Test fun streamsFlagComesFromTheTextFields() {
-        assertFalse(full.streams)
-        assertTrue(sparse.streams)
+    @Test fun iptvAppsAreRejected() {
+        assertFalse(full.iptv)
+        for (text in listOf("IPTV player", "Load your M3U playlist", "Xtream codes login", "Live TV channels", "Real-Debrid client", "Stremio addons")) {
+            val o = root.getJSONArray("apps").getJSONObject(0).put("note", text)
+            val app = Catalog.parse(o)
+            assertTrue(text, app.iptv)
+            assertEquals(text, "IPTV and stream-aggregator apps are not allowed", CatalogRules.problem(app))
+        }
+    }
+
+    @Test fun mediaPlayersAndGameStreamingAreNotIptv() {
+        for (text in listOf("Full media center for your local and network media.", "Watch your own Jellyfin server library on TV.",
+                "Stream PC games to your TV with a gamepad.", "Plays most local and network video formats.")) {
+            val o = root.getJSONArray("apps").getJSONObject(0).put("note", text)
+            assertFalse(text, Catalog.parse(o).iptv)
+        }
     }
 }

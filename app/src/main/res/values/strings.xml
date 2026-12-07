@@ -21,6 +21,7 @@
     <string name="accent_ochre">Ochre</string>
     <string name="accent_plum">Plum</string>
     <string name="accent_none">None</string>
+    <string name="accent_emerald">Emerald</string>
 
     <string name="theme_match">Match TV</string>
     <string name="theme_light">Light</string>
@@ -184,8 +185,8 @@
     <string name="set_accent_help">Colours the focus ring, the focused button and the dot that marks installed apps. Press OK to try the next one.</string>
     <string name="set_appearance">Appearance</string>
     <string name="set_language">Language</string>
-    <string name="set_language_help">Match TV uses the TV’s own language when Secreto TV Store has it, and English when it doesn’t. Some app descriptions are only in English. Press OK to switch.</string>
-    <string name="set_appearance_help">Light hangs the shelf on a white wall, Dark on a charcoal one for evenings. Match TV follows the TV’s own dark setting. Press OK to switch.</string>
+    <string name="set_language_help">Match TV uses the TV’s own language when Secreto TV Store supports it (English, French or Arabic), and English otherwise. Some app descriptions are only in English. Press OK to switch.</string>
+    <string name="set_appearance_help">Choose a warm ivory appearance, a dark emerald appearance, or automatically follow your TV’s system theme. Press OK to switch.</string>
     <string name="set_install">Install apps from Secreto TV Store</string>
     <string name="allowed">Allowed</string>
     <string name="not_allowed">Not allowed yet</string>
@@ -199,10 +200,6 @@
     <string name="set_catalog">Catalog</string>
     <string name="catalog_value">%1$s apps · %2$s</string>
     <string name="catalog_help">A short, reviewed list of Android TV apps, signed by Secreto TV Store. Checked on %1$s. The store refuses any list whose signature, freshness or contents can’t be verified.</string>
-    <string name="set_streams">Hide IPTV and stream apps</string>
-    <string name="streams_on">On · %1$s hidden</string>
-    <string name="streams_off">Off</string>
-    <string name="set_streams_help">Hides IPTV players, live TV channel apps and debrid, torrent or Stremio streaming clients. They’re open source, but they play streams you bring yourself. Press OK to switch.</string>
     <string name="set_cache">Download cache</string>
     <string name="cache_value">%1$s · Clear</string>
     <string name="set_cache_help">Downloaded APK files are kept here so you can reinstall without downloading again. Press OK to clear them.</string>

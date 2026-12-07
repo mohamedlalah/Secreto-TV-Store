@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Window background before Android 12: dark emerald with the app icon centred. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/brand_emerald" />
+    <item android:width="112dp" android:height="112dp" android:gravity="center" android:drawable="@drawable/splash_icon" />
+</layer-list>

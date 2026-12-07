@@ -13,7 +13,7 @@ class DistributionTest {
     private val apkEntry = App(
         id = "secreto-tv-launcher", repo = "mohamedlalah/SecretoTVLauncher", name = "Secreto TV Launcher", pkg = "com.secreto.tvlauncher",
         versionCode = 11, versionName = "1.3.3", minSdk = 26, room = "Launchers", note = "n", desc = "", maker = "SecretoTools",
-        stars = 0, licence = null, archived = false, streams = false, version = "v1.3.3", date = "2026-11-19",
+        stars = 0, licence = null, archived = false, iptv = false, version = "v1.3.3", date = "2026-11-19",
         certSha256 = "0".repeat(64), art = AppArt(null, null, null, emptyList()),
         apks = listOf(Apk("l.apk", "universal", "https://github.com/mohamedlalah/SecretoTVLauncher/releases/download/v1.3.3/l.apk", 10, "e".repeat(64))),
         releases = emptyList(), forkOf = null, parentStars = 0, collection = "official",

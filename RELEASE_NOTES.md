@@ -21,10 +21,21 @@ Pending production keys, the production signed catalog, production device tests 
 - Account and subscription needs are stated in app descriptions (e.g. Mullvad is paid; Proton and Tailscale need an
   account; Home Assistant needs your server).
 
+- **French** interface and French descriptions for all 38 catalog apps. Language options: Match TV, English,
+  Français, العربية.
+- **Warm ivory light theme** (`#F2EFE6` / `#FAF8F2`, deep green text, subtle sage Zellige pattern). The dark theme is
+  unchanged.
+- New installs start in Dark with the new **Emerald** accent; existing preferences are kept.
+- **Splash:** dark emerald from the first frame (no white flash), Android 12+ system splash, then one centred icon,
+  name and localized tagline. No artificial delay.
+
 ### Security
+- The catalog rejects IPTV and stream-aggregator apps (app and `tools/catalog.py`). Media players and game streaming
+  (Kodi, VLC, Jellyfin, Moonlight) are unaffected.
 - Gradle dependency verification (SHA-256) and pinned Gradle distribution checksum.
 - Release builds refuse the debug keystore.
 - CI validates and verifies the signed catalog but never signs.
 
 ### Removed
 - "Coming soon" card and the separate TV row.
+- The "Hide IPTV and stream apps" setting; such apps are no longer accepted in the catalog at all.

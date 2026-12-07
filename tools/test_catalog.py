@@ -39,6 +39,13 @@ class Rules(unittest.TestCase):
         self.assertEqual([], catalog.problems(apk_app()))
         self.assertEqual([], catalog.problems(play_app()))
 
+    def test_iptv_apps_refused(self):
+        for note in ("IPTV player", "Open your M3U8 playlist", "Live TV channels", "Real-Debrid and Stremio addons"):
+            self.assertTrue(any("IPTV" in p for p in catalog.problems(apk_app(note=note))), note)
+        self.assertTrue(any("IPTV" in p for p in catalog.problems(play_app(ar={"note": "مشغل IPTV"}))))
+        for note in ("Full media center for your local and network media.", "Stream PC games to your TV with a gamepad."):
+            self.assertEqual([], catalog.problems(apk_app(note=note)), note)
+
     def test_unknown_distribution(self):
         self.assertTrue(any("unknown distribution" in p for p in catalog.problems(apk_app(distribution="DIRECT"))))
 

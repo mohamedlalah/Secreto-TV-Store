@@ -60,7 +60,8 @@ data class App(
     val stars: Int,
     val licence: String?,
     val archived: Boolean,
-    val streams: Boolean,
+    /** True when the text describes an IPTV / stream-aggregator app; such entries are rejected (CatalogRules.problem). */
+    val iptv: Boolean,
     val version: String,
     val date: String,
     val certSha256: String?,
@@ -81,6 +82,8 @@ data class App(
     val distribution: String = Distribution.GITHUB_APK,
     val noteAr: String? = null,
     val descAr: String? = null,
+    val noteFr: String? = null,
+    val descFr: String? = null,
 ) {
     val runsHere: Boolean get() = unsupported(this) == null
 
@@ -95,7 +98,11 @@ object Distribution {
 }
 
 /** The short line in the user's language (the catalog may carry an Arabic translation). */
-val App.line: String get() = if (L.arabic) noteAr ?: note else note
+/** The catalog's short line in the UI language (falls back to English). */
+val App.line: String get() = when (L.lang) { "ar" -> noteAr ?: note; "fr" -> noteFr ?: note; else -> note }
+
+/** The catalog's description in the UI language (falls back to English). */
+val App.about: String get() = when (L.lang) { "ar" -> descAr ?: desc; "fr" -> descFr ?: desc; else -> desc }
 
 data class Pack(val id: String, val title: String, val repos: List<String>) {
     val apps: List<App> get() = repos.mapNotNull { Catalog.byRepo(it) }
@@ -163,6 +170,7 @@ object Catalog {
         val distribution = o.optString("distribution", Distribution.GITHUB_APK)
         val play = distribution == Distribution.GOOGLE_PLAY
         val ar = o.optJSONObject("ar")
+        val fr = o.optJSONObject("fr")
         val art = o.optJSONObject("art") ?: JSONObject()
         val shots = art.optJSONArray("shots")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty()
         return App(
@@ -172,7 +180,7 @@ object Catalog {
             room = o.getString("room"), note = o.getString("note"), desc = o.optString("desc"),
             maker = o.getString("maker"), stars = o.optInt("stars"), licence = o.str("licence"),
             archived = o.optBoolean("archived"),
-            streams = STREAMS.containsMatchIn(listOf(o.getString("name"), o.getString("note"), o.optString("desc"), o.getString("repo"), o.getString("package"), o.optJSONArray("topics")?.toString().orEmpty()).joinToString(" ")),
+            iptv = CatalogRules.IPTV.containsMatchIn(listOf(o.getString("name"), o.getString("note"), o.optString("desc"), o.getString("repo"), o.getString("package"), o.optJSONArray("topics")?.toString().orEmpty()).joinToString(" ")),
             version = o.getString("version"), date = o.getString("date"),
             certSha256 = o.str("certSha256"),
             art = AppArt(art.str("banner"), art.str("feature"), art.str("icon"), shots),
@@ -190,19 +198,16 @@ object Catalog {
             collection = o.str("collection"),
             distribution = distribution,
             noteAr = ar?.str("note"), descAr = ar?.str("desc"),
+            noteFr = fr?.str("note"), descFr = fr?.str("desc"),
         )
     }
-
-    private val STREAMS = Regex("iptv|\\bm3u8?\\b|xtream|debrid|torbox|torrserv|stremio|cloudstream|live ?tv\\b|电视直播|直播源|tvbox", RegexOption.IGNORE_CASE)
-
-    fun shown(a: App) = !(Prefs.hideStreams && a.streams)
 
     fun added(): List<App> {
         val since = runCatching { LocalDate.parse(generated.take(10)).minusDays(60).toString() }.getOrElse { return emptyList() }
         return visible.filter { (it.added ?: "") >= since }.sortedWith(compareByDescending<App> { it.added }.thenByDescending { it.stars })
     }
 
-    val visible: List<App> get() = apps.filter { shown(it) }
+    val visible: List<App> get() = apps
 
     fun collection(name: String): List<App> = visible.filter { it.collection == name }
 
@@ -571,7 +576,10 @@ object L {
 
     val rtl get() = res.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL
 
-    val arabic: Boolean get() = current != null && Locale.getDefault().language == "ar"
+    val arabic: Boolean get() = lang == "ar"
+
+    /** Language of the UI right now: "ar", "fr", "en"…, or "" before init. */
+    val lang: String get() = if (current == null) "" else Locale.getDefault().language
 
     fun wrap(s: String): String = when {
         !rtl -> s
@@ -628,12 +636,14 @@ object Fmt {
     fun date(d: String) = fmt(R.string.fmt_date, d)
     fun shortDate(d: String) = fmt(R.string.fmt_short_date, d)
     fun monthYear(d: String) = fmt(R.string.fmt_month_year, d)
-    fun mb(bytes: Long): String = L.wrap(String.format(Locale.getDefault(), "%.1f MB", bytes / 1_000_000.0))
-    fun gb(bytes: Long): String = L.wrap(String.format(Locale.getDefault(), "%.1f GB", bytes / 1_000_000_000.0))
+    /** French writes octets: Mo / Go / ko. */
+    private fun unit(en: String): String = if (L.lang == "fr") en.replace("KB", "ko").replace('B', 'o') else en
+    fun mb(bytes: Long): String = L.wrap(String.format(Locale.getDefault(), "%.1f " + unit("MB"), bytes / 1_000_000.0))
+    fun gb(bytes: Long): String = L.wrap(String.format(Locale.getDefault(), "%.1f " + unit("GB"), bytes / 1_000_000_000.0))
     fun size(bytes: Long): String = if (bytes >= 1_000_000_000) gb(bytes) else mb(bytes)
     fun speed(perSecond: Long): String = L.wrap(
-        if (perSecond >= 1_000_000) String.format(Locale.getDefault(), "%.1f MB/s", perSecond / 1_000_000.0)
-        else String.format(Locale.getDefault(), "%d KB/s", maxOf(perSecond / 1000, 1))
+        if (perSecond >= 1_000_000) String.format(Locale.getDefault(), "%.1f " + unit("MB") + "/s", perSecond / 1_000_000.0)
+        else String.format(Locale.getDefault(), "%d " + unit("KB") + "/s", maxOf(perSecond / 1000, 1))
     )
     fun eta(seconds: Long): String = when {
         seconds < 60 -> str(R.string.eta_seconds, maxOf(seconds, 1L))
@@ -796,11 +806,14 @@ object Prefs {
         Triple(R.string.accent_ochre, 0xFF9A6412, 0xFFE0A84A),
         Triple(R.string.accent_plum, 0xFF5B4B8A, 0xFFA597E0),
         Triple(R.string.accent_none, 0xFF8E8E93, 0xFFAEAEB2),
+        Triple(R.string.accent_emerald, 0xFF0F766E, 0xFF5EEAD4),  // appended: stored indices stay valid
     )
-    var accent by mutableIntStateOf(0)
-        private set
+    const val EMERALD = 5
+    const val THEME_DARK = 2
 
-    var hideStreams by mutableStateOf(true)
+    /** Defaults written once: a new install starts Dark + Emerald; an existing install keeps what it showed before. */
+    fun firstRunDefaults(freshInstall: Boolean): Pair<Int, Int> = if (freshInstall) EMERALD to THEME_DARK else 0 to 0
+    var accent by mutableIntStateOf(0)
         private set
 
     var autoCheckSelf by mutableStateOf(true)
@@ -808,11 +821,6 @@ object Prefs {
 
     var appSort by mutableIntStateOf(0)
         private set
-
-    fun toggleStreams() {
-        hideStreams = !hideStreams
-        file.edit().putBoolean("hideStreams", hideStreams).apply()
-    }
 
     fun toggleAutoCheck() {
         autoCheckSelf = !autoCheckSelf
@@ -833,9 +841,14 @@ object Prefs {
 
     fun init(ctx: Context) {
         file = ctx.getSharedPreferences("prefs", Context.MODE_PRIVATE)
+        if (!file.contains("accent") || !file.contains("theme")) {
+            val fresh = runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).let { it.firstInstallTime == it.lastUpdateTime } }.getOrDefault(false)
+            val (a, t) = firstRunDefaults(fresh)
+            file.edit().apply { if (!file.contains("accent")) putInt("accent", a); if (!file.contains("theme")) putInt("theme", t) }.apply()
+        }
         accent = file.getInt("accent", 0).coerceIn(accents.indices)
         theme = file.getInt("theme", 0).coerceIn(themes.indices)
-        hideStreams = file.getBoolean("hideStreams", true)
+        file.edit().remove("hideStreams").apply()  // obsolete IPTV toggle; IPTV entries are now always rejected
         autoCheckSelf = file.getBoolean("autoCheckSelf", true)
         appSort = file.getInt("appSort", 0).coerceIn(0..2)
         language = file.getInt("language", 0).coerceIn(languages.indices)
@@ -846,12 +859,16 @@ object Prefs {
         file.edit().putInt("theme", theme).apply()
     }
 
-    val languages = listOf("", "en", "ar")
+    /** Stored by index; "fr" was appended so saved choices keep their meaning. */
+    val languages = listOf("", "en", "ar", "fr")
+
+    /** Order shown when cycling: Match TV, English, Français, العربية. */
+    val languageOrder = listOf(0, 1, 3, 2)
     var language by mutableIntStateOf(0)
         private set
 
     fun nextLanguage() {
-        language = (language + 1) % languages.size
+        language = languageOrder[(languageOrder.indexOf(language) + 1) % languageOrder.size]
         file.edit().putInt("language", language).apply()
         L.use(languages[language])
     }

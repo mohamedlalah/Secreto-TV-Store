@@ -17,7 +17,7 @@ from their developers' official releases, checks every file before installing it
 - Reviewed third-party apps, grouped as Recommended, Recently updated, Media & Video, Tools & Utilities, File
   Management, Launchers, Browsers, Screensavers, Gaming & Streaming, Network & Connectivity and Open Source.
   Empty groups are hidden.
-- Install and update with the D-pad, in English or Arabic (RTL)
+- Install and update with the D-pad, in English, French or Arabic (RTL)
 - Shows whether each app fits this TV (Android version and 32/64-bit CPU) and offers only a matching APK
 - Search covers only the signed catalog
 - No ads, analytics, tracking or account
@@ -63,8 +63,9 @@ python3 tools/test_catalog.py
 `./gradlew assembleRelease` fails on purpose until the release signing and production catalog are configured.
 
 ## Languages
-English (`values/`) and Arabic (`values-ar/`). Every new string needs both. Catalog entries may carry Arabic text
-in an `ar` object.
+English (`values/`), French (`values-fr/`) and Arabic (`values-ar/`). Every new string needs all three
+(`LocalizationTest` checks key parity). Catalog entries may carry French and Arabic text in `fr` and `ar` objects
+(`note`, `desc`); brand names are not translated.
 
 ## Licence and credits
 Secreto TV Store is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).

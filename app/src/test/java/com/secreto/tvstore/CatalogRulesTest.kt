@@ -10,7 +10,7 @@ class CatalogRulesTest {
     private val good = App(
         id = "jellyfin-androidtv", repo = "jellyfin/jellyfin-androidtv", name = "Jellyfin", pkg = "org.jellyfin.androidtv",
         versionCode = 200199, versionName = "0.20.1", minSdk = 23, room = "Video", note = "n", desc = "", maker = "Jellyfin",
-        stars = 0, licence = "GPL-2.0", archived = false, streams = false, version = "v0.20.1", date = "2026-11-26",
+        stars = 0, licence = "GPL-2.0", archived = false, iptv = false, version = "v0.20.1", date = "2026-11-26",
         certSha256 = "d".repeat(64), art = AppArt("https://raw.githubusercontent.com/x/banner.png", null, null, emptyList()),
         apks = listOf(Apk("a.apk", "universal", "https://github.com/jellyfin/a.apk", 100, "e".repeat(64))),
         releases = emptyList(), forkOf = null, parentStars = 0, collection = "opensource",
