@@ -92,7 +92,7 @@ GRADLE_ARGS="-Psecreto.versionCode=91 -Psecreto.versionName=0.9.1-test -Psecreto
 
 ## 7. Self-update entry after each public release
 The store's own entry cannot be in the catalog bundled inside the same APK (its SHA-256 is not known yet). After the
-GitHub release `vX.Y.Z` is published: `python3 -I tools/catalog.py propose mohamedlalah/Secreto-TV-Store vX.Y.Z`, add
+GitHub release `vX.Y.Z` is published: `python3 -I tools/catalog.py propose mohamedlalah/Secreto-TV-Store vX.Y.Z`, add (with `"collection": "official"`)
 the reviewed entry to `catalog/production/source.json`, run `scripts/production-catalog.sh`, commit and push. The app
 never lists this entry; it only drives the update prompt.
 

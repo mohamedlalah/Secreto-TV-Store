@@ -7,6 +7,9 @@
 # app/src/release/assets/ (bundled in the release APK) and catalog/production/site/ (GitHub Pages).
 set -eu
 cd "$(dirname "$0")/.."
+# macOS without a system JDK: apksigner (used by catalog.py) runs on Android Studio's bundled one.
+jbr="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+if ! /usr/libexec/java_home >/dev/null 2>&1 && [ -z "${JAVA_HOME:-}" ]; then export JAVA_HOME="$jbr" PATH="$jbr/bin:$PATH"; fi
 key=${SECRETO_KEYS_DIR:-$HOME/SecretoKeys}/catalog-prod-1.pem
 days=90; [ "${1:-}" = "--days" ] && days=$2
 p=catalog/production
