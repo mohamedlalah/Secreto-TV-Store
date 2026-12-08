@@ -1,7 +1,7 @@
 {
  "format": "secreto-tv-store-catalog/1",
- "generated": "2026-12-08T19:52:08Z",
- "expires": "2026-12-09T19:52:08Z",
+ "generated": "2026-12-08T20:18:04Z",
+ "expires": "2026-12-09T20:18:04Z",
  "apps": [
   {
    "id": "secreto-tv-launcher",
@@ -1781,27 +1781,27 @@
    "maker": "SecretoTools",
    "note": "Self-update test entry (staging only).",
    "desc": "Self-update test entry (staging only).",
-   "version": "v0.9.1-test",
+   "version": "v0.9.3-test",
    "date": "2026-12-08",
    "art": {},
    "package": "com.secreto.tvstore",
-   "versionCode": 91,
+   "versionCode": 93,
    "certSha256": "790e893ab599f5168310ef0c870454fc268b4b5bb5250132440bd2c3b2d4c75c",
-   "versionName": "0.9.1-test",
+   "versionName": "0.9.3-test",
    "minSdk": 23,
    "apks": [
     {
-     "name": "SecretoTVStore-0.9.1-test.apk",
+     "name": "SecretoTVStore-0.9.3-test.apk",
      "abi": "universal",
-     "url": "https://github.com/mohamedlalah/Secreto-TV-Store/releases/download/v0.9.1-test/SecretoTVStore-0.9.1-test.apk",
-     "size": 2042635,
-     "sha256": "3074bc90ee3144ae500c68328e330e04e03b0aff0a24481496241aad4ee4ed20"
+     "url": "https://github.com/mohamedlalah/Secreto-TV-Store/releases/download/v0.9.3-test/SecretoTVStore-0.9.3-test.apk",
+     "size": 2042632,
+     "sha256": "291ccb1e4f8948905cf5cf50fb64553268979124ad9194ade6765f2a11a76842"
     }
    ],
    "stars": 0,
    "releases": [
     {
-     "tag": "v0.9.1-test",
+     "tag": "v0.9.3-test",
      "date": "2026-12-08"
     }
    ]
