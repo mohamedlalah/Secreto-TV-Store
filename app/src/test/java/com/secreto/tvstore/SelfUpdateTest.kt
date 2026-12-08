@@ -36,4 +36,12 @@ class SelfUpdateTest {
         Catalog.apps = listOf(app("fake", BuildConfig.APPLICATION_ID, play = true))
         assertNull(SelfUpdate.app)
     }
+
+    @Test
+    fun selfUpdateAlwaysNeedsAndroidConfirmation() {
+        assertEquals(android.content.pm.PackageInstaller.SessionParams.USER_ACTION_REQUIRED,
+            Installer.userAction("com.secreto.tvstore", "com.secreto.tvstore"))
+        assertEquals(android.content.pm.PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED,
+            Installer.userAction("com.example.other", "com.secreto.tvstore"))
+    }
 }

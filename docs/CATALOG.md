@@ -41,7 +41,8 @@ inclusion: every entry is reviewed by the owner, and the owner signs the catalog
 - Every entry passes `CatalogRules`; bad entries are dropped.
 - Before install: streaming SHA-256 plus size, package, exact versionCode, signing cert (with v3 rotation lineage),
   installed-signer overlap, no downgrade, ABI and Android version. The bytes written to the PackageInstaller session are
-  hashed again and Android's own confirmation is always shown.
+  hashed again. Android's own confirmation is always shown for new installs and for the store's own update; on Android 12+
+  updates of apps the store itself installed may skip it (`USER_ACTION_NOT_REQUIRED`).
 
 ## Owner workflow (no app code changes)
 All commands run on the owner's Mac from the repository root; `P=catalog/production`.

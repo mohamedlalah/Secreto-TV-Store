@@ -291,13 +291,19 @@ object Installer {
      * Streams the verified file into the PackageInstaller session while hashing exactly the bytes written.
      * If they differ from the catalog hash (file replaced after verification), the session is abandoned.
      */
+    /** Android 12+: updates of other apps may skip the prompt; a self-update must always ask the user. */
+    internal fun userAction(pkg: String, self: String): Int =
+        if (pkg == self) PackageInstaller.SessionParams.USER_ACTION_REQUIRED
+        else PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED
+
     private fun commit(ctx: Context, app: App, apk: Apk, file: File): Int {
         val pi = ctx.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
             setAppPackageName(app.pkg)
             setSize(file.length())
             // Documented API: Android only skips the prompt for updates of apps this store installed.
-            if (Build.VERSION.SDK_INT >= 31) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+            // The store's own update always goes through Android's confirmation.
+            if (Build.VERSION.SDK_INT >= 31) setRequireUserAction(userAction(app.pkg, ctx.packageName))
         }
         val sessionId = pi.createSession(params)
         try {
