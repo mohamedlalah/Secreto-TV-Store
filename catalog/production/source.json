@@ -1374,6 +1374,35 @@
     "concerns": "REQUEST_INSTALL_PACKAGES: built-in self-updater from GitHub (bypasses catalog updates); both ABI APKs share versionCode 63; Amazon voice permission.",
     "permissions": 14
    }
+  },
+  {
+   "id": "secreto-tv-store",
+   "repo": "mohamedlalah/Secreto-TV-Store",
+   "distribution": "GITHUB_APK",
+   "name": "Secreto TV Store",
+   "room": "Tools",
+   "collection": "official",
+   "note": "This store. Used only for its own update prompt; never listed.",
+   "desc": "Secreto TV Store for Android TV and Google TV: a curated, signed catalog of TV apps.",
+   "ar": {
+    "note": "هذا المتجر. يُستخدم فقط لإشعار تحديثه؛ لا يظهر في القوائم.",
+    "desc": "متجر Secreto TV لأجهزة Android TV وGoogle TV: فهرس موقّع ومنتقى من تطبيقات التلفاز."
+   },
+   "fr": {
+    "note": "Cette boutique. Sert uniquement à sa propre mise à jour ; jamais affichée.",
+    "desc": "Secreto TV Store pour Android TV et Google TV : un catalogue signé et sélectionné d’applis TV."
+   },
+   "maker": "SecretoTools",
+   "licence": "GPL-3.0",
+   "version": "v1.0.0",
+   "date": "2026-12-08",
+   "art": {},
+   "apks": [
+    {
+     "name": "SecretoTVStore-1.0.0.apk",
+     "url": "https://github.com/mohamedlalah/Secreto-TV-Store/releases/download/v1.0.0/SecretoTVStore-1.0.0.apk"
+    }
+   ]
   }
  ]
 }
