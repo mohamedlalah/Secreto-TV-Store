@@ -1,7 +1,6 @@
 # Release notes
 
-## 1.0.0 (draft, not released)
-Pending production keys, the production signed catalog, production device tests and owner approval.
+## 1.0.0 (8 December 2026)
 
 ### New
 - **Official SecretoTools Apps** is the first row, with large tiles. 7 apps: 3 installed from GitHub releases
@@ -30,8 +29,8 @@ Pending production keys, the production signed catalog, production device tests 
   name and localized tagline. No artificial delay.
 
 - **Smoother remote-control navigation** on Chromecast with Google TV: the Zellige wall is rendered once into a
-  cached layer and focus moves no longer redraw or recompose the whole screen (janky frames 43% → 9%, GPU time per
-  frame ~26 → ~13 ms in the optimized build; same look).
+  cached layer and focus moves no longer redraw or recompose the whole screen (janky frames 43% → ~11%, GPU time per
+  frame ~26 → ~14 ms on the signed 1.0.0 build; same look).
 - **Self-update:** checked in the background at start (at most every 12 hours) and on demand in Settings → *Check for
   updates now*. The dialog shows the current and new version, download size and release notes; *Later* is
   remembered per version. Updates are verified like every app (SHA-256, size, package, versionCode, signing
