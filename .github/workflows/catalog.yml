@@ -1,4 +1,4 @@
-# PREPARED, NOT DEPLOYED. Publishes the owner-signed production catalog to GitHub Pages.
+# DEPLOYED. Publishes the owner-signed production catalog to GitHub Pages (https://mohamedlalah.github.io/Secreto-TV-Store/).
 # The catalog is built, reviewed and SIGNED LOCALLY by the owner (docs/CATALOG.md); the private
 # catalog key never leaves the owner's machine and is never stored in GitHub. This workflow only
 # re-validates the committed catalog/production/site/ files, checks the signature against the
