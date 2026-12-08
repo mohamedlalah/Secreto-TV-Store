@@ -1,7 +1,7 @@
 {
  "format": "secreto-tv-store-catalog/1",
- "generated": "2026-12-08T19:49:06Z",
- "expires": "2026-12-08T19:49:07Z",
+ "generated": "2026-12-08T19:52:08Z",
+ "expires": "2026-12-09T19:52:08Z",
  "apps": [
   {
    "id": "secreto-tv-launcher",
